@@ -25,7 +25,9 @@ import SwiftUI
         app.setActivationPolicy(.accessory)
         Task {
             do {
-                if #available(macOS 26, *), args.first == "--model-grid" {
+                if args == ["--replay-plan"] {
+                    try await PlanBoard.replay()
+                } else if #available(macOS 26, *), args.first == "--model-grid" {
                     try await LiveAgent.run(Array(args.dropFirst()), local: false, grid: true)
                 } else if #available(macOS 26, *), args == ["--simulate-grid"] {
                     try await SessionReplay().runGrid()

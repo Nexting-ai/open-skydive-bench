@@ -73,7 +73,58 @@ def grid(log):
     write(rows,['cell_0_based','generated_ms','hit_ms','elapsed_ms','burst_start'])
 
 
+def redirect(run):
+    if not (run/'redirect').is_file() or list(map(int, (run/'sequence').read_text().split())) != symbol_cells():
+        raise ValueError('Wrong redirect fixture')
+    events = [r.split() for r in (run/'events').read_text().splitlines()]
+    prompt, = [float(t) for k,t in events if k == 'prompt']
+    first, second = [float(t) for k,t in events if k == 'attached']
+    sent, = [float(t) for k,t in events if k == 'steer']
+    done, = [float(t) for k,t in events if k == 'done']
+    accepted = sum(k == 'steerAccepted' for k,t in events)
+    if not prompt <= first < second <= sent <= done or accepted > 1:
+        raise ValueError('Bad update order')
+    trace = [(k,float(t)) for k,t in (r.split() for r in (run/'actions').read_text().splitlines())]
+    hits = [t for k,t in trace if k == 'plus' and sent <= t <= done]
+    calls = [t for k,t in trace if k == 'opensky_act']
+    passed = accepted and len(hits) == len(calls) == 1 and sent <= calls[0] <= hits[0] and all(
+        k in ('display','opensky_act','plus','opensky_stop') for k,t in trace)
+    write([[int(passed),accepted,len(calls),round((sent-prompt)*1000,2),
+            round((hits[0]-sent)*1000,2) if passed else '']],
+          ['passed','steer_accepted','click_requests','update_ms','update_to_hit_ms'])
+
+
+def plan(run):
+    if not (run/'plan').is_file() or list(map(int, (run/'sequence').read_text().split())) != symbol_cells():
+        raise ValueError('Wrong plan fixture')
+    events = [r.split() for r in (run/'events').read_text().splitlines()]
+    prompt, = [float(t) for k,t in events if k == 'prompt']
+    attachment, = [float(t) for k,t in events if k == 'attached']
+    done, = [float(t) for k,t in events if k == 'done']
+    trace = [(k,float(t)) for k,t in (r.split() for r in (run/'actions').read_text().splitlines())]
+    display, = [t for k,t in trace if k == 'display']
+    calls = [t for k,t in trace if k == 'opensky_act']
+    if not prompt <= display <= attachment <= done or len(calls) != 1 or not attachment <= calls[0] <= done:
+        raise ValueError('Need exactly one plan after the first frame')
+    rows = []
+    previous = calls[0]
+    for event,t in trace:
+        if event in ('display','opensky_act','opensky_stop'):
+            continue
+        if event not in ('correct','miss','rejected') or not previous <= t <= done:
+            raise ValueError('Unexpected event in plan')
+        rows.append([event,round(1000*(t-prompt),2),round(1000*(t-calls[0]),2),round(1000*(t-previous),2)])
+        previous = t
+    passed = [r[0] for r in rows] == ['correct'] * 3
+    print('pass',passed,'request ms',round(1000*(calls[0]-prompt),2),file=sys.stderr)
+    write(rows,['event','since_prompt_ms','since_plan_ms','step_ms'])
+
+
 def model(run):
+    if (run/'redirect').exists():
+        raise ValueError('Use redirect events, not the 60 second grid score')
+    if (run/'plan').exists():
+        raise ValueError('Use the plan scorer')
     symbols = (run/'symbols').exists()
     sequence = symbol_cells() if symbols else cells()
     target = 'plus' if symbols else 'blue'
@@ -126,7 +177,7 @@ def model(run):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=('grid','voice','model'))
+    parser.add_argument('mode',choices=('grid','voice','model','plan','redirect'))
     parser.add_argument('source',type=Path)
     parser.add_argument('--samples',type=Path)
     args = parser.parse_args()
@@ -134,6 +185,10 @@ if __name__ == '__main__':
         if args.samples is None:
             parser.error('Need --samples for voice')
         voice(args.source,args.samples)
+    elif args.mode == 'redirect':
+        redirect(args.source)
+    elif args.mode == 'plan':
+        plan(args.source)
     elif args.mode == 'grid':
         grid(args.source)
     else:

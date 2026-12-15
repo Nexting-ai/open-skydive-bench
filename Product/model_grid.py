@@ -5,6 +5,7 @@ import hashlib
 from pathlib import Path
 import shutil
 import subprocess
+from live_cases import prepare_first
 
 HERE = Path(__file__).resolve().parent
 
@@ -34,21 +35,35 @@ def main():
     cli.add_argument('probe', type=Path)
     cli.add_argument('client', choices=('codex','claude'))
     cli.add_argument('root', type=Path)
-    cli.add_argument('--symbols', action='store_true')
+    task = cli.add_mutually_exclusive_group()
+    task.add_argument('--symbols', action='store_true')
+    task.add_argument('--plan', action='store_true')
+    task.add_argument('--redirect', action='store_true')
     cli.add_argument('--session', required=True)
     cli.add_argument('--run', type=int, choices=range(1,100))
     cli.add_argument('--use-account', action='store_true', required=True)
     args = cli.parse_args()
     root = args.root.resolve()
+    if args.redirect and args.client != 'codex':
+        cli.error('In-turn image updates require Codex')
     name = 'symbols' if args.symbols else 'visual-grid'
+    if args.plan or args.redirect:
+        name = 'plan' if args.plan else 'redirect'
     out = root/(name if args.run is None else f'{name}-{args.run}')
     out.mkdir(mode=0o700)
     shutil.copy2(HERE/'virtual-board', out/'virtual-board')
     shutil.copy2(args.probe.resolve(), out/'BenchProbe')
+    if args.redirect:
+        (out/'redirect').touch()
+        args.symbols = True
+    if args.plan:
+        (out/'plan').touch()
+        args.symbols = True
     order = symbol_cells() if args.symbols else cells()
     if args.symbols:
         (out/'symbols').touch()
     (out/'sequence').write_text('\n'.join(map(str, order)))
+    prepare_first(out)
     with (out/'events').open('w') as log:
         subprocess.run([args.probe.resolve(),'--model-grid',args.client,args.session,out],cwd=root,
                        stdout=log,stderr=subprocess.STDOUT,timeout=170,check=True)

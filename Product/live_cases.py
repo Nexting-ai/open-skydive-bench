@@ -1,6 +1,9 @@
 """Explicit paid run against one dedicated, otherwise idle test session."""
 from pathlib import Path
 import argparse
+import base64
+import os
+import runpy
 import hashlib
 import json
 import shutil
@@ -10,6 +13,18 @@ import time
 
 HERE = Path(__file__).resolve().parent
 CASES = [v+str(rate) for rate in (185,155,215) for v in ('Tingting','Meijia')]
+
+
+def prepare_first(out):
+    if os.environ.get('OPENSKY_BENCH_FIRST') != '1':
+        return
+    if os.environ.get('OPENSKY_BENCH_QUICK') != '1':
+        raise ValueError('First frame requires quick mode')
+    board = runpy.run_path(str(out/'virtual-board'))
+    size = 2 if (out/'redirect').exists() else 1
+    for cell in (board['sequence'][:size] or [0, 1]):
+        data = base64.b64decode(board['image'](cell)['data'])
+        (out/f'first-{cell}.png').write_bytes(data)
 
 
 def prepare(out, samples, case, local=False):
@@ -61,6 +76,8 @@ def main():
         out.mkdir(mode=0o700)
         shutil.copy2(HERE/'virtual-board', out/'virtual-board')
         shutil.copy2(exe, out/'BenchProbe')
+        if not a.connected_local:
+            prepare_first(out)
         files = prepare(out, a.samples.resolve(), case, a.connected_local)
         try:
             with (out/'events').open('w') as log:

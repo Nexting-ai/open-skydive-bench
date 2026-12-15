@@ -118,3 +118,57 @@ class TestLatency(unittest.TestCase):
                 (run/'actions').write_text('display 6\n'+bad+'\n')
                 with self.assertRaises(ValueError):
                     model(run)
+
+    def test_plan_score_distinguishes_misses_and_separate_model_calls(self):
+        from latency_score import plan
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp)
+            (run/'sequence').write_text(' '.join(map(str, symbol_cells())))
+            (run/'plan').touch()
+            (run/'events').write_text('prompt 1\nattached 1.2\ndone 15\n')
+            trace = 'display 1.1\nopensky_act 5\ncorrect 5.25\ncorrect 5.3\ncorrect 5.4\n'
+            for variant,ok in [(trace, True),(trace.replace('correct 5.3','miss 5.3'),False)]:
+                (run/'actions').write_text(variant)
+                with redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as report:
+                    plan(run)
+                self.assertIn('pass '+str(ok), report.getvalue())
+                rows = list(csv.DictReader(io.StringIO(out.getvalue())))
+                self.assertEqual([float(r['step_ms']) for r in rows],[250,50,100])
+            (run/'actions').write_text(trace+'opensky_act 6\n')
+            with self.assertRaises(ValueError):
+                plan(run)
+            with self.assertRaises(ValueError):
+                model(run)
+
+    def test_first_image_token_cannot_be_replayed(self):
+        import uuid
+        env = runpy.run_path(str(HERE/'virtual-board'))
+        board = env['Board']
+        marks = []
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(board.call.__globals__,folder=Path(tmp),mark=marks.append):
+            seed = Path(tmp)/'attached'
+            frame = str(uuid.uuid4()).upper()
+            seed.write_text(frame+' 0 1')
+            device = board()
+            args = dict(frame_id=frame, action='click', x=0.125, y=0.875)
+            device.call('opensky_act',args)
+            self.assertEqual(marks[-1], 'blue')
+            with self.assertRaises(ValueError):
+                device.call('opensky_act',args)
+            seed.write_text(str(uuid.uuid4()).upper()+' 0 2')
+            with self.assertRaises(ValueError):
+                device.call('opensky_act',args)
+
+    def test_redirect_requires_ack_and_only_new_target(self):
+        from latency_score import redirect
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp)
+            (run/'sequence').write_text(' '.join(map(str,symbol_cells())))
+            (run/'redirect').touch()
+            for ack,event,expected in [('steerAccepted 5\n','plus','1'),('','plus','0'),('steerAccepted 5\n','rejected','0')]:
+                (run/'events').write_text('prompt 1\nattached 1.1\nattached 2\nsteer 2.1\n'+ack+'done 6\n')
+                (run/'actions').write_text('display 1.1\nopensky_act 3\n'+event+' 4\n')
+                with redirect_stdout(io.StringIO()) as out:
+                    redirect(run)
+                row, = csv.DictReader(io.StringIO(out.getvalue()))
+                self.assertEqual(row['passed'],expected)

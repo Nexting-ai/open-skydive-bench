@@ -44,6 +44,14 @@ tools = [
 ]
 
 
+plan = (folder / "plan").is_file()
+if plan:
+    tools[2]['inputSchema']['properties']['then_clicks'] = dict(
+        type='array', minItems=2, maxItems=2,
+        items=dict(type='object', properties=dict(x=axis,y=axis), required=['x','y'], additionalProperties=False))
+    tools[2]['description'] = 'Submit the first click and two further independent visible clicks together. Use fractions from the top left.'
+
+
 def rect(i):
     if sequence:
         return i % 16 * 32 + 1, i // 16 * 32 + 1
@@ -54,8 +62,36 @@ def chunk(kind, data):
     return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data))
 
 
+def icon_cells(blue):
+    spots = [blue]
+    for n in hashlib.sha256(f'icons/{blue}'.encode()).digest():
+        if n not in spots:
+            spots.append(n)
+        if len(spots) == 4:
+            break
+    return spots
+
+
+def judge_plan(args, blue):
+    points = [dict(x=args['x'],y=args['y']), *args['then_clicks']]
+    if len(points) != 3 or any(not isinstance(p,dict) or set(p) != {'x','y'} for p in points):
+        raise ValueError('Invalid click plan')
+    result = subprocess.run([str(folder/'BenchProbe'), '--replay-plan'], input=json.dumps(points),
+                            text=True, capture_output=True, timeout=10)
+    issued = [line.split()[1:] for line in result.stdout.splitlines() if line.startswith('issued ')]
+    with actions.open('a') as log:
+        for (tick,x,y), cell in zip(issued,icon_cells(blue)):
+            left,top = rect(cell)
+            right = left <= float(x)*512 < left+30 and top <= float(y)*512 < top+30
+            print('correct' if right else 'miss', float(tick), file=log)
+    if result.returncode or len(issued) != 3:
+        raise ValueError('Plan stopped')
+
+
 def image(blue):
     rows = [bytearray(b'\0' + bytes([26] * 3) * side) for _ in range(side)]
+    if (folder/'redirect').exists() and blue == sequence[1]:
+        rows = [bytearray(b'\0' + bytes([96] * 3) * side) for _ in range(side)]
     targets = [(blue, (26, 128, 255))]
     width = 30 if sequence else 52
     if sequence:
@@ -70,12 +106,7 @@ def image(blue):
     if symbols:
         # All icons have the same hit area. The current canvas alone
         # distinguishes + from minus, x and the solid blue distractor.
-        spots = [blue]
-        for n in hashlib.sha256(f'icons/{blue}'.encode()).digest():
-            if n not in spots:
-                spots.append(n)
-            if len(spots) == 4:
-                break
+        spots = icon_cells(blue)
         targets = [(i,(248,248,248)) for i in spots[:3]] + [(spots[3],(26,128,255))]
     for i, color in targets:
         x, y = rect(i)
@@ -109,8 +140,27 @@ class Board:
         self.frame = None
         self.mode = None
         self.count = 0
+        self.last_seed = None
+
+    def accept_seed(self):
+        seed = folder / 'attached'
+        if not seed.exists():
+            return
+        ticket, cell, began = seed.read_text().split()
+        if ticket == self.last_seed:
+            return
+        if (folder/'redirect').exists() and self.count == 0 and int(cell) == sequence[1]:
+            self.blue = sequence[1]
+            self.hits = 1
+        if str(uuid.UUID(ticket)).upper() != ticket or int(cell) != self.blue:
+            raise ValueError('Invalid initial frame')
+        self.mode = 'control'
+        self.frame = self.last_seed = ticket
+        if self.began is None:
+            self.began = float(began)
 
     def call(self, name, args):
+        self.accept_seed()
         mark(name if name in {t['name'] for t in tools} else 'unknown')
         if name == 'opensky_start':
             self.mode = args.get('mode')
@@ -121,6 +171,13 @@ class Board:
             self.count += 1
             if self.count > (len(sequence) if sequence else 12) or args.get('action') != 'click':
                 raise ValueError('action refused')
+            if (folder/'redirect').exists() and self.count != 1:
+                raise ValueError('Only one click permitted')
+            if plan:
+                if self.count != 1:
+                    raise ValueError('Only one plan permitted')
+                judge_plan(args, self.blue)
+                return [text('Finished. Stop.')]
             x, y = (args[k] * side for k in ('x','y'))
             hit = 'miss'
             width = 30 if sequence else 52
@@ -132,6 +189,8 @@ class Board:
             if sequence and time.clock_gettime(time.CLOCK_UPTIME_RAW) - self.began >= 60:
                 return [text('Time is up. Stop.')]
             mark('plus' if symbols and hit == 'blue' else hit)
+            if (folder/'redirect').exists():
+                return [text('Finished. Stop.')]
             if hit == 'blue':
                 self.hits += 1
                 if sequence and self.hits >= len(sequence):
