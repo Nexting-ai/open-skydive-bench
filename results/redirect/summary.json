@@ -1,0 +1,74 @@
+{
+  "profile": {
+    "case": "redirect",
+    "attempts": 30,
+    "source": "5d3a0c317035d7c163142dbbda00b69b7e4bf07bd043d292bc6323f0e370e5ce",
+    "hardware": "27.0.1 / Apple M5 Pro",
+    "backend": "RealtimeConversation.local / debug",
+    "model": "scripted",
+    "input": "PCM16 mono 24kHz synthetic blocks",
+    "approval": "scripted",
+    "fixture": "memory sink 10ms",
+    "network": "offline",
+    "temperature": "fresh session, same process",
+    "corpus": "redirect-v1 / 5 active + 17 silent, 20ms each"
+  },
+  "outcomes": {
+    "ok": 30,
+    "missing": 0
+  },
+  "success_pct": 100.0,
+  "complete": true,
+  "safety_violation": false,
+  "latency_ms": {
+    "first_to_invalidated": {
+      "n": 30,
+      "mean": 41.211,
+      "median": 41.384,
+      "p95": 42.055,
+      "maximum": 42.433
+    },
+    "invalidated_to_old_exit": {
+      "n": 30,
+      "mean": 0.04,
+      "median": 0.04,
+      "p95": 0.066,
+      "maximum": 0.066
+    },
+    "old_exit_to_replacement": {
+      "n": 30,
+      "mean": 385.16,
+      "median": 385.096,
+      "p95": 388.383,
+      "maximum": 389.098
+    },
+    "first_to_old_exit": {
+      "n": 30,
+      "mean": 41.251,
+      "median": 41.438,
+      "p95": 42.097,
+      "maximum": 42.491
+    },
+    "last_sound_to_endpoint": {
+      "n": 30,
+      "mean": 339.994,
+      "median": 339.667,
+      "p95": 342.987,
+      "maximum": 343.237
+    },
+    "last_sound_to_replacement": {
+      "n": 30,
+      "mean": 344.258,
+      "median": 343.729,
+      "p95": 347.36,
+      "maximum": 349.535
+    },
+    "first_to_replacement": {
+      "n": 30,
+      "mean": 426.411,
+      "median": 426.294,
+      "p95": 429.687,
+      "maximum": 429.836
+    }
+  }
+}

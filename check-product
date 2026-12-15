@@ -1,0 +1,40 @@
+#!/bin/bash
+set -euo pipefail
+bench="$(cd "$(dirname "$0")" && pwd)"
+cd "${OPENSKY_SOURCE:-$bench/../open-skydive}"
+test -f Sources/OpenSkydive/VoiceAgent.swift || { echo "Set OPENSKY_SOURCE to the OpenSkydive voice checkout" >&2; exit 2; }
+case "${1:-}" in
+  ""|--agents) mode=agents ;;
+  --voice) mode=voice ;;
+  *) echo 'Usage: ./check-product [--agents | --voice]' >&2; exit 2 ;;
+esac
+base="${OPENSKY_BENCH_ROOT:-${TMPDIR:-/tmp}}"
+test -d "$base"
+out="$(mktemp -d "$base/opensky-product.XXXXXXXX")"
+echo "Report $out"
+export BENCH_OUT="$out" TMPDIR="$out/tmp"
+mkdir -p "$out"/{tmp,home,suite}
+cp -R Package.swift Sources Tests Assets "$out/suite/"
+cp -R "$bench/Product" "$out/suite/checks"
+cd "$out/suite"
+shasum -a 256 Package.swift Sources/*/*.swift checks/* > "$out/sources.sha256"
+# Use a copy of the production view/controller code in a separate executable.
+# The MCP child is built from the unmodified production entry point.
+mkdir Sources/BenchProbe
+for f in Sources/OpenSkydive/*.swift; do
+  [[ "$f" == */Entry.swift ]] || cp "$f" Sources/BenchProbe/
+done
+cp checks/*.swift Sources/BenchProbe/
+echo 'package.targets.append(.executableTarget(name:"BenchProbe", dependencies:["AssistantCore"]))' >> Package.swift
+build=(nexting-swift sky-product)
+if ! command -v nexting-swift >/dev/null; then build=(swift); fi
+"${build[@]}" build -c release > "$out/build.log" 2>&1 || { grep 'error:' "$out/build.log" |cut -c1-220 |head -20; exit 1; }
+bin="$("${build[@]}" build -c release --show-bin-path)"
+export HOME="$out/home" CFFIXED_USER_HOME="$out/home"
+unset OPENSKY_CLOUD_ENDPOINT OPENSKY_CLOUD_MODEL OPENSKY_CLOUD_PROVIDER OPENSKY_RELAY_SESSION
+if [[ $mode == agents ]]; then
+    python3 -B checks/agent_cases.py "$bin/OpenSkydive" "$bin/BenchProbe" | tee "$out/check.log"
+else
+    export OPENSKY_ASR_SCRIPT="$PWD/checks/nexting-speech.py"
+    python3 -B checks/voice_cases.py "$bin/BenchProbe" | tee "$out/check.log"
+fi

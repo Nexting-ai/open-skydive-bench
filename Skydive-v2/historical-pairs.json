@@ -1,0 +1,48 @@
+{
+  "G01": {
+    "paired": 30,
+    "cloud": {
+      "status": {
+        "ok": 23,
+        "wrong": 7
+      },
+      "success_ms": {
+        "n": 23,
+        "avg": 1456.61,
+        "p50": 1350.85,
+        "p95": 1822.73
+      }
+    },
+    "local": {
+      "status": {
+        "timeout": 1,
+        "error": 29
+      },
+      "success_ms": {
+        "n": 0
+      }
+    },
+    "both_ok": 0
+  },
+  "V01": {
+    "paired": 30,
+    "cloud": {
+      "status": {
+        "error": 30
+      },
+      "success_ms": {
+        "n": 0
+      }
+    },
+    "local": {
+      "status": {
+        "error": 27,
+        "wrong": 3
+      },
+      "success_ms": {
+        "n": 0
+      }
+    },
+    "both_ok": 0
+  }
+}

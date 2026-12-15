@@ -1,0 +1,24 @@
+#!/bin/bash
+set -euo pipefail
+src="${1:-$(dirname "$0")/../../open-skydive}"
+src="$(cd "$src" && pwd)"
+cd "$(dirname "$0")"
+[[ -f "$src/Sources/AssistantCore/RealtimeConversation.swift" ]] || { echo "OpenSkydive 0.3 source required"; exit 2; }
+if command -v nexting-swift >/dev/null; then
+  cmd=(nexting-swift skydive-corpus)
+  parent="${OPENSKY_BENCH_ROOT:-${TMPDIR:-/tmp}}"
+else
+  cmd=(swift)
+  parent="${TMPDIR:-/tmp}"
+fi
+export CORPUS="$PWD"
+out="$(mktemp -d "$parent/skydive-corpus.XXXXXXXX")"
+export REPORT_DIR="$out" TMPDIR="$out/tmp"
+echo "Results: $out"
+mkdir "$out/tmp" "$out/suite"
+cp -R "$src"/{Package.swift,Sources,Tests} "$out/suite/"
+cp tools/CorpusReplay.swift "$out/suite/Tests/AssistantCoreTests/"
+cd "$out/suite"
+shasum -a 256 Package.swift Sources/AssistantCore/*.swift Tests/AssistantCoreTests/CorpusReplay.swift > "$out/sources.sha256"
+"${cmd[@]}" test --filter 'corpusWaveReplay|corpusSessionReplay' > "$out/log" 2>&1 || { tail -24 "$out/log"; exit 1; }
+tail -6 "$out/log"

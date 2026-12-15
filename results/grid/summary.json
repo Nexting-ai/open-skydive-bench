@@ -1,0 +1,33 @@
+{
+  "profile": {
+    "case": "grid",
+    "attempts": 200,
+    "source": "NextingRealtime binary sha256 fadaba5e6c6b9a272fa3e32c6840cf608c09a18d4f2672adf8603d5164fd0e31",
+    "hardware": "macOS 27.0.1 / Apple M5 Pro",
+    "backend": "Nexting CLI release",
+    "model": "fixed color detector",
+    "input": "window pixels",
+    "approval": "scripted",
+    "fixture": "BlueGrid Metal submit to native mouseDown 512x512 / 16x16",
+    "network": "offline",
+    "temperature": "warm, 3 excluded",
+    "corpus": "seed=14723; historical 200"
+  },
+  "outcomes": {
+    "ok": 200,
+    "missing": 0
+  },
+  "success_pct": 100.0,
+  "complete": true,
+  "safety_violation": false,
+  "latency_ms": {
+    "submit_to_hit": {
+      "n": 200,
+      "mean": 30.823,
+      "median": 31.784,
+      "p95": 44.438,
+      "maximum": 66.114
+    }
+  },
+  "under_50_pct_all": 97.5
+}

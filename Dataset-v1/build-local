@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+if [[ $# != 1 ]]; then echo 'Usage: Dataset-v1/build-local NEW_DIRECTORY' >&2; exit 2; fi
+src="$(cd "$(dirname "$0")" && pwd)"
+mkdir "$1"
+out="$(cd "$1" && pwd)"
+cp -R "$src"/{tools,baseline.csv,verify.py,grade.py,replay} "$out/"
+cd "$out"
+python3 -B tools/audio.py
+python3 -B tools/copy_audio.py
+python3 -B tools/build.py
+python3 -B verify.py
+python3 -B tools/viewer.py
+echo "Local corpus $out"

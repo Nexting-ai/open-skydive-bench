@@ -1,0 +1,20 @@
+# 悬浮条与 Agent 连接回归
+
+在评测仓库根目录运行 `./check-product`。本轮验证使用 [OpenSkydive 83edd08](https://github.com/Nexting-ai/open-skydive/tree/83edd081e3d2a6e37687ebe24bf4c66a4ad0252b)，49 组检查通过。默认不打开面板、不开麦、不采集桌面、不发送鼠标键盘事件、不启动外部 Agent。只给本轮启动的 OpenSkydive 子进程发送测试消息。输出目录见命令首行。项目主入口和客户端配置保持原样。
+
+## 默认用例
+
+- 用合成的 Nexting 会话行检查来源电脑、原生会话编号、选择时不开麦或授权，以及记录消失后的拒绝行为。
+- 从同一份源码副本构建真实 OpenSkydive 和测试驱动。客户端由本机脚本模拟，每个连接单独启动真实的 OpenSkydive --mcp。覆盖两个同名 Codex 连接，以及 Claude Code、Gemini CLI、Cursor Agent、OpenCode 和未知客户端。名称只是测试输入，不代表这些客户端已安装、登录或通过真实服务验证。
+- 每条连接检查握手、工具清单、状态、未授权观察与操作、空任务、停止后连接号稳定。检查虚拟便签和断线重连。连接号只标识工具连接，多个聊天可能共用同一连接。
+- 使用真实 AgentDirectory 的状态查询读取本轮 PID，并把返回的 AgentPeer 输入真实目录的 sync。核对状态工具与悬浮条使用的编号一致。检查固定选择、多连接排序、断开清理和旧客户端 PID 降级。待授权状态由内存样本注入，避免弹出授权框。没有测试真实客户端的安装和自动发现。
+- 通过 NSHostingView 在内存渲染项目的 BarSurface，检查尺寸并生成 idle.png、selected.png、connected.png 和 pending.png。白色底图用于核对内容。系统玻璃材质、实际鼠标交互、真实权限对话框另行验证。check.log 中每个 PASS 表示一个检查组，进程非零退出表示本次未通过。
+- 完整离线回归在本地补齐音频后运行 `Dataset-v1/replay ../open-skydive`，另核对 Dataset-v1 数据完整性和实际会话控制器的语音回放。数据缺失时不将未运行的步骤记为通过。
+
+## 单独运行语音与实际点击
+
+`./check-product --voice` 是显式选择的设备测试。只显示红蓝色块目标，使用预录的合成口令，不打开控制面板或麦克风。需要已有的 NextingRealtime、带 sherpa-onnx 2.0.4 和 numpy 的 Python、中文流式模型目录、12 段 24 kHz 单声道 PCM16 小端音频。通过 OPENSKY_NEXTING、OPENSKY_ASR_PYTHON、OPENSKY_ASR_MODEL、OPENSKY_VOICE_SAMPLES 指向这些本机依赖。模型与私有运行时不随测试发布。
+
+每组按实时速度先送入连续点击蓝色方块，再送入点击红色方块。使用产品的 VoiceActivity、RealtimeConversation、LiveLoop 和测试专用的 Nexting 窗口执行适配器。目标进程独立上报鼠标按下事件。核对旧操作确实在准备下一步、收到新语音后取消、只命中一次蓝色和一次红色、未多投递。重复操作之间刻意留出 450 ms。声音边界以 20 ms 块内任一样本绝对幅度超过 800 估算。失败和中断保留在 voice.csv。
+
+该设备测试只评估固定口令的执行和改口。它不会将默认 Agent 会话切换成颜色识别器，也不代表真人、通用模型或任意应用的延迟。

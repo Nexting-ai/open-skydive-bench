@@ -1,0 +1,8 @@
+{
+  "configuration": null, "client_build": null, "agent_connection": null,
+  "model": null, "model_speed": null, "action_speed": null, "permissions": null,
+  "available_tools": [], "input_mode": null, "cold_start": null,
+  "host": null, "display_points_scale_hz": null, "network": null,
+  "concurrency": 1, "time_and_action_limits": null, "pair_order": null,
+  "plan_sha256": null, "observed_usage": null, "evidence_coverage": null
+}

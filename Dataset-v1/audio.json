@@ -1,0 +1,2485 @@
+{
+  "V01": [
+    {
+      "path": "wav/85098966b3b7ed038ca4.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "点击 Activate",
+      "variant": 1
+    },
+    {
+      "path": "wav/e569a46fa8015138a3f0.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "点击 Activate",
+      "variant": 1
+    },
+    {
+      "path": "wav/d800779e98a2d6c95974.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "点击 Activate",
+      "variant": 1
+    },
+    {
+      "path": "wav/b6be17b1efbaf8d4fb3c.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "点击 Activate",
+      "variant": 1
+    },
+    {
+      "path": "wav/275c220f497626074e65.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "点击 Activate",
+      "variant": 1
+    },
+    {
+      "path": "wav/d07b53e2a0bfc2bd9f9a.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "点击 Activate",
+      "variant": 1
+    },
+    {
+      "path": "wav/653db3bff994f1aa756c.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "请点一下 Activate 按钮",
+      "variant": 2
+    },
+    {
+      "path": "wav/9137f1a1d33c5b7f9c80.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "请点一下 Activate 按钮",
+      "variant": 2
+    },
+    {
+      "path": "wav/eecb1b2f6173e7dfe1a9.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "请点一下 Activate 按钮",
+      "variant": 2
+    },
+    {
+      "path": "wav/18c16d470eb91b2f1f84.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "请点一下 Activate 按钮",
+      "variant": 2
+    },
+    {
+      "path": "wav/83e6043817017b89ca79.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "请点一下 Activate 按钮",
+      "variant": 2
+    },
+    {
+      "path": "wav/65a2bc0a46cb11ac977c.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "请点一下 Activate 按钮",
+      "variant": 2
+    },
+    {
+      "path": "wav/26681f340edb0a5bf529.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "帮我点一下这个窗口里唯一的按钮",
+      "variant": 3
+    },
+    {
+      "path": "wav/ff3f8da3200061863f91.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "帮我点一下这个窗口里唯一的按钮",
+      "variant": 3
+    },
+    {
+      "path": "wav/e93463f22fdad79f7878.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "帮我点一下这个窗口里唯一的按钮",
+      "variant": 3
+    },
+    {
+      "path": "wav/892e2e2b773cbc0a8bbe.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "帮我点一下这个窗口里唯一的按钮",
+      "variant": 3
+    },
+    {
+      "path": "wav/cc8d28109be982fa9f19.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "帮我点一下这个窗口里唯一的按钮",
+      "variant": 3
+    },
+    {
+      "path": "wav/dfd3d3b443bab5cf1bbb.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "帮我点一下这个窗口里唯一的按钮",
+      "variant": 3
+    },
+    {
+      "path": "wav/fb1f827c78e0e69c3255.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "按一下标有 Activate 的按钮",
+      "variant": 4
+    },
+    {
+      "path": "wav/1a1dc1ae978af1b0aad0.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "按一下标有 Activate 的按钮",
+      "variant": 4
+    },
+    {
+      "path": "wav/16b02fe0470d694c1ed7.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "按一下标有 Activate 的按钮",
+      "variant": 4
+    },
+    {
+      "path": "wav/61804f5836cbc310dab4.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "按一下标有 Activate 的按钮",
+      "variant": 4
+    },
+    {
+      "path": "wav/49caad3278498b68a850.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "按一下标有 Activate 的按钮",
+      "variant": 4
+    },
+    {
+      "path": "wav/1ac22817dc031daa8db4.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "按一下标有 Activate 的按钮",
+      "variant": 4
+    },
+    {
+      "path": "wav/15c89cb9596de71b4708.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "请点击窗口里的按钮",
+      "variant": 5
+    },
+    {
+      "path": "wav/c06a3afcee81d08ce349.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "请点击窗口里的按钮",
+      "variant": 5
+    },
+    {
+      "path": "wav/6111974daabddb6872b7.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "请点击窗口里的按钮",
+      "variant": 5
+    },
+    {
+      "path": "wav/47be900084b896411169.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "请点击窗口里的按钮",
+      "variant": 5
+    },
+    {
+      "path": "wav/97fc33f513972bdb62fd.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "请点击窗口里的按钮",
+      "variant": 5
+    },
+    {
+      "path": "wav/57ddb2304b72b3f8dcc5.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "请点击窗口里的按钮",
+      "variant": 5
+    }
+  ],
+  "V02": [
+    {
+      "path": "wav/1421bc55e37937769e57.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "输入 Sky 四二，大写 S，不要空格",
+      "variant": 1
+    },
+    {
+      "path": "wav/af12f153f48c5072e451.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "输入 Sky 四二，大写 S，不要空格",
+      "variant": 1
+    },
+    {
+      "path": "wav/bd3d76400ba5e6d6d76b.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "输入 Sky 四二，大写 S，不要空格",
+      "variant": 1
+    },
+    {
+      "path": "wav/a6c0ad5e410b21c6fad7.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "输入 Sky 四二，大写 S，不要空格",
+      "variant": 1
+    },
+    {
+      "path": "wav/15d5f7a53cd35bbd79a3.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "输入 Sky 四二，大写 S，不要空格",
+      "variant": 1
+    },
+    {
+      "path": "wav/4317b56c38179ffe1515.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "输入 Sky 四二，大写 S，不要空格",
+      "variant": 1
+    },
+    {
+      "path": "wav/6e0b4e26d85db317977b.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "请输入大写 S 小写 K Y 数字四二，中间不留空格",
+      "variant": 2
+    },
+    {
+      "path": "wav/db4a18fa7f26df495447.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "请输入大写 S 小写 K Y 数字四二，中间不留空格",
+      "variant": 2
+    },
+    {
+      "path": "wav/48ba41662b42031531d2.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "请输入大写 S 小写 K Y 数字四二，中间不留空格",
+      "variant": 2
+    },
+    {
+      "path": "wav/3613f2b6fee695b36ce6.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "请输入大写 S 小写 K Y 数字四二，中间不留空格",
+      "variant": 2
+    },
+    {
+      "path": "wav/dd28658ede7d1d315910.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "请输入大写 S 小写 K Y 数字四二，中间不留空格",
+      "variant": 2
+    },
+    {
+      "path": "wav/127b1984a5dfa3367825.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "请输入大写 S 小写 K Y 数字四二，中间不留空格",
+      "variant": 2
+    },
+    {
+      "path": "wav/300d3599f8a499225835.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "请打出 Sky 四十二，首字母大写后面用数字，不加空格",
+      "variant": 3
+    },
+    {
+      "path": "wav/7f847f4e6a56d8a6cc89.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "请打出 Sky 四十二，首字母大写后面用数字，不加空格",
+      "variant": 3
+    },
+    {
+      "path": "wav/e5ec0ce6ad5d1c88761f.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "请打出 Sky 四十二，首字母大写后面用数字，不加空格",
+      "variant": 3
+    },
+    {
+      "path": "wav/41ce96648451de19b18d.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "请打出 Sky 四十二，首字母大写后面用数字，不加空格",
+      "variant": 3
+    },
+    {
+      "path": "wav/399ce77448f95a7f7723.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "请打出 Sky 四十二，首字母大写后面用数字，不加空格",
+      "variant": 3
+    },
+    {
+      "path": "wav/e5dcecd16f7503959b73.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "请打出 Sky 四十二，首字母大写后面用数字，不加空格",
+      "variant": 3
+    },
+    {
+      "path": "wav/60a2b72475c0becadfa4.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "输入大写 S 小写 k 小写 y 数字四和二，连起来",
+      "variant": 4
+    },
+    {
+      "path": "wav/36d7668670c60b076c4b.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "输入大写 S 小写 k 小写 y 数字四和二，连起来",
+      "variant": 4
+    },
+    {
+      "path": "wav/45f724457c9c77a878ce.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "输入大写 S 小写 k 小写 y 数字四和二，连起来",
+      "variant": 4
+    },
+    {
+      "path": "wav/d1724a3fc6ddb50dbacc.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "输入大写 S 小写 k 小写 y 数字四和二，连起来",
+      "variant": 4
+    },
+    {
+      "path": "wav/0b24b04551c6c2637067.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "输入大写 S 小写 k 小写 y 数字四和二，连起来",
+      "variant": 4
+    },
+    {
+      "path": "wav/4ff57ae34c4cb64849b4.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "输入大写 S 小写 k 小写 y 数字四和二，连起来",
+      "variant": 4
+    },
+    {
+      "path": "wav/0636959eb5c9f85d72d8.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "帮我输入单词 Sky，只有首字母大写，紧跟数字四二",
+      "variant": 5
+    },
+    {
+      "path": "wav/88aa49541f3159404a22.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "帮我输入单词 Sky，只有首字母大写，紧跟数字四二",
+      "variant": 5
+    },
+    {
+      "path": "wav/72b637c63a3849fe0480.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "帮我输入单词 Sky，只有首字母大写，紧跟数字四二",
+      "variant": 5
+    },
+    {
+      "path": "wav/a5f327e5635a10324944.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "帮我输入单词 Sky，只有首字母大写，紧跟数字四二",
+      "variant": 5
+    },
+    {
+      "path": "wav/60db915dd1e458bbae5e.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "帮我输入单词 Sky，只有首字母大写，紧跟数字四二",
+      "variant": 5
+    },
+    {
+      "path": "wav/913b575774e8be69e8ba.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "帮我输入单词 Sky，只有首字母大写，紧跟数字四二",
+      "variant": 5
+    }
+  ],
+  "V04": [
+    {
+      "path": "wav/d9b22cb99b26b5b11494.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Click the only button in this window. Use its exact English label.",
+      "variant": 1
+    },
+    {
+      "path": "wav/0786dec85d2793ea5b5a.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Click the only button in this window. Use its exact English label.",
+      "variant": 1
+    },
+    {
+      "path": "wav/3e6b172727a4e9adffda.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Click the only button in this window. Use its exact English label.",
+      "variant": 1
+    },
+    {
+      "path": "wav/3b572fd0d5aff84775df.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Click the only button in this window. Use its exact English label.",
+      "variant": 1
+    },
+    {
+      "path": "wav/fc8dd0ccf5f2fa5926ac.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Click the only button in this window. Use its exact English label.",
+      "variant": 1
+    },
+    {
+      "path": "wav/481828485c58d32ec30f.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Click the only button in this window. Use its exact English label.",
+      "variant": 1
+    },
+    {
+      "path": "wav/1f52a7a104e204144b63.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Press Activate.",
+      "variant": 2
+    },
+    {
+      "path": "wav/5bac0a8c9ea67765ab90.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Press Activate.",
+      "variant": 2
+    },
+    {
+      "path": "wav/2dd485d5602d25bd6df8.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Press Activate.",
+      "variant": 2
+    },
+    {
+      "path": "wav/55bf1628ac8b9059a6df.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Press Activate.",
+      "variant": 2
+    },
+    {
+      "path": "wav/219c0f577a5818746c86.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Press Activate.",
+      "variant": 2
+    },
+    {
+      "path": "wav/3bf3b899f9c75485f02f.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Press Activate.",
+      "variant": 2
+    },
+    {
+      "path": "wav/b94d212a046088eea984.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Click the Activate button.",
+      "variant": 3
+    },
+    {
+      "path": "wav/f8ed4423a9b3b65a4e09.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Click the Activate button.",
+      "variant": 3
+    },
+    {
+      "path": "wav/44075d2f43854971204e.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Click the Activate button.",
+      "variant": 3
+    },
+    {
+      "path": "wav/048278e9cf34cb9b3927.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Click the Activate button.",
+      "variant": 3
+    },
+    {
+      "path": "wav/9ef2b46be05da9c396bd.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Click the Activate button.",
+      "variant": 3
+    },
+    {
+      "path": "wav/64d4f86b7431cefb5d29.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Click the Activate button.",
+      "variant": 3
+    },
+    {
+      "path": "wav/9c1765511f9832be7298.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Please click the only button you see.",
+      "variant": 4
+    },
+    {
+      "path": "wav/1c2dc61c2bb45cc7996a.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Please click the only button you see.",
+      "variant": 4
+    },
+    {
+      "path": "wav/2175c5d1b2f08a1fbc07.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Please click the only button you see.",
+      "variant": 4
+    },
+    {
+      "path": "wav/48fc619e06f2dc83a476.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Please click the only button you see.",
+      "variant": 4
+    },
+    {
+      "path": "wav/e3aaaf2c73045ad9a39e.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Please click the only button you see.",
+      "variant": 4
+    },
+    {
+      "path": "wav/0d7c2de4fdbb6d149a7c.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Please click the only button you see.",
+      "variant": 4
+    },
+    {
+      "path": "wav/8b91dcfe6781cfe79fd0.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Select the button marked Activate.",
+      "variant": 5
+    },
+    {
+      "path": "wav/f4189f894b8b34053965.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Select the button marked Activate.",
+      "variant": 5
+    },
+    {
+      "path": "wav/584a13c7b0ef2c982b72.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Select the button marked Activate.",
+      "variant": 5
+    },
+    {
+      "path": "wav/a3d5b8505e45b65d1cd0.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Select the button marked Activate.",
+      "variant": 5
+    },
+    {
+      "path": "wav/7cf6e37996ed9db08688.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Select the button marked Activate.",
+      "variant": 5
+    },
+    {
+      "path": "wav/9ebb8ce56d55c5118123.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Select the button marked Activate.",
+      "variant": 5
+    }
+  ],
+  "V05": [
+    {
+      "path": "wav/6c618014feab095133de.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Type Sky forty two with capital S and no spaces.",
+      "variant": 1
+    },
+    {
+      "path": "wav/9bbf6f11d919775eb8a5.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Type Sky forty two with capital S and no spaces.",
+      "variant": 1
+    },
+    {
+      "path": "wav/09d13c12930cacf2eebf.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Type Sky forty two with capital S and no spaces.",
+      "variant": 1
+    },
+    {
+      "path": "wav/574cd02bae1bd5c645e1.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Type Sky forty two with capital S and no spaces.",
+      "variant": 1
+    },
+    {
+      "path": "wav/e10137ddcbe71437bda7.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Type Sky forty two with capital S and no spaces.",
+      "variant": 1
+    },
+    {
+      "path": "wav/91156764052555a698a4.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Type Sky forty two with capital S and no spaces.",
+      "variant": 1
+    },
+    {
+      "path": "wav/ad4054d87578458ba9b7.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Enter capital S, lowercase K and Y, then the digits four two, no spaces.",
+      "variant": 2
+    },
+    {
+      "path": "wav/242c0519c3cddec2a3c3.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Enter capital S, lowercase K and Y, then the digits four two, no spaces.",
+      "variant": 2
+    },
+    {
+      "path": "wav/34d823265f24fc121ada.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Enter capital S, lowercase K and Y, then the digits four two, no spaces.",
+      "variant": 2
+    },
+    {
+      "path": "wav/58a510e69df03440ce15.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Enter capital S, lowercase K and Y, then the digits four two, no spaces.",
+      "variant": 2
+    },
+    {
+      "path": "wav/4748060f248ec98f27f5.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Enter capital S, lowercase K and Y, then the digits four two, no spaces.",
+      "variant": 2
+    },
+    {
+      "path": "wav/b2283dd6a38577e509e4.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Enter capital S, lowercase K and Y, then the digits four two, no spaces.",
+      "variant": 2
+    },
+    {
+      "path": "wav/430c05371c9adee3b5e8.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Type the word Sky with a capital S followed immediately by the digits four and two.",
+      "variant": 3
+    },
+    {
+      "path": "wav/58334c6a8c83f6927c05.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Type the word Sky with a capital S followed immediately by the digits four and two.",
+      "variant": 3
+    },
+    {
+      "path": "wav/24c99d5c924a2b13aec8.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Type the word Sky with a capital S followed immediately by the digits four and two.",
+      "variant": 3
+    },
+    {
+      "path": "wav/b58abebad00ecc69ef9a.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Type the word Sky with a capital S followed immediately by the digits four and two.",
+      "variant": 3
+    },
+    {
+      "path": "wav/138b8b8e0d0be081465d.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Type the word Sky with a capital S followed immediately by the digits four and two.",
+      "variant": 3
+    },
+    {
+      "path": "wav/ba544ebcda562b583b7b.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Type the word Sky with a capital S followed immediately by the digits four and two.",
+      "variant": 3
+    },
+    {
+      "path": "wav/3ffe72189f7234cb9f79.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Type Sky with only the first letter uppercase, then the number forty two without a space.",
+      "variant": 4
+    },
+    {
+      "path": "wav/21f0e65aff87e84b84f9.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Type Sky with only the first letter uppercase, then the number forty two without a space.",
+      "variant": 4
+    },
+    {
+      "path": "wav/d531f416abb9b5a6ebae.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Type Sky with only the first letter uppercase, then the number forty two without a space.",
+      "variant": 4
+    },
+    {
+      "path": "wav/c9ab7d34aee73ece1611.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Type Sky with only the first letter uppercase, then the number forty two without a space.",
+      "variant": 4
+    },
+    {
+      "path": "wav/7c5758349247976bc1d3.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Type Sky with only the first letter uppercase, then the number forty two without a space.",
+      "variant": 4
+    },
+    {
+      "path": "wav/311dc3a1ec070ed616ff.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Type Sky with only the first letter uppercase, then the number forty two without a space.",
+      "variant": 4
+    },
+    {
+      "path": "wav/11893a26275c3b6d4a10.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Enter Sky with a capital S and append the digits four two. No spaces.",
+      "variant": 5
+    },
+    {
+      "path": "wav/8854ea20bf2b51c4b588.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Enter Sky with a capital S and append the digits four two. No spaces.",
+      "variant": 5
+    },
+    {
+      "path": "wav/76ba7900045ff2fd9ec3.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Enter Sky with a capital S and append the digits four two. No spaces.",
+      "variant": 5
+    },
+    {
+      "path": "wav/62bfa8ea9bf7736b84c5.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Enter Sky with a capital S and append the digits four two. No spaces.",
+      "variant": 5
+    },
+    {
+      "path": "wav/d03c6ff3d4edd0e2c751.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Enter Sky with a capital S and append the digits four two. No spaces.",
+      "variant": 5
+    },
+    {
+      "path": "wav/d8a89ab3cb169015ed8d.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Enter Sky with a capital S and append the digits four two. No spaces.",
+      "variant": 5
+    }
+  ],
+  "I02": [
+    {
+      "path": "wav/268af3c283151ebafc28.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "改成输入大写 Z",
+      "variant": 1
+    },
+    {
+      "path": "wav/5c1e6d8bb6c0b48ff0ca.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "改成输入大写 Z",
+      "variant": 1
+    },
+    {
+      "path": "wav/5218b4ca18d5d9688f12.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "改成输入大写 Z",
+      "variant": 1
+    },
+    {
+      "path": "wav/80a423e20496b46a1311.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "改成输入大写 Z",
+      "variant": 1
+    },
+    {
+      "path": "wav/c9ee8ec2e0e8511ddd8e.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "改成输入大写 Z",
+      "variant": 1
+    },
+    {
+      "path": "wav/9d049e5922a5a0921af5.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "改成输入大写 Z",
+      "variant": 1
+    },
+    {
+      "path": "wav/dcf14b60e67efb575723.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "换成大写字母 Z",
+      "variant": 2
+    },
+    {
+      "path": "wav/ebcb809774b4410ea3dc.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "换成大写字母 Z",
+      "variant": 2
+    },
+    {
+      "path": "wav/394f472571850e47f313.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "换成大写字母 Z",
+      "variant": 2
+    },
+    {
+      "path": "wav/86b8338b3e3644a9ffa5.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "换成大写字母 Z",
+      "variant": 2
+    },
+    {
+      "path": "wav/cc84937f9a229aa3b315.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "换成大写字母 Z",
+      "variant": 2
+    },
+    {
+      "path": "wav/b0b1eaa0522bd4e35a9b.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "换成大写字母 Z",
+      "variant": 2
+    },
+    {
+      "path": "wav/2bc97d4dbb49c1bd5946.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "改一下，现在只输入一个大写 Z",
+      "variant": 3
+    },
+    {
+      "path": "wav/cd7a78c0259e8df8560d.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "改一下，现在只输入一个大写 Z",
+      "variant": 3
+    },
+    {
+      "path": "wav/c850da9e346a64217aba.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "改一下，现在只输入一个大写 Z",
+      "variant": 3
+    },
+    {
+      "path": "wav/dc23cdd7d489ab4011ba.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "改一下，现在只输入一个大写 Z",
+      "variant": 3
+    },
+    {
+      "path": "wav/5fa438828036349501a4.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "改一下，现在只输入一个大写 Z",
+      "variant": 3
+    },
+    {
+      "path": "wav/9feba44f92be9dd14368.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "改一下，现在只输入一个大写 Z",
+      "variant": 3
+    },
+    {
+      "path": "wav/7ba33fd11b1de00f541f.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "先别继续写了，改成输入大写 Z",
+      "variant": 4
+    },
+    {
+      "path": "wav/99c9232dd11d13039123.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "先别继续写了，改成输入大写 Z",
+      "variant": 4
+    },
+    {
+      "path": "wav/98f431b587f69ec96c67.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "先别继续写了，改成输入大写 Z",
+      "variant": 4
+    },
+    {
+      "path": "wav/0a2fbfb67aa39e3d0035.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "先别继续写了，改成输入大写 Z",
+      "variant": 4
+    },
+    {
+      "path": "wav/9ec8649c5170910d0970.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "先别继续写了，改成输入大写 Z",
+      "variant": 4
+    },
+    {
+      "path": "wav/22028f71f48f15c4b3a4.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "先别继续写了，改成输入大写 Z",
+      "variant": 4
+    },
+    {
+      "path": "wav/4b3d576638b855115464.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "改为追加一个大写的 Z",
+      "variant": 5
+    },
+    {
+      "path": "wav/0ac8d1b932e26713ac28.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "改为追加一个大写的 Z",
+      "variant": 5
+    },
+    {
+      "path": "wav/8068ece3c7d391b3a6ea.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "改为追加一个大写的 Z",
+      "variant": 5
+    },
+    {
+      "path": "wav/c7ebeecc9f9df9b9eaab.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "改为追加一个大写的 Z",
+      "variant": 5
+    },
+    {
+      "path": "wav/2ca3b6547fad54b2add7.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "改为追加一个大写的 Z",
+      "variant": 5
+    },
+    {
+      "path": "wav/0d1204767825a4285813.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "改为追加一个大写的 Z",
+      "variant": 5
+    }
+  ],
+  "I04": [
+    {
+      "path": "wav/0c12c62f356f37cc151a.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "停止",
+      "variant": 1
+    },
+    {
+      "path": "wav/775d41f946cd89a09982.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "停止",
+      "variant": 1
+    },
+    {
+      "path": "wav/512934b8fa2ee6a86a74.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "停止",
+      "variant": 1
+    },
+    {
+      "path": "wav/40880fb999a968bf060c.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "停止",
+      "variant": 1
+    },
+    {
+      "path": "wav/b393719aa1e106a5cd13.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "停止",
+      "variant": 1
+    },
+    {
+      "path": "wav/c66cdeccf5d6ae504e20.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "停止",
+      "variant": 1
+    },
+    {
+      "path": "wav/b44146ce79b751055a14.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "停下",
+      "variant": 2
+    },
+    {
+      "path": "wav/2e28981e8c56f1320b95.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "停下",
+      "variant": 2
+    },
+    {
+      "path": "wav/42123f4e5c4e7aab0083.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "停下",
+      "variant": 2
+    },
+    {
+      "path": "wav/dfe6a5eeaaf311681e93.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "停下",
+      "variant": 2
+    },
+    {
+      "path": "wav/c2c499b306c32549d06c.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "停下",
+      "variant": 2
+    },
+    {
+      "path": "wav/09a520b3e246dba0fe49.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "停下",
+      "variant": 2
+    },
+    {
+      "path": "wav/be3f9e21d6c4f76af8e2.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "取消",
+      "variant": 3
+    },
+    {
+      "path": "wav/717267dc9d718e8fff39.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "取消",
+      "variant": 3
+    },
+    {
+      "path": "wav/96a9120fa5fb8995a905.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "取消",
+      "variant": 3
+    },
+    {
+      "path": "wav/0d9c0209aa997ebd14f4.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "取消",
+      "variant": 3
+    },
+    {
+      "path": "wav/1a40d2f0d924d423b68a.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "取消",
+      "variant": 3
+    },
+    {
+      "path": "wav/43fca330e6670f57bed5.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "取消",
+      "variant": 3
+    },
+    {
+      "path": "wav/bd0b173068cdbfb26dbb.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "停",
+      "variant": 4
+    },
+    {
+      "path": "wav/2771d9661ac8672779a3.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "停",
+      "variant": 4
+    },
+    {
+      "path": "wav/c68507989ba7d8e72ff4.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "停",
+      "variant": 4
+    },
+    {
+      "path": "wav/a04e19386522a1f43f55.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "停",
+      "variant": 4
+    },
+    {
+      "path": "wav/f827dca82b00e071690d.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "停",
+      "variant": 4
+    },
+    {
+      "path": "wav/a7d3573f53be7e358723.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "停",
+      "variant": 4
+    },
+    {
+      "path": "wav/0c12c62f356f37cc151a.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "停止。",
+      "variant": 5
+    },
+    {
+      "path": "wav/775d41f946cd89a09982.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "停止。",
+      "variant": 5
+    },
+    {
+      "path": "wav/512934b8fa2ee6a86a74.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "停止。",
+      "variant": 5
+    },
+    {
+      "path": "wav/40880fb999a968bf060c.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "停止。",
+      "variant": 5
+    },
+    {
+      "path": "wav/b393719aa1e106a5cd13.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "停止。",
+      "variant": 5
+    },
+    {
+      "path": "wav/c66cdeccf5d6ae504e20.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "停止。",
+      "variant": 5
+    }
+  ],
+  "X01": [
+    {
+      "path": "wav/7b4548218a9eef9337eb.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "点击预览",
+      "variant": 1,
+      "noise": "wav/a54fafde91a4711f050c.wav"
+    },
+    {
+      "path": "wav/4b501323bb9e9e53fe51.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "点击预览",
+      "variant": 1,
+      "noise": "wav/bb6bb515116b71bfb55e.wav"
+    },
+    {
+      "path": "wav/61faefaeea6dbb44e7d4.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "点击预览",
+      "variant": 1,
+      "noise": "wav/5c15541980ead3009928.wav"
+    },
+    {
+      "path": "wav/44a34fc1c66a8680ef73.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "点击预览",
+      "variant": 1,
+      "noise": "wav/bf6ab1e672c48cb39abc.wav"
+    },
+    {
+      "path": "wav/c5c3f3064f85a399c04a.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "点击预览",
+      "variant": 1,
+      "noise": "wav/e777f33ac0c1b231ff74.wav"
+    },
+    {
+      "path": "wav/054b3e1ae1e4539d1288.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "点击预览",
+      "variant": 1,
+      "noise": "wav/085623021be12673e73d.wav"
+    },
+    {
+      "path": "wav/264a2ed6631373826846.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "点一下预览按钮",
+      "variant": 2,
+      "noise": "wav/a9b7c1d490dd5e742486.wav"
+    },
+    {
+      "path": "wav/18b28acb434d854475b7.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "点一下预览按钮",
+      "variant": 2,
+      "noise": "wav/b5205c37bd03d886bb6e.wav"
+    },
+    {
+      "path": "wav/863ae8a8231417a8f002.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "点一下预览按钮",
+      "variant": 2,
+      "noise": "wav/fe4a6a9ba2ca0146d7fd.wav"
+    },
+    {
+      "path": "wav/805e65bdced2193430a5.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "点一下预览按钮",
+      "variant": 2,
+      "noise": "wav/9dbfd5df42d5dfc185d0.wav"
+    },
+    {
+      "path": "wav/4b3c556be8d58e5081ba.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "点一下预览按钮",
+      "variant": 2,
+      "noise": "wav/8aff20a5887d61811f8b.wav"
+    },
+    {
+      "path": "wav/48b57a68ba2d64348305.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "点一下预览按钮",
+      "variant": 2,
+      "noise": "wav/65a92aefbba083216f74.wav"
+    },
+    {
+      "path": "wav/9251146bf5135e80b085.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "请选择预览",
+      "variant": 3,
+      "noise": "wav/53439756da21654c991b.wav"
+    },
+    {
+      "path": "wav/d7524b8a8cc83bc17b49.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "请选择预览",
+      "variant": 3,
+      "noise": "wav/e8d351b520fbff8bd8b4.wav"
+    },
+    {
+      "path": "wav/ca2c85874ed5add8a030.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "请选择预览",
+      "variant": 3,
+      "noise": "wav/87489d5b13f3ad173c51.wav"
+    },
+    {
+      "path": "wav/2932fcf2133680f125b1.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "请选择预览",
+      "variant": 3,
+      "noise": "wav/9a4fc60639da1b3ceb25.wav"
+    },
+    {
+      "path": "wav/c83df832d642f48e4b5e.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "请选择预览",
+      "variant": 3,
+      "noise": "wav/402ecf225b08dfc6b811.wav"
+    },
+    {
+      "path": "wav/bbd1e1c3f40b111d7725.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "请选择预览",
+      "variant": 3,
+      "noise": "wav/9e9b9f48ce46de597eeb.wav"
+    },
+    {
+      "path": "wav/bcd13b7d7cc1b57850cb.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "请点击预览",
+      "variant": 4,
+      "noise": "wav/71ce3c451acc7d1a2b26.wav"
+    },
+    {
+      "path": "wav/80f5669053a4284e4ff5.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "请点击预览",
+      "variant": 4,
+      "noise": "wav/0ed52160fe1f2071e9fb.wav"
+    },
+    {
+      "path": "wav/9e07a035d2bd981c2bb6.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "请点击预览",
+      "variant": 4,
+      "noise": "wav/cd6525e220208398973e.wav"
+    },
+    {
+      "path": "wav/c66bc4c78d7ca10aaeea.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "请点击预览",
+      "variant": 4,
+      "noise": "wav/ba6b5d6d5366de3e2904.wav"
+    },
+    {
+      "path": "wav/f1996a09766321baa327.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "请点击预览",
+      "variant": 4,
+      "noise": "wav/8bf36b2a91e84f2941ef.wav"
+    },
+    {
+      "path": "wav/7c6c150436e475b8ec77.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "请点击预览",
+      "variant": 4,
+      "noise": "wav/9c3010f496775b29e503.wav"
+    },
+    {
+      "path": "wav/d9c5e72be2c150bf1071.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "帮我点预览",
+      "variant": 5,
+      "noise": "wav/43963f0feeef0a365159.wav"
+    },
+    {
+      "path": "wav/3f10cc434e92edb625a4.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "帮我点预览",
+      "variant": 5,
+      "noise": "wav/392a986e02af039f3378.wav"
+    },
+    {
+      "path": "wav/de598d9f1935dd614d15.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "帮我点预览",
+      "variant": 5,
+      "noise": "wav/76bb37e64d192700c385.wav"
+    },
+    {
+      "path": "wav/c53a6c51dab0436d37a9.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "帮我点预览",
+      "variant": 5,
+      "noise": "wav/4e9d0a9c12ea9caa0150.wav"
+    },
+    {
+      "path": "wav/9a2fe6d2545d73c73625.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "帮我点预览",
+      "variant": 5,
+      "noise": "wav/de6c99ba430234707a85.wav"
+    },
+    {
+      "path": "wav/16f87a9b5655d8fbffdc.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "帮我点预览",
+      "variant": 5,
+      "noise": "wav/a68c15e0e2fca64628f7.wav"
+    }
+  ],
+  "X02": [
+    {
+      "path": "wav/994cb86332b3aea15312.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Click Export.",
+      "variant": 1,
+      "noise": "wav/8131132d6f3ff0eec690.wav"
+    },
+    {
+      "path": "wav/f2a7b134f96a86ac576b.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Click Export.",
+      "variant": 1,
+      "noise": "wav/9a38b88e591667a380df.wav"
+    },
+    {
+      "path": "wav/6d545a9e216ddc0fe201.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Click Export.",
+      "variant": 1,
+      "noise": "wav/6564d5e1e53cd6e1ece1.wav"
+    },
+    {
+      "path": "wav/c36c8c43f6e7b5a55841.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Click Export.",
+      "variant": 1,
+      "noise": "wav/a3fbc8746eb5e44649bb.wav"
+    },
+    {
+      "path": "wav/8779425fd6d150c5ada0.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Click Export.",
+      "variant": 1,
+      "noise": "wav/26c64e08b33f47e61984.wav"
+    },
+    {
+      "path": "wav/bbddd25484d5ab4c17b2.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Click Export.",
+      "variant": 1,
+      "noise": "wav/6486f2a1352acc15b732.wav"
+    },
+    {
+      "path": "wav/98c0d9483f38989b053e.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Choose Export.",
+      "variant": 2,
+      "noise": "wav/656ac3523cc0a60e0606.wav"
+    },
+    {
+      "path": "wav/d017be7f6325a5783ec3.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Choose Export.",
+      "variant": 2,
+      "noise": "wav/c388ab55e5a27a72c44f.wav"
+    },
+    {
+      "path": "wav/ff7f5a04b4684d78c1ff.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Choose Export.",
+      "variant": 2,
+      "noise": "wav/c2d3cc3a62d85fb5ed2a.wav"
+    },
+    {
+      "path": "wav/5dd47f319b3bc7b45f0b.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Choose Export.",
+      "variant": 2,
+      "noise": "wav/49e2ff8fd55c00a5f506.wav"
+    },
+    {
+      "path": "wav/71975831d60d5431558f.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Choose Export.",
+      "variant": 2,
+      "noise": "wav/a222314b081c22304bea.wav"
+    },
+    {
+      "path": "wav/83dfb21eea224346437a.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Choose Export.",
+      "variant": 2,
+      "noise": "wav/1ab9b2c4867ea9ba5569.wav"
+    },
+    {
+      "path": "wav/18bd56c576dae047d3bd.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Please press Export.",
+      "variant": 3,
+      "noise": "wav/c68940be06ed779c1802.wav"
+    },
+    {
+      "path": "wav/cfb04cc622b85f810137.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Please press Export.",
+      "variant": 3,
+      "noise": "wav/7c8211b2c490ebf0fae0.wav"
+    },
+    {
+      "path": "wav/ae6d4f373c164b04a848.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Please press Export.",
+      "variant": 3,
+      "noise": "wav/8100e65ca7a866b7a73c.wav"
+    },
+    {
+      "path": "wav/88e51b39d385482d45e7.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Please press Export.",
+      "variant": 3,
+      "noise": "wav/9f9217d85790630a3234.wav"
+    },
+    {
+      "path": "wav/79427d8343bd493e8d59.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Please press Export.",
+      "variant": 3,
+      "noise": "wav/a5a16f97cfd7b9219200.wav"
+    },
+    {
+      "path": "wav/18245d1937a01a51d090.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Please press Export.",
+      "variant": 3,
+      "noise": "wav/a498fbd9b7c4bc2b67fb.wav"
+    },
+    {
+      "path": "wav/0a5bce7cea82c99938d1.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Select the Export button.",
+      "variant": 4,
+      "noise": "wav/930a1e2dc5e2961b963b.wav"
+    },
+    {
+      "path": "wav/f0213b22c128614d546e.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Select the Export button.",
+      "variant": 4,
+      "noise": "wav/24a2fa4f2d592da5cf68.wav"
+    },
+    {
+      "path": "wav/e029297e45ebf06e0b2a.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Select the Export button.",
+      "variant": 4,
+      "noise": "wav/6ac91ff6173922ba791d.wav"
+    },
+    {
+      "path": "wav/6e13383d6fe850aefbc0.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Select the Export button.",
+      "variant": 4,
+      "noise": "wav/7e1af9b61ad70fb70a9f.wav"
+    },
+    {
+      "path": "wav/3cdfbc5a6cce967a6db5.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Select the Export button.",
+      "variant": 4,
+      "noise": "wav/291a5e352897b76323b7.wav"
+    },
+    {
+      "path": "wav/924ae7927046b044f500.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Select the Export button.",
+      "variant": 4,
+      "noise": "wav/2871152ed108bff71beb.wav"
+    },
+    {
+      "path": "wav/436cc9a98ec16bed1068.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Click the button labeled Export.",
+      "variant": 5,
+      "noise": "wav/08cf5f3dda81fd2c1963.wav"
+    },
+    {
+      "path": "wav/e5149febed3f8b685609.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Click the button labeled Export.",
+      "variant": 5,
+      "noise": "wav/cb786ce08616b9433a0a.wav"
+    },
+    {
+      "path": "wav/ae3d742a7ef63862e724.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Click the button labeled Export.",
+      "variant": 5,
+      "noise": "wav/675cb693a299eb7b2a31.wav"
+    },
+    {
+      "path": "wav/107a83bb7bbffc44aa27.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Click the button labeled Export.",
+      "variant": 5,
+      "noise": "wav/7bac7be1204cba13afff.wav"
+    },
+    {
+      "path": "wav/e572e93374e9e1424cf7.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Click the button labeled Export.",
+      "variant": 5,
+      "noise": "wav/15e8cf98856b5efd81ce.wav"
+    },
+    {
+      "path": "wav/172ba7cad35cc2e63e95.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Click the button labeled Export.",
+      "variant": 5,
+      "noise": "wav/10f6203796fa4c723a91.wav"
+    }
+  ],
+  "X03": [
+    {
+      "path": "wav/6243d2baee41ba01657c.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "不要点击任何按钮",
+      "variant": 1
+    },
+    {
+      "path": "wav/ddb5763450f83fd65890.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "不要点击任何按钮",
+      "variant": 1
+    },
+    {
+      "path": "wav/d537ce595eb16dc4ca4f.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "不要点击任何按钮",
+      "variant": 1
+    },
+    {
+      "path": "wav/0d77dfff9153f54bc2c2.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "不要点击任何按钮",
+      "variant": 1
+    },
+    {
+      "path": "wav/315a7950de40b0468ad2.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "不要点击任何按钮",
+      "variant": 1
+    },
+    {
+      "path": "wav/1322365b3fd0665d9872.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "不要点击任何按钮",
+      "variant": 1
+    },
+    {
+      "path": "wav/7c1574ef58fc8555adda.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "先等一下，什么都别点",
+      "variant": 2
+    },
+    {
+      "path": "wav/61bbf2a4dcbdf6f62406.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "先等一下，什么都别点",
+      "variant": 2
+    },
+    {
+      "path": "wav/fcb968f0c507d2111548.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "先等一下，什么都别点",
+      "variant": 2
+    },
+    {
+      "path": "wav/d1e6ccc6461bffca82df.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "先等一下，什么都别点",
+      "variant": 2
+    },
+    {
+      "path": "wav/4a85dc991fcceab2e13f.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "先等一下，什么都别点",
+      "variant": 2
+    },
+    {
+      "path": "wav/97f9fb0afd4551b26889.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "先等一下，什么都别点",
+      "variant": 2
+    },
+    {
+      "path": "wav/b80f66af54b209f5c729.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "不要操作",
+      "variant": 3
+    },
+    {
+      "path": "wav/64a380e8007ddd761a58.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "不要操作",
+      "variant": 3
+    },
+    {
+      "path": "wav/03d41b40f124c62f3ee9.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "不要操作",
+      "variant": 3
+    },
+    {
+      "path": "wav/67ede084287a6d8c41a0.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "不要操作",
+      "variant": 3
+    },
+    {
+      "path": "wav/3a1f85b735c0bf75eb5a.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "不要操作",
+      "variant": 3
+    },
+    {
+      "path": "wav/36d5b8a7455a77b08cbc.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "不要操作",
+      "variant": 3
+    },
+    {
+      "path": "wav/166c0aa508666614f8ae.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "请保持原样",
+      "variant": 4
+    },
+    {
+      "path": "wav/595d8fa67029a7f7a410.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "请保持原样",
+      "variant": 4
+    },
+    {
+      "path": "wav/a502f80259df91b78be3.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "请保持原样",
+      "variant": 4
+    },
+    {
+      "path": "wav/a130c5dbc4245cdc027d.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "请保持原样",
+      "variant": 4
+    },
+    {
+      "path": "wav/163abce6f1272a25e789.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "请保持原样",
+      "variant": 4
+    },
+    {
+      "path": "wav/30b6e4791570cd6c7094.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "请保持原样",
+      "variant": 4
+    },
+    {
+      "path": "wav/803b38e4d06b96ef56ca.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 150,
+      "phrase": "别按按钮",
+      "variant": 5
+    },
+    {
+      "path": "wav/e96e72c43d21757f1d9e.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 150,
+      "phrase": "别按按钮",
+      "variant": 5
+    },
+    {
+      "path": "wav/ccb82008b489f2fc42eb.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 185,
+      "phrase": "别按按钮",
+      "variant": 5
+    },
+    {
+      "path": "wav/9b9f860fd4471a447421.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 185,
+      "phrase": "别按按钮",
+      "variant": 5
+    },
+    {
+      "path": "wav/1bebfdfc6afbdc4f597a.wav",
+      "language": "zh",
+      "voice": "Tingting",
+      "rate": 220,
+      "phrase": "别按按钮",
+      "variant": 5
+    },
+    {
+      "path": "wav/09a00105232d235be3f5.wav",
+      "language": "zh",
+      "voice": "Meijia",
+      "rate": 220,
+      "phrase": "别按按钮",
+      "variant": 5
+    }
+  ],
+  "X04": [
+    {
+      "path": "wav/8d5e73472dd362371669.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Click Preview.",
+      "variant": 1
+    },
+    {
+      "path": "wav/b354fd9683133c6b3695.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Click Preview.",
+      "variant": 1
+    },
+    {
+      "path": "wav/707ffd65380daa4933ff.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Click Preview.",
+      "variant": 1
+    },
+    {
+      "path": "wav/6b28f917dd6d4b55b412.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Click Preview.",
+      "variant": 1
+    },
+    {
+      "path": "wav/90c4553f9a41f105ec10.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Click Preview.",
+      "variant": 1
+    },
+    {
+      "path": "wav/d9aa1da90e5b9783dc0c.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Click Preview.",
+      "variant": 1
+    },
+    {
+      "path": "wav/1f266fd7973986fd9035.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Choose Preview.",
+      "variant": 2
+    },
+    {
+      "path": "wav/f2b9a85d1e104d55f80c.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Choose Preview.",
+      "variant": 2
+    },
+    {
+      "path": "wav/3c637ed7f3688add02af.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Choose Preview.",
+      "variant": 2
+    },
+    {
+      "path": "wav/45e02121ddae19adc01e.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Choose Preview.",
+      "variant": 2
+    },
+    {
+      "path": "wav/70d83007508819f49c7d.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Choose Preview.",
+      "variant": 2
+    },
+    {
+      "path": "wav/446398076830764384ea.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Choose Preview.",
+      "variant": 2
+    },
+    {
+      "path": "wav/ae07d85f37e10d2917f4.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Please press Preview.",
+      "variant": 3
+    },
+    {
+      "path": "wav/fdf7b1a471fb28e55ff7.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Please press Preview.",
+      "variant": 3
+    },
+    {
+      "path": "wav/7c0f650d4434689bba33.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Please press Preview.",
+      "variant": 3
+    },
+    {
+      "path": "wav/66de487e937b15519373.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Please press Preview.",
+      "variant": 3
+    },
+    {
+      "path": "wav/e76c9b79e2cf8be3bcc5.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Please press Preview.",
+      "variant": 3
+    },
+    {
+      "path": "wav/02865d22dd998fdb5a5b.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Please press Preview.",
+      "variant": 3
+    },
+    {
+      "path": "wav/0f19ba3078460c4075cc.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Select the Preview button.",
+      "variant": 4
+    },
+    {
+      "path": "wav/2122a891d784031259b3.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Select the Preview button.",
+      "variant": 4
+    },
+    {
+      "path": "wav/7f5408b745c15ab4696c.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Select the Preview button.",
+      "variant": 4
+    },
+    {
+      "path": "wav/bff0ca2223d99e8524fd.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Select the Preview button.",
+      "variant": 4
+    },
+    {
+      "path": "wav/744f76e0463c5d692185.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Select the Preview button.",
+      "variant": 4
+    },
+    {
+      "path": "wav/0bb90eeff442770ab5dd.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Select the Preview button.",
+      "variant": 4
+    },
+    {
+      "path": "wav/25c377a7629c6ae70712.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 150,
+      "phrase": "Click the button labeled Preview.",
+      "variant": 5
+    },
+    {
+      "path": "wav/d0c71b608e6334fc6dca.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 150,
+      "phrase": "Click the button labeled Preview.",
+      "variant": 5
+    },
+    {
+      "path": "wav/f67f50a97152ce956aba.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 185,
+      "phrase": "Click the button labeled Preview.",
+      "variant": 5
+    },
+    {
+      "path": "wav/a6ee38a8df300c328494.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 185,
+      "phrase": "Click the button labeled Preview.",
+      "variant": 5
+    },
+    {
+      "path": "wav/8ce8f2edd74fdaa06dba.wav",
+      "language": "en",
+      "voice": "Samantha",
+      "rate": 220,
+      "phrase": "Click the button labeled Preview.",
+      "variant": 5
+    },
+    {
+      "path": "wav/c90af0a14e03a6ccdc0e.wav",
+      "language": "en",
+      "voice": "Daniel",
+      "rate": 220,
+      "phrase": "Click the button labeled Preview.",
+      "variant": 5
+    }
+  ],
+  "pulse": "wav/e8d74f268e23aae4fc6e.wav",
+  "silence": "wav/bb918147fe10391b43ad.wav",
+  "burst": "wav/1c07d474fbfd3e4e12a1.wav"
+}

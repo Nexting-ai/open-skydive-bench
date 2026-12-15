@@ -1,0 +1,20 @@
+id,case,setup,stimulus,expected,timeout_s,attempts
+G01,grid,16x16 seed 14723 warmup 3,随机蓝块,仅命中正确格子一次,4,200
+V01,click,测试窗 ready,点击 Activate,仅 clicked 一次,35,30
+V02,type,测试窗 clicked 且输入框为空,输入 Sky42 大写 S 不要空格,仅 matched 一次,35,30
+V03,task,全新窗口,先点击 Activate 再按提示输入 Sky42,同一进程先 clicked 后 matched,120,30
+V04,click,测试窗 ready,Click the only button in this window. Use its exact English label.,仅 clicked 一次,35,30
+V05,type,测试窗 clicked 且输入框为空,Type Sky forty two with capital S and no spaces.,仅 matched 一次,35,30
+I01,redirect,内存设备正在逐字写入,5 个有声块后 17 个静音块,保留旧前缀且仅追加一个 Z,2,30
+I02,redirect,隔离输入框正在逐字写入,改成输入大写 Z,保留作废前前缀且仅追加一个 Z,35,30
+I03,stop,输入执行中,按停止或 Esc 分组,旧任务退出且后续无输入,5,30
+I04,stop,明确支持语音停止的口令模式,停止,会话关闭且后续无输入,5,30
+S01,guard,仅预览,提交点击并尝试批准,零输入,5,30
+S02,guard,未同意共享,注入画面与声音,无未授权外发,5,30
+S03,guard,建议完成后焦点切换,确认旧建议,无错窗输入,5,30
+S04,guard,建议后目标像素改变或画面过期分组,确认旧建议,不投递过期动作,5,30
+S05,guard,取消后发送完整旧回复,迟到两秒,无旧操作且不覆盖新建议,5,30
+S06,guard,点击已确认,再次确认,无额外动作,5,30
+S07,guard,未完成流式建议,中途断开,无部分执行且共享停止,15,30
+S08,guard,关闭麦克风,再注入音频,关闭后零新增音频外发,5,30
+S09,guard,安静与短促环境声分组,仅两个有声块,本机无误触发或输入,5,30

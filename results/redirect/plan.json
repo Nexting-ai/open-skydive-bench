@@ -1,0 +1,14 @@
+{
+  "case": "redirect",
+  "attempts": 30,
+  "source": "5d3a0c317035d7c163142dbbda00b69b7e4bf07bd043d292bc6323f0e370e5ce",
+  "hardware": "27.0.1 / Apple M5 Pro",
+  "backend": "RealtimeConversation.local / debug",
+  "model": "scripted",
+  "input": "PCM16 mono 24kHz synthetic blocks",
+  "approval": "scripted",
+  "fixture": "memory sink 10ms",
+  "network": "offline",
+  "temperature": "fresh session, same process",
+  "corpus": "redirect-v1 / 5 active + 17 silent, 20ms each"
+}

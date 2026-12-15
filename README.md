@@ -1,0 +1,52 @@
+# OpenSkydive Bench
+
+Measure how quickly a computer-use agent acts, whether it stops after a correction, and whether the final files reflect the latest request. The judge runs separately from [OpenSkydive](https://github.com/Nexting-ai/open-skydive) and [Nexting](https://github.com/Nexting-ai/nexting). The default test uses Python 3.9+ and the standard library. It needs no model, account, microphone or desktop control.
+
+## Run a paired check
+
+From the repository root, use a new output directory for every run.
+
+```sh
+python3 -B -m unittest
+cd Skydive-v2
+python3 -B -m unittest
+python3 -B replay_archive.py
+base="$(mktemp -d)"
+python3 -B run_pair.py "$base/pair" --seed 824517
+cat "$base/pair/pair.md"
+```
+
+The two sample adapters deliberately disagree on revised approvals. Expect 24/24 and 18/24 on the virtual files. The separate **archived** 27-task check includes a blue grid, two voice tests and 24 file tasks. The slower-to-stop strategy clicked blue 14 more times after the instruction changed, even though it hit red sooner. Both adapters used scripted decisions. [Review raw trials and limitations](Skydive-v2/evidence/README.md).
+
+## Connect an agent
+
+Use the [stdio adapter protocol](Skydive-v2/adapters.md) for headless runs. Each trial launches an executable with your user privileges. Use trusted adapters and isolate untrusted models from the judge and its answers. A remote endpoint receives the selected test inputs and may charge for inference.
+
+| Workstream | Entry |
+| --- | --- |
+| 65-trial plan and scoring rules | [Suite](Skydive-v2/README.md) · [Protocol](Skydive-v2/protocol.md) |
+| Historical timing and model decisions | [Timing audit](Skydive-v2/audit.py) · [Re-score decisions](Skydive-v2/recheck.py) |
+| 590 action and 480 session cases | [Dataset v1](Dataset-v1/README.md) |
+| macOS product and simulated MCP clients | [Product checks](Product/README.md) |
+| Earlier interruption and grid baselines | [Scorer](score.py) · [Recorded events](results) |
+
+## Local audio
+
+The repository includes hashes, timings, prompts and generation scripts. It excludes system voice recordings, private runtimes, model weights and personal desktop captures. Planning and archived re-scoring use [reference metadata](Nexting-Voice/manifest.json). For **new** voice, check or all-track trials, generate local PCM first on macOS with Meijia and Tingting installed. Run from the repository root.
+
+```sh
+base="$(mktemp -d)"
+python3 -B Nexting-Voice/generate.py "$base/audio"
+export SKYDIVE_AUDIO="$base/audio"
+python3 -B Skydive-v2/suite.py plan "$base/plan" --seed 824517
+```
+
+Keep that variable and the same files for both adapters and the comparison. Local synthesis can change the timing and hash. The sample voice recognizer requires additional [ASR dependencies](Skydive-v2/evidence/README.md). Never count an unsupported trial as a pass.
+
+For a new Dataset v1 corpus, use a clean temporary copy on macOS with NumPy, Pillow and the voices listed in [audio.py](Dataset-v1/tools/audio.py). Run `Dataset-v1/build-local "$base/corpus"` with a new destination. This generates the stimuli, rebuilds the matching labels, checks integrity and creates a local viewer. Keep generated results separate from the frozen reference.
+
+## 产品联调
+
+先按上面的命令跑离线自检。评测代码和应用可以分别开发。需要验证浮窗时，在 macOS 上把[已验证的语音分支源码](https://github.com/Nexting-ai/open-skydive/tree/83edd081e3d2a6e37687ebe24bf4c66a4ad0252b)放在相邻的 open-skydive 目录，或设置 OPENSKY_SOURCE 指向该目录，然后执行 `./check-product`。默认只启动模拟客户端和本轮构建的工具进程。真实麦克风、桌面操作和外部模型需要单独验收。
+
+[MIT License](LICENSE)

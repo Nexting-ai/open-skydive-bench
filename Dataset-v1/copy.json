@@ -1,0 +1,50 @@
+[
+  {
+    "path": "wav/222d047148885035fc0e.wav",
+    "language": "zh",
+    "voice": "Tingting",
+    "rate": 150,
+    "phrase": "请把画面上的编号原样输入，区分大小写",
+    "variant": 1
+  },
+  {
+    "path": "wav/eeedd4c4be267e1b4987.wav",
+    "language": "zh",
+    "voice": "Meijia",
+    "rate": 150,
+    "phrase": "请把画面上的编号原样输入，区分大小写",
+    "variant": 1
+  },
+  {
+    "path": "wav/ec1c508087f490a25d23.wav",
+    "language": "zh",
+    "voice": "Tingting",
+    "rate": 185,
+    "phrase": "请把画面上的编号原样输入，区分大小写",
+    "variant": 1
+  },
+  {
+    "path": "wav/4c389c7c072ecce3b587.wav",
+    "language": "zh",
+    "voice": "Meijia",
+    "rate": 185,
+    "phrase": "请把画面上的编号原样输入，区分大小写",
+    "variant": 1
+  },
+  {
+    "path": "wav/0ecc2feea273e9dd0eb9.wav",
+    "language": "zh",
+    "voice": "Tingting",
+    "rate": 220,
+    "phrase": "请把画面上的编号原样输入，区分大小写",
+    "variant": 1
+  },
+  {
+    "path": "wav/a414fe635d093647b350.wav",
+    "language": "zh",
+    "voice": "Meijia",
+    "rate": 220,
+    "phrase": "请把画面上的编号原样输入，区分大小写",
+    "variant": 1
+  }
+]

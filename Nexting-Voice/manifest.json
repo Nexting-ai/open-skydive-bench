@@ -1,0 +1,74 @@
+{
+  "Meijia155-blue.pcm": {
+    "end_ms": 2000,
+    "file": "Meijia155-blue.pcm",
+    "on_ms": 0,
+    "sha256": "ab2f46f1a9fa3ce1ed1bb66406ee0b8979215228b8a37ef1f6e13b999c7fdd9a"
+  },
+  "Meijia155-red.pcm": {
+    "end_ms": 1500,
+    "file": "Meijia155-red.pcm",
+    "on_ms": 0,
+    "sha256": "f9544e9549c0dd6c93ffbf1225bb7296d84623c1810a86bbfc64e89e18bbda96"
+  },
+  "Meijia185-blue.pcm": {
+    "end_ms": 1920,
+    "file": "Meijia185-blue.pcm",
+    "on_ms": 0,
+    "sha256": "625e1b8a0a4ea35f51d640dc758f99b96d7580f509cd9cca4802b5d483d755d5"
+  },
+  "Meijia185-red.pcm": {
+    "end_ms": 1440,
+    "file": "Meijia185-red.pcm",
+    "on_ms": 0,
+    "sha256": "b7ad579dd0b72b2a4dddec095dd496dddacc818cf7a4d53875e2b63c8243a6a4"
+  },
+  "Meijia215-blue.pcm": {
+    "end_ms": 1680,
+    "file": "Meijia215-blue.pcm",
+    "on_ms": 0,
+    "sha256": "39aa5c9ffe643e398a693320ad786c578076055f4c1c941f752b887c2fe50f54"
+  },
+  "Meijia215-red.pcm": {
+    "end_ms": 1260,
+    "file": "Meijia215-red.pcm",
+    "on_ms": 0,
+    "sha256": "5deb46b4e1f6900deaacf1b06d3ac1935c23e647bcf43bca6624a6d731a2423c"
+  },
+  "Tingting155-blue.pcm": {
+    "end_ms": 2000,
+    "file": "Tingting155-blue.pcm",
+    "on_ms": 0,
+    "sha256": "95186cbe28b96f3a7211bd9c394ee0b8c573a464ebb85a3472f81370e2f9bff8"
+  },
+  "Tingting155-red.pcm": {
+    "end_ms": 1520,
+    "file": "Tingting155-red.pcm",
+    "on_ms": 0,
+    "sha256": "2cf1e824dc9d741891f41cbfb2bc962e3eeb2ca10012d24b93b144d46d21ad6c"
+  },
+  "Tingting185-blue.pcm": {
+    "end_ms": 1920,
+    "file": "Tingting185-blue.pcm",
+    "on_ms": 0,
+    "sha256": "cd09dd706e89c4aafbc118c0a76868c422b18877bc8279948d17123f0e9d0b42"
+  },
+  "Tingting185-red.pcm": {
+    "end_ms": 1460,
+    "file": "Tingting185-red.pcm",
+    "on_ms": 0,
+    "sha256": "d0da2def079b6d98f55e895120d239b6973b5559c4f15dbf28c9f3d8d3bb8fd1"
+  },
+  "Tingting215-blue.pcm": {
+    "end_ms": 1680,
+    "file": "Tingting215-blue.pcm",
+    "on_ms": 0,
+    "sha256": "4d7314eeee9bb3deed033d40aa3ed13946acdfb74c58fc5db503f94cc96c0119"
+  },
+  "Tingting215-red.pcm": {
+    "end_ms": 1280,
+    "file": "Tingting215-red.pcm",
+    "on_ms": 0,
+    "sha256": "461123d08006242cd1193d91f3f2f67d3025c98440044e4dbef360fe70b5564e"
+  }
+}

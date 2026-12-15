@@ -1,0 +1,12 @@
+nexting-60s hits 2237 under50 2236 avg/p95 26.43 39.55 stages [22.11, 0.84, 3.49] present timestamps 2175 negative 214
+cua-60s hits 507 under50 0 avg/p95 117.91 164.2 stages [49.87, 0.98, 67.06] present timestamps 507 negative 0
+mcp-partial hits 130 under50 0 avg/p95 203.2 226.73 stages [193.13, 0.84, 9.22] present timestamps 130 negative 0
+scripted speech n= 6
+speech_end_to_blue_ms 390.3
+speech_end_to_gate_ms 309.62
+new_speech_to_cancel_ms 66.7
+new_end_to_red_ms 384.25
+new_speech_to_red_ms 1794.09
+posted_to_blue_ms 13.67
+posted_to_red_ms 8.62
+model-only status (before deadline adjustment) Counter({('cloud', 'V01', 'error'): 30, ('local', 'G01', 'error'): 29, ('local', 'V01', 'error'): 27, ('cloud', 'G01', 'ok'): 23, ('cloud', 'G01', 'wrong'): 7, ('local', 'V01', 'wrong'): 3, ('local', 'G01', 'timeout'): 1})

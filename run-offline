@@ -1,0 +1,37 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+src="${1:-../open-skydive}"
+[[ -f "$src/Sources/AssistantCore/RealtimeConversation.swift" ]] || { echo 'Expected the OpenSkydive 0.3 project path' >&2; exit 2; }
+if command -v nexting-swift >/dev/null; then
+  base="${OPENSKY_BENCH_ROOT:-${TMPDIR:-/tmp}}"
+  swift_cmd=(nexting-swift skydive-evaluation)
+else
+  base="${TMPDIR:-/tmp}"
+  swift_cmd=(swift)
+fi
+out="$(mktemp -d "$base/skydive-bench.XXXXXXXX")"
+echo "Results: $out"
+mkdir "$out/suite" "$out/tmp"
+export TMPDIR="$out/tmp" BENCH_OUTPUT="$out/rows.jsonl"
+unset OPENSKY_REALTIME_LOOPBACK LIVE_TEST_PORT
+cp -R "$src/Package.swift" "$src/Sources" "$src/Tests" "$out/suite/"
+cp InterruptionBench.swift "$out/suite/Tests/AssistantCoreTests/"
+(cd "$out/suite"; shasum -a 256 Package.swift Sources/AssistantCore/*.swift Tests/AssistantCoreTests/InterruptionBench.swift) > "$out/source.sha256"
+python3 - "$out" <<'PY'
+from pathlib import Path
+import json, hashlib, platform, subprocess, sys
+d=Path(sys.argv[1])
+plan=dict(case="redirect", attempts=30, source=hashlib.sha256((d/"source.sha256").read_bytes()).hexdigest(),
+          hardware=platform.mac_ver()[0] + " / " + subprocess.check_output(["sysctl","-n","machdep.cpu.brand_string"], text=True).strip(),
+          backend="RealtimeConversation.local / debug", model="scripted", input="PCM16 mono 24kHz synthetic blocks",
+          approval="scripted", fixture="memory sink 10ms", network="offline", temperature="fresh session, same process",
+          corpus="redirect-v1 / 5 active + 17 silent, 20ms each")
+(d/"plan.json").write_text(json.dumps(plan,indent=2)+"\n")
+PY
+touch "$BENCH_OUTPUT"
+rc=0
+(cd "$out/suite"; "${swift_cmd[@]}" test --filter offlineInterruptionBenchmark) > "$out/test.log" 2>&1 || rc=$?
+tail -10 "$out/test.log"
+python3 -B score.py "$out/plan.json" "$BENCH_OUTPUT" | tee "$out/summary.json"
+exit "$rc"
