@@ -31,6 +31,12 @@ import SwiftUI
         Task {
             do {
                 #if WARM_BENCH
+                #if VERIFIED_JOBS
+                if args == ["--replay-job"] {
+                    try await PolicyBoard.replay(warm: true, background: true)
+                    exit(0)
+                }
+                #endif
                 #if STREAM_TURNS
                 if #available(macOS 26, *), args.first == "--stream-turns" {
                     try await LiveAgent.run(Array(args.dropFirst()), local: false, grid: true, stream: true)

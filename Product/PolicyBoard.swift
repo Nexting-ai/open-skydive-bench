@@ -67,7 +67,7 @@ import QuartzCore
         loop?.ingest(try sample())
     }
 
-    static func replay(warm: Bool = false) async throws {
+    static func replay(warm: Bool = false, background: Bool = false) async throws {
         let raw = FileHandle.standardInput.readDataToEndOfFile()
         guard raw.count <= 4096, let payload = try JSONSerialization.jsonObject(with: raw) as? [String:Any],
               case .setChecked(let ids, let value) = try DesktopPolicy.parse(payload) else {
@@ -75,10 +75,10 @@ import QuartzCore
         }
         let folder = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
         let board = PolicyBoard(warmChecks: warm ? try warmChecks(in: folder) : nil)
-        try await board.execute(.setChecked(ids, value))
+        try await board.execute(.setChecked(ids, value), background: background)
     }
 
-    func execute(_ policy: DesktopPolicy) async throws {
+    func execute(_ policy: DesktopPolicy, background: Bool = false) async throws {
         let loop = LiveLoop(device: self)
         self.loop = loop
         loop.start(planner: nil, live: true, automatic: true)
@@ -87,6 +87,24 @@ import QuartzCore
         loop.ingest(try sample())
         try access.grant()
         let shot = try access.observe(items: items)
+        #if VERIFIED_JOBS
+        if background {
+            let jobs = DesktopJobs()
+            defer { jobs.invalidate() }
+            let id = try access.enqueueChecked(id: shot.id, policy: policy, source: self, jobs: jobs) {
+                guard loop.active, loop.latest?.frame.targetPID == 42 else { throw CancellationError() }
+            }
+            guard jobs.receipt(id)?.state == .pending else { throw AssistantError("Missing pending receipt") }
+            print("pending", CACurrentMediaTime(), id.uuidString)
+            fflush(nil)
+            let receipt = try await jobs.wait(id, timeout: .seconds(6))
+            guard receipt.state == .verified else { throw AssistantError("Unverified plan") }
+            print("readyJob", CACurrentMediaTime(), id.uuidString)
+            fflush(nil)
+            return
+        }
+        #endif
+        guard !background else { throw AssistantError("Rebuild against a product with desktop jobs") }
         _ = try await access.perform(id: shot.id, policy: policy, source: self)
     }
 }

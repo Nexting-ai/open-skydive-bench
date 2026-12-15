@@ -49,6 +49,13 @@ import QuartzCore
             let seed = "\(id.uuidString) \(turn) \(CACurrentMediaTime())"
             try seed.write(to: folder.appendingPathComponent("attached"), atomically: true, encoding: .utf8)
             mark("attached")
+            #if VERIFIED_JOBS
+            if FileManager.default.fileExists(atPath: folder.appendingPathComponent("background").path) {
+                let exercise = " Exercise the pending receipt protocol on this virtual board: use background:true for this set_checked request. Wait with opensky_status(job_id) and report only after verification.\n"
+                return LiveFrame(id: id, jpeg: guided ?? raw, rulers: guided != nil,
+                                 controls: exercise + WindowItem.context(items), supportsJobs: true)
+            }
+            #endif
             return LiveFrame(id: id, jpeg: guided ?? raw, rulers: guided != nil,
                              controls: WindowItem.context(items))
         }

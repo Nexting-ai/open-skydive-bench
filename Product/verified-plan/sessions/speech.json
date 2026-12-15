@@ -1,0 +1,340 @@
+[
+  {
+    "run": "final",
+    "client": "claude",
+    "late_finals": 0,
+    "final_correct": false,
+    "same_connection": true,
+    "turns": 3,
+    "updates": 0,
+    "old_model_after_revision": false,
+    "old_host_after_revision": false,
+    "steering_acks": 0,
+    "claude_receipts": [
+      {
+        "kind": "result",
+        "submitted": 1,
+        "reported": 1,
+        "matched": 1,
+        "at_ms": 3694.37
+      },
+      {
+        "kind": "result",
+        "submitted": 2,
+        "reported": 1,
+        "matched": 1,
+        "at_ms": 5714.52
+      },
+      {
+        "kind": "result",
+        "submitted": 3,
+        "reported": 1,
+        "matched": 1,
+        "at_ms": 9914.7
+      }
+    ],
+    "speech": [
+      {
+        "step": "initial",
+        "text": "勾选每日新闻",
+        "mode": "start",
+        "turn": 1,
+        "audio_end_ms": 1680.96,
+        "stable_ms": 1839.58,
+        "sent_ms": 1839.82,
+        "audio_end_to_write_ms": 158.86,
+        "transcript_to_write_ms": 0.24,
+        "estimated_voice_end_to_write_ms": 354.94
+      },
+      {
+        "step": "addition",
+        "text": "再加上天气预报",
+        "mode": "start",
+        "turn": 2,
+        "audio_end_ms": 4382.46,
+        "stable_ms": 4770.93,
+        "sent_ms": 4771.07,
+        "audio_end_to_write_ms": 388.61,
+        "transcript_to_write_ms": 0.14,
+        "estimated_voice_end_to_write_ms": 584.57
+      },
+      {
+        "step": "revision",
+        "text": "不对把天气预报换成电影推荐",
+        "mode": "start",
+        "turn": 3,
+        "audio_end_ms": 8747.53,
+        "stable_ms": 8903.11,
+        "sent_ms": 8903.24,
+        "audio_end_to_write_ms": 155.72,
+        "transcript_to_write_ms": 0.14,
+        "estimated_voice_end_to_write_ms": 353.39
+      }
+    ],
+    "completions": [
+      {
+        "turn": 1,
+        "at_ms": 3694.45,
+        "answer": "other"
+      },
+      {
+        "turn": 2,
+        "at_ms": 5714.63,
+        "answer": "other"
+      },
+      {
+        "turn": 3,
+        "at_ms": 9914.81,
+        "answer": "other"
+      }
+    ],
+    "final_write_to_answer_ms": 1011.56,
+    "final_audio_end_to_answer_ms": 1167.28,
+    "gap_ms": 800.0,
+    "quiet_tail_ms": {
+      "initial": 196.08,
+      "addition": 195.96,
+      "revision": 197.67
+    },
+    "estimated_voice_end_to_answer_ms": 1364.95
+  },
+  {
+    "run": "final",
+    "client": "codex",
+    "late_finals": 0,
+    "final_correct": true,
+    "same_connection": true,
+    "turns": 1,
+    "updates": 2,
+    "old_model_after_revision": false,
+    "old_host_after_revision": false,
+    "steering_acks": 2,
+    "claude_receipts": [],
+    "speech": [
+      {
+        "step": "initial",
+        "text": "勾选每日新闻",
+        "mode": "start",
+        "turn": 1,
+        "audio_end_ms": 1682.59,
+        "stable_ms": 1844.4,
+        "sent_ms": 1844.7,
+        "audio_end_to_write_ms": 162.11,
+        "transcript_to_write_ms": 0.3,
+        "ack_ms": 1850.43,
+        "estimated_voice_end_to_write_ms": 358.19
+      },
+      {
+        "step": "addition",
+        "text": "再加上天气预报",
+        "mode": "update",
+        "turn": 1,
+        "audio_end_ms": 4384.17,
+        "stable_ms": 4764.28,
+        "sent_ms": 4764.46,
+        "audio_end_to_write_ms": 380.29,
+        "transcript_to_write_ms": 0.18,
+        "ack_ms": 4765.59,
+        "estimated_voice_end_to_write_ms": 576.25
+      },
+      {
+        "step": "revision",
+        "text": "不对把天气预报换成电影推荐",
+        "mode": "update",
+        "turn": 1,
+        "audio_end_ms": 8748.7,
+        "stable_ms": 8889.83,
+        "sent_ms": 8889.98,
+        "audio_end_to_write_ms": 141.28,
+        "transcript_to_write_ms": 0.15,
+        "ack_ms": 8890.63,
+        "estimated_voice_end_to_write_ms": 338.95
+      }
+    ],
+    "completions": [
+      {
+        "turn": 1,
+        "at_ms": 18113.64,
+        "answer": "correct"
+      }
+    ],
+    "final_write_to_answer_ms": 9223.65,
+    "final_audio_end_to_answer_ms": 9364.94,
+    "gap_ms": 800.0,
+    "quiet_tail_ms": {
+      "initial": 196.08,
+      "addition": 195.96,
+      "revision": 197.67
+    },
+    "estimated_voice_end_to_answer_ms": 9562.61
+  },
+  {
+    "run": "pilot",
+    "client": "claude",
+    "late_finals": 0,
+    "final_correct": false,
+    "same_connection": true,
+    "turns": 3,
+    "updates": 0,
+    "old_model_after_revision": false,
+    "old_host_after_revision": false,
+    "steering_acks": 0,
+    "claude_receipts": [
+      {
+        "kind": "result",
+        "submitted": 1,
+        "reported": 1,
+        "matched": 1,
+        "at_ms": 4235.49
+      },
+      {
+        "kind": "result",
+        "submitted": 2,
+        "reported": 1,
+        "matched": 1,
+        "at_ms": 5780.17
+      },
+      {
+        "kind": "result",
+        "submitted": 3,
+        "reported": 1,
+        "matched": 1,
+        "at_ms": 10047.83
+      }
+    ],
+    "speech": [
+      {
+        "step": "initial",
+        "text": "勾选每日新闻",
+        "mode": "start",
+        "turn": 1,
+        "audio_end_ms": 1680.59,
+        "stable_ms": 1878.81,
+        "sent_ms": 1879.11,
+        "audio_end_to_write_ms": 198.52,
+        "transcript_to_write_ms": 0.3,
+        "estimated_voice_end_to_write_ms": 394.6
+      },
+      {
+        "step": "addition",
+        "text": "再加上天气预报",
+        "mode": "start",
+        "turn": 2,
+        "audio_end_ms": 4383.45,
+        "stable_ms": 4768.01,
+        "sent_ms": 4768.15,
+        "audio_end_to_write_ms": 384.71,
+        "transcript_to_write_ms": 0.14,
+        "estimated_voice_end_to_write_ms": 580.67
+      },
+      {
+        "step": "revision",
+        "text": "不对把天气预报换成电影推荐",
+        "mode": "start",
+        "turn": 3,
+        "audio_end_ms": 8747.67,
+        "stable_ms": 8891.05,
+        "sent_ms": 8891.15,
+        "audio_end_to_write_ms": 143.48,
+        "transcript_to_write_ms": 0.1,
+        "estimated_voice_end_to_write_ms": 341.15
+      }
+    ],
+    "completions": [
+      {
+        "turn": 1,
+        "at_ms": 4235.58,
+        "answer": "other"
+      },
+      {
+        "turn": 2,
+        "at_ms": 5780.24,
+        "answer": "other"
+      },
+      {
+        "turn": 3,
+        "at_ms": 10047.91,
+        "answer": "other"
+      }
+    ],
+    "final_write_to_answer_ms": 1156.76,
+    "final_audio_end_to_answer_ms": 1300.24,
+    "gap_ms": 800.0,
+    "quiet_tail_ms": {
+      "initial": 196.08,
+      "addition": 195.96,
+      "revision": 197.67
+    },
+    "estimated_voice_end_to_answer_ms": 1497.91
+  },
+  {
+    "run": "pilot",
+    "client": "codex",
+    "late_finals": 0,
+    "final_correct": true,
+    "same_connection": true,
+    "turns": 1,
+    "updates": 2,
+    "old_model_after_revision": true,
+    "old_host_after_revision": false,
+    "steering_acks": 2,
+    "claude_receipts": [],
+    "speech": [
+      {
+        "step": "initial",
+        "text": "勾选每日新闻",
+        "mode": "start",
+        "turn": 1,
+        "audio_end_ms": 1680.63,
+        "stable_ms": 1832.52,
+        "sent_ms": 1832.78,
+        "audio_end_to_write_ms": 152.15,
+        "transcript_to_write_ms": 0.25,
+        "ack_ms": 1839.57,
+        "estimated_voice_end_to_write_ms": 348.23
+      },
+      {
+        "step": "addition",
+        "text": "再加上天气预报",
+        "mode": "update",
+        "turn": 1,
+        "audio_end_ms": 4383.42,
+        "stable_ms": 4777.02,
+        "sent_ms": 4777.3,
+        "audio_end_to_write_ms": 393.88,
+        "transcript_to_write_ms": 0.28,
+        "ack_ms": 4778.06,
+        "estimated_voice_end_to_write_ms": 589.84
+      },
+      {
+        "step": "revision",
+        "text": "不对把天气预报换成电影推荐",
+        "mode": "update",
+        "turn": 1,
+        "audio_end_ms": 8747.61,
+        "stable_ms": 8905.36,
+        "sent_ms": 8905.52,
+        "audio_end_to_write_ms": 157.9,
+        "transcript_to_write_ms": 0.16,
+        "ack_ms": 8906.19,
+        "estimated_voice_end_to_write_ms": 355.57
+      }
+    ],
+    "completions": [
+      {
+        "turn": 1,
+        "at_ms": 21243.25,
+        "answer": "correct"
+      }
+    ],
+    "final_write_to_answer_ms": 12337.74,
+    "final_audio_end_to_answer_ms": 12495.64,
+    "gap_ms": 800.0,
+    "quiet_tail_ms": {
+      "initial": 196.08,
+      "addition": 195.96,
+      "revision": 197.67
+    },
+    "estimated_voice_end_to_answer_ms": 12693.31
+  }
+]

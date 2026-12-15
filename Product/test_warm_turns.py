@@ -1,4 +1,6 @@
 import json
+import sys
+import threading
 import wave
 from pathlib import Path
 import runpy
@@ -43,6 +45,10 @@ class WarmTurns(unittest.TestCase):
                 warm_turns.write_clip(folder/f'{n}.wav', raw)
             with patch('runpy.run_path', return_value={'policy_image': lambda _: {'data': ''}}):
                 warm_turns.prepare(probe, folder/'out', folder, True, 800)
+                warm_turns.prepare(probe, folder/'jobs', folder, True, 800, True)
+            self.assertFalse((folder/'out/background').exists())
+            self.assertTrue((folder/'jobs/background').is_file())
+            self.assertTrue((folder/'jobs/continuation').is_file())
             for n, raw in enumerate(contents):
                 with wave.open(str(folder/f'out/{n}.wav')) as clip:
                     self.assertEqual(clip.readframes(clip.getnframes()), (bytes(38400) if n >= 2 else b'') + raw)
@@ -156,3 +162,171 @@ class WarmBoard(unittest.TestCase):
         self.assertFalse((self.folder/'bindings-1.json').exists())
         self.assertFalse(any(json.loads((self.folder/'checks.json').read_text())))
         self.assertNotIn('verified', (self.folder/'actions').read_text())
+
+    def background(self, tail=None):
+        (self.folder/'background').touch()
+        probe = self.folder/'BenchProbe'
+        self.job_id = '10000000-0000-0000-0000-00000000000A'
+        if tail is None:
+            tail = f'print("issued 11.2 0.125 0.265625")\nprint("readyJob 11.25 {self.job_id}")'
+        probe.write_text(f'''#!{sys.executable}
+import sys, json, time
+if sys.argv[1:] != ["--replay-job"] or json.load(sys.stdin) != dict(action="set_checked", ids=["t3"], checked=True):
+    sys.exit(2)
+print("pending 11.1 {self.job_id}", flush=True)
+{tail}
+''')
+        probe.chmod(0o700)
+        self.device = runpy.run_path(str(self.folder/'virtual-board'))['Board']()
+        self.addCleanup(self.device.close)
+        return self.device.call('opensky_act', dict(self.args, background=True))[0]['text']
+
+    def test_background_only_narrows_existing_schemas(self):
+        (self.folder/'natural').touch()
+        tools = [dict(name='opensky_act', description='act', inputSchema=dict(
+            properties=dict(background=dict(type='boolean')), required=['frame_id'])),
+            dict(name='opensky_status', description='status', inputSchema=dict(
+                properties=dict(job_id=dict(type='string', format='uuid'))))]
+        (self.folder/'tools.json').write_text(json.dumps(tools))
+
+        def discover():
+            raw = subprocess.run([sys.executable, str(self.folder/'virtual-board')],
+                                 input='{"id":1,"method":"tools/list"}\n', cwd=self.folder, capture_output=True,
+                                 text=True, check=True, timeout=3)
+            return json.loads(raw.stdout)['result']['tools']
+
+        self.assertEqual(discover(), tools)
+        (self.folder/'background').touch()
+        act, status = discover()
+        self.assertEqual(act['inputSchema']['required'], ['frame_id', 'background'])
+        self.assertEqual(act['inputSchema']['properties']['background']['enum'], [True])
+        self.assertEqual(status['inputSchema']['required'], ['job_id'])
+
+    def test_background_is_pending_until_status_even_if_worker_finished(self):
+        pending = self.background()
+        self.assertIn('state=pending job_id=' + self.job_id, pending)
+        self.assertEqual(self.device.job.worker.wait(timeout=3), 0)
+        self.assertFalse((self.folder/'bindings-1.json').exists())
+        self.assertFalse(any(json.loads((self.folder/'checks.json').read_text())))
+        self.clock.return_value = 12
+        reply = self.device.call('opensky_status', dict(job_id=self.job_id.lower()))
+        self.assertIn('state=verified', reply[0]['text'])
+        self.assertEqual(json.loads((self.folder/'bindings-1.json').read_text()), ['r6', 'z9'])
+        self.assertEqual(json.loads((self.folder/'checks.json').read_text()),
+                         [False, True, False, False, False, False])
+        self.device.call('opensky_stop', {})
+        self.assertEqual([line.split()[0] for line in (self.folder/'actions').read_text().splitlines()],
+                         ['opensky_act', 'pending', 'opensky_status', 'readyJob', 'clicked', 'verified', 'opensky_stop'])
+        self.assertRaises(ValueError, self.device.call, 'opensky_stop', {})
+
+    def test_background_no_fallback_or_duplicate_submit(self):
+        (self.folder/'background').touch()
+        for bad in [self.args, dict(self.args, background=False), dict(self.args, background=1)]:
+            device = runpy.run_path(str(self.folder/'virtual-board'))['Board']()
+            with patch('subprocess.run') as sync, patch('subprocess.Popen') as worker:
+                self.assertRaises(ValueError, device.call, 'opensky_act', bad)
+                sync.assert_not_called()
+                worker.assert_not_called()
+        self.background('time.sleep(60)')
+        child = self.device.job.worker
+        self.assertRaises(ValueError, self.device.call, 'opensky_act', dict(self.args, background=True))
+        self.assertIsNotNone(child.poll())
+        self.assertFalse(any(json.loads((self.folder/'checks.json').read_text())))
+
+    def test_wrong_status_and_early_stop_never_commit(self):
+        for name, args in [('opensky_status', {}), ('opensky_status', {'job_id': self.args['frame_id']}),
+                           ('opensky_stop', {})]:
+            with self.subTest(name=name, args=args):
+                self.background('time.sleep(60)')
+                child = self.device.job.worker
+                self.assertRaises(ValueError, self.device.call, name, args)
+                self.assertIsNotNone(child.poll())
+        self.assertNotIn('verified', (self.folder/'actions').read_text())
+        self.assertFalse((self.folder/'bindings-1.json').exists())
+
+    def test_wrong_worker_id_or_invalid_result_never_commit(self):
+        for tail in ['print("issued 11.2 0.125 0.265625")',
+                     'print("issued 11.2 0.125 0.265625")\nprint("readyJob 11.25 ' + self.args['frame_id'] + '")',
+                     'print("issued 11.2 0.125 0.265625")\nsys.exit(1)']:
+            self.background(tail)
+            self.assertRaises(ValueError, self.device.call, 'opensky_status', {'job_id': self.job_id})
+        self.assertFalse(any(json.loads((self.folder/'checks.json').read_text())))
+        self.assertNotIn('verified', (self.folder/'actions').read_text())
+
+    def test_hung_worker_killed_without_status(self):
+        timer = threading.Timer
+        with patch('threading.Timer', side_effect=lambda _, fn: timer(0.5, fn)):
+            self.background('time.sleep(60)')
+            child = self.device.job.worker
+            self.assertNotEqual(child.wait(timeout=3), 0)
+            self.assertRaises(ValueError, self.device.call, 'opensky_status', {'job_id': self.job_id})
+        self.assertFalse((self.folder/'bindings-1.json').exists())
+
+
+def job_trace(local=()):
+    events, actions = trace(local)
+    for turn in range(1, 5):
+        if turn in local:
+            continue
+        t = 10*turn+3
+        job_id = f'10000000-0000-0000-0000-00000000000{turn}'
+        actions = actions.replace(f'opensky_act {t}\n',
+                                  f'opensky_act {t}\npending {t+.1} {job_id}\n'
+                                  f'opensky_status {t+.29} {job_id}\nreadyJob {t+.25} {job_id}\n')
+        actions = actions.replace(f'verified {t+.3}', f'verified {t+.3}\nopensky_stop {t+.4} {job_id}')
+    return events, actions
+
+
+class BackgroundScoring(unittest.TestCase):
+    def test_exact_timings_and_optional_stop(self):
+        events, actions = job_trace()
+        rows = warm_turns.score('codex', events, actions, background=True)
+        self.assertEqual(rows[0][-5:], [100, 190, 150, 50, 1700])
+        self.assertEqual(rows[-1][-5:], [None]*5)
+        early = actions.replace('opensky_status 13.29', 'opensky_status 13.15')
+        early = '\n'.join(line for line in early.splitlines() if not line.startswith('opensky_stop '))
+        rows = warm_turns.score('claude', events, early, background=True)
+        self.assertEqual(rows[0][-5:], [100, 50, 150, 50, 1700])
+
+    def test_background_combines_with_verified_continuation(self):
+        events, actions = job_trace((2, 4))
+        rows = warm_turns.score('claude', events, actions, continuation=True, background=True)
+        self.assertEqual([row[4] for row in rows[:4]], ['model', 'local', 'model', 'local'])
+        self.assertEqual(rows[1][-5:], [None]*5)
+        self.assertRaises(ValueError, warm_turns.score, 'codex', events, actions, True, False)
+        self.assertRaises(ValueError, warm_turns.score, 'codex', *trace(), False, True)
+
+    def test_wrong_id_repeated_job_invalid_order_or_missing_receipt(self):
+        events, actions = job_trace()
+        for before, after in [('opensky_status 13.29 1', 'opensky_status 13.29 2'),
+                              ('readyJob 13.25 1', 'readyJob 13.25 2'),
+                              ('opensky_stop 13.4 1', 'opensky_stop 13.4 2'),
+                              ('000000000002', '000000000001'), ('readyJob 13.25', 'readyJob 13.19'),
+                              ('opensky_status 13.29', 'opensky_status 13.4'), ('pending 13.1', 'pending 13.21'),
+                              ('opensky_stop 13.4', 'opensky_stop 13.1'), ('readyJob 13.25', 'readyJob nan'),
+                              ('clicked 1 13.2 1', 'clicked')]:
+            with self.subTest(before=before), self.assertRaises(ValueError):
+                warm_turns.score('codex', events, actions.replace(before, after), background=True)
+        for tag in ['readyJob', 'pending', 'opensky_status', 'verified']:
+            malformed = '\n'.join(line for line in actions.splitlines() if not line.startswith(tag + ' '))
+            self.assertRaises(ValueError, warm_turns.score, 'codex', events, malformed, False, True)
+
+
+class PublishedVoiceTrials(unittest.TestCase):
+    def test_published_sessions_reproduce_every_scored_row(self):
+        import csv
+        import io
+        root = Path(__file__).parent/'verified-plan'/'sessions'
+        samples = json.loads((root/'warm-events.json').read_text())
+        self.assertEqual(len(samples), 6)
+        self.assertEqual({(row['run'], row['client']) for row in samples},
+                         {(run, agent) for run in ('sync', 'background', 'pilot') for agent in ('claude', 'codex')})
+        for sample in samples:
+            run, client = sample['run'], sample['client']
+            with self.subTest(run=run, client=client):
+                rows = warm_turns.score(client, '\n'.join(sample['events']), '\n'.join(sample['actions']),
+                                        continuation=True, background=run != 'sync')
+                scored = io.StringIO()
+                csv.writer(scored, lineterminator='\n').writerows(rows)
+                self.assertEqual(scored.getvalue().splitlines(),
+                                 (root/f'{run}-{client}.csv').read_text().splitlines()[1:])

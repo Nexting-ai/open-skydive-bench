@@ -1,0 +1,8 @@
+client,mode,turn,target,route,audio_end_to_transcript_ms,ready_input_to_pipe_ms,pipe_to_tool_ms,tool_or_local_transcript_to_hit_ms,audio_end_to_hit_ms,input_end_to_completion_ms,pipe_to_text_delta_ms,tool_to_pending_ms,pending_to_status_ms,pending_to_job_ready_ms,job_ready_to_verified_ms,verified_to_completion_ms
+codex,voice,1,每日新闻,model,367.86,9.2,14034.35,88.61,14500.01,24980.57,,52.99,5454.07,53.6,5401.41,5061.16
+codex,voice,2,天气预报,local,604.65,,,32.86,637.5,660.35,,,,,,
+codex,voice,3,体育新闻,local,369.35,,,30.92,400.27,420.01,,,,,,
+codex,voice,4,电影推荐,local,362.61,,,31.46,394.07,421.27,,,,,,
+codex,text,1,,model,,0.14,,,,5473.37,5450.65,,,,,
+codex,text,2,,model,,0.17,,,,5046.81,5035.87,,,,,
+codex,text,3,,model,,0.13,,,,5493.1,5485.0,,,,,

@@ -12,6 +12,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import uuid
 import wave
 
 HERE = Path(__file__).resolve().parent
@@ -46,7 +47,7 @@ def make_audio(folder):
         write_clip(folder/f'{turn}.wav', data[:end])
 
 
-def prepare(probe, folder, samples, continuation, between_ms=0):
+def prepare(probe, folder, samples, continuation, between_ms=0, background=False):
     if not 0 <= between_ms <= 3000:
         raise ValueError('Inter-utterance silence must be 0–3000 ms')
     if (probe.parent/'virtual-board').read_bytes() != (HERE/'virtual-board').read_bytes():
@@ -75,6 +76,8 @@ def prepare(probe, folder, samples, continuation, between_ms=0):
         (folder/flag).touch()
     if continuation:
         (folder/'continuation').touch()
+    if background:
+        (folder/'background').touch()
     (folder/'checks.json').write_text(json.dumps([False] * 6))
     board = runpy.run_path(str(folder/'virtual-board'))
     for mask in range(64):
@@ -86,7 +89,7 @@ def run(args):
     root = args.project.resolve(strict=True)
     folder = root/'warm'
     probe = args.probe.resolve(strict=True)
-    prepare(probe, folder, args.samples, args.continuation, args.between_ms)
+    prepare(probe, folder, args.samples, args.continuation, args.between_ms, args.background)
     env = dict(os.environ, OPENSKY_BENCH_QUICK='1', OPENSKY_BENCH_FIRST='1')
     with (folder/'events').open('x') as events, (folder/'errors').open('x') as errors:
         subprocess.run([probe, '--warm-turns', args.client, args.session, folder], check=True, cwd=root,
@@ -94,7 +97,40 @@ def run(args):
     return folder
 
 
-def score(client, events, actions, continuation=False):
+JOB_COLUMNS = ['tool_to_pending_ms', 'pending_to_status_ms', 'pending_to_job_ready_ms',
+               'job_ready_to_verified_ms', 'verified_to_completion_ms']
+
+
+def unpack_jobs(actions):
+    # Pending and readyJob use the child clock. The client often asks for
+    # status after completion. The log is in read order, not timestamp order.
+    rows = [line.split() for line in actions.splitlines() if line.strip()]
+    simplified, jobs, seen = [], [], set()
+    while rows:
+        group, rows = rows[:6], rows[6:]
+        if [item[0] for item in group] != ['opensky_act', 'pending', 'opensky_status',
+                                           'readyJob', 'clicked', 'verified']:
+            raise ValueError('Expected a complete background operation')
+        first, pending, status, ready, hit, verified = group
+        if len(hit) != 4:
+            raise ValueError('Malformed background hit')
+        job_id = pending[-1]
+        if str(uuid.UUID(job_id)).upper() != job_id or job_id in seen:
+            raise ValueError('Invalid or repeated job ID')
+        seen.add(job_id)
+        records = [pending, status, ready]
+        if rows and rows[0][0] == 'opensky_stop':
+            records.append(rows.pop(0))
+        if any(len(item) != 3 or item[2] != job_id for item in records):
+            raise ValueError('Mismatched background job')
+        jobs.append((int(hit[1]), *(float(item[1]) for item in records)))
+        simplified.extend(' '.join(line) for line in [first, hit, verified])
+    return jobs, '\n'.join(simplified)
+
+
+def score(client, events, actions, continuation=False, background=False):
+    if background:
+        jobs, actions = unpack_jobs(actions)
     times = defaultdict(list)
     hits = defaultdict(list)
     local_hits = []
@@ -147,6 +183,8 @@ def score(client, events, actions, continuation=False):
 
     local = [i for i in range(1, 5) if times[f'local{i}']]
     count = 4-len(local)
+    if background and len(jobs) != count:
+        raise ValueError('Missing or extra job')
     if local != [i for i in range(1, 5) if times[f'localVerified{i}']]:
         raise ValueError('Unverified local action')
     if local and (not continuation or 1 in local):
@@ -164,6 +202,7 @@ def score(client, events, actions, continuation=False):
     model_index = 0
     for turn, (target, expected) in enumerate(TARGETS, 1):
         end, stable, done = one(f'end{turn}'), one(f'stable{turn}'), one(f'done{turn}')
+        extra = [None] * len(JOB_COLUMNS) if background else []
         if turn in local:
             hit, index = local_hits[local.index(turn)]
             ordered(previous, end, stable, one(f'local{turn}'), hit, one(f'localVerified{turn}'), done)
@@ -177,13 +216,21 @@ def score(client, events, actions, continuation=False):
             ordered(previous, end, stable, attached, pipe, tool, hit, verified, done)
             if tool - attached >= 30:
                 raise ValueError('Expired ticket')
+            if background:
+                step, pending, status, ready, *stop = jobs[model_index]
+                if turn != step:
+                    raise ValueError('Wrong job turn')
+                ordered(tool, pending, hit, ready, verified, *stop, done)
+                ordered(pending, status, verified)
+                extra = [ms(pending, tool), ms(status, pending), ms(ready, pending),
+                         ms(verified, ready), ms(done, verified)]
             model_index += 1
             route, send, request, execution = 'model', ms(pipe, stable), ms(tool, pipe), ms(hit, tool)
         if (index != expected or transcripts[turn].rstrip('。.!！') != '勾选' + target
                 or done-end >= 55):
             raise ValueError(f'Wrong transcript, hit or timeout on turn {turn}')
         rows.append([client, 'voice', turn, target, route, ms(stable, end), send, request,
-                     execution, ms(hit, end), ms(done, end), None])
+                     execution, ms(hit, end), ms(done, end), None] + extra)
         previous = done
     for turn in range(5, 8):
         start, pipe, done = one(f'text{turn}'), times['pipe'][model_index], one(f'done{turn}')
@@ -192,7 +239,8 @@ def score(client, events, actions, continuation=False):
             raise ValueError('Text turn timed out')
         delta = next((tick for tick in times['reply'] if pipe <= tick <= done), None)
         rows.append([client, 'text', turn-4, '', 'model', None, ms(pipe, start), None,
-                     None, None, ms(done, start), ms(delta, pipe) if delta is not None else None])
+                     None, None, ms(done, start), ms(delta, pipe) if delta is not None else None]
+                    + ([None] * len(JOB_COLUMNS) if background else []))
         previous = done
         model_index += 1
     return rows
@@ -213,6 +261,8 @@ def main():
     replay.add_argument('--between-ms', type=int, default=0,
                         help='Extra silence before clips 2–4 after the previous turn completes (0–3000)')
     replay.add_argument('--continuation', action='store_true')
+    replay.add_argument('--background', action='store_true',
+                        help='Require a background checkbox job and matching status call on every model action')
     rescore = commands.add_parser('score')
     rescore.add_argument('client', choices=('codex', 'claude'))
     rescore.add_argument('folder', type=Path)
@@ -221,12 +271,14 @@ def main():
         make_audio(args.output)
         return
     folder = run(args) if args.command == 'run' else args.folder
+    background = (folder/'background').is_file()
     rows = score(args.client, (folder/'events').read_text(), (folder/'actions').read_text(),
-                 (folder/'continuation').is_file())
+                 (folder/'continuation').is_file(), background)
     writer = csv.writer(sys.stdout, lineterminator='\n')
     writer.writerow(['client', 'mode', 'turn', 'target', 'route', 'audio_end_to_transcript_ms',
                      'ready_input_to_pipe_ms', 'pipe_to_tool_ms', 'tool_or_local_transcript_to_hit_ms',
-                     'audio_end_to_hit_ms', 'input_end_to_completion_ms', 'pipe_to_text_delta_ms'])
+                     'audio_end_to_hit_ms', 'input_end_to_completion_ms', 'pipe_to_text_delta_ms']
+                    + (JOB_COLUMNS if background else []))
     writer.writerows(rows)
 
 

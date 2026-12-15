@@ -22,6 +22,8 @@ Can an agent you already use learn to operate your Mac as naturally as Skydive w
 
 ## Resumed sessions
 
+[Background jobs and cancellations](Product/verified-plan/README.md) include failed runs and a [voice comparison in resumed Claude Code and Codex sessions](Product/verified-plan/sessions/README.md). The headless measurements separate model decisions, verified actions, receipt queries and reuse of named controls.
+
 [Live agent results and reproduction](Product/live-results/README.md) compare real Claude Code and Codex sessions with local execution on a virtual board. See the per-trial data for Cursor Agent, OpenCode and Gemini CLI connection and task failures. The live runner is opt-in and can use account credits.
 
 [OpenSkydive 0.8.0 measurements and reproduction](Product/session-results/README.md) cover visual reaction, voice correction, interruption failures and an in-memory test that needs no desktop access. The existing v0.1.0 results below describe an earlier checkout. Use the linked 0.8.0 product snapshot to reproduce those earlier checks.

@@ -1,5 +1,7 @@
 # 悬浮条与 Agent 连接回归
 
+[后台操作、改口撤销与回执](verified-plan/README.md) 检查撤销后还有没有旧点击、列表重排和未核验的结果。[真实会话对照](verified-plan/sessions/README.md) 分开计算模型选目标、设备执行、回执查询和复用控件的时间。
+
 [连续说话、追加和改口](stream-turns.md) 用真实 Codex 与 Claude Code 会话做两组对照。第一组在工具等待时改口，第二组按固定间隔连续说话，记录每一句进入当前轮还是新一轮，以及最终回答。[实测与失败样本](stream-results/README.md)。
 
 [同一会话连续四句语音](warm-turns.md) 分开测首次连接、听写、模型等待和虚拟点击，并可对照模型选定控件后的本地执行。[查看实测与失败样本](warm-results/README.md)。

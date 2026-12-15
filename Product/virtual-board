@@ -8,6 +8,7 @@ from pathlib import Path
 import struct
 import subprocess
 import sys
+import threading
 import time
 import uuid
 import zlib
@@ -18,6 +19,7 @@ grid_file = folder / "sequence"
 sequence = [int(x) for x in grid_file.read_text().split()] if grid_file.is_file() else []
 policy = (folder / "policy").is_file()
 warm = (folder / "warm-turns").is_file()
+background = warm and (folder / "background").is_file()
 stream = (folder / "stream-turns").is_file()
 no_tools = (folder / "no-tools").is_file()
 side = 512 if sequence or policy else 320
@@ -55,6 +57,17 @@ if stream:
     tools[3] = tool('status', 'Wait in the synthetic listening test. No desktop or other side effects.')
 elif policy and (folder/'natural').is_file() and __name__ == '__main__':
     tools = json.loads((folder/'tools.json').read_text())
+    if background:
+        # Narrow the advertised production schema for this benchmark only.
+        for name, field in [('opensky_act', 'background'), ('opensky_status', 'job_id')]:
+            entry, = (t for t in tools if t['name'] == name)
+            schema = entry['inputSchema']
+            prop = schema['properties'][field]
+            if field not in schema.setdefault('required', []):
+                schema['required'].append(field)
+            if field == 'background':
+                prop['enum'] = [True]
+                entry['description'] += ' This test requires background=true and set_checked. Wait with opensky_status(job_id).'
 elif policy:
     tools[2] = tool('act', 'Submit one checkbox policy using the IDs of the visible controls.',
                     dict(frame_id=dict(type='string'), action=dict(type='string', enum=['set_checked']),
@@ -103,7 +116,7 @@ def judge_plan(args, blue):
         raise ValueError('Plan stopped')
 
 
-def replay_policy(args, mode):
+def policy_payload(args):
     # Match the optional metadata accepted by the product's live schema.
     # It never changes the current action.
     if 'continue_ids' in args and (warm or (folder/'natural').is_file()):
@@ -116,7 +129,11 @@ def replay_policy(args, mode):
             or not isinstance(args['ids'], list) or not all(isinstance(i, str) for i in args['ids'])
             or type(args['checked']) is not bool):
         raise ValueError('Invalid checkbox policy')
-    policy_args = {key: value for key, value in args.items() if key != 'frame_id'}
+    return {key: value for key, value in args.items() if key != 'frame_id'}
+
+
+def replay_policy(args, mode):
+    policy_args = policy_payload(args)
     try:
         return subprocess.run([str(folder/'BenchProbe'), mode], cwd=folder, input=json.dumps(policy_args),
                                 text=True, capture_output=True, timeout=10)
@@ -146,7 +163,7 @@ def judge_policy(args):
     mark('verified')
 
 
-def judge_warm(args, turn):
+def judge_warm(args, turn, result=None):
     # The model can offer bindings. Neither those IDs nor the requested IDs
     # determine the score. Only issued coordinates count.
     ids = args.get('continue_ids')
@@ -154,7 +171,8 @@ def judge_warm(args, turn):
     checks = json.loads(state.read_text())
     if not isinstance(checks, list) or len(checks) != 6 or any(type(v) is not bool for v in checks):
         raise ValueError('Invalid checkbox state')
-    result = replay_policy(args, '--replay-warm')
+    if result is None:
+        result = replay_policy(args, '--replay-warm')
     landed = []
     for line in result.stdout.splitlines():
         if line.startswith('issued '):
@@ -245,6 +263,71 @@ def text(msg):
     return dict(type='text', text=msg)
 
 
+def job_event(name, job_id, when=None):
+    with actions.open('a') as log:
+        print(name, time.clock_gettime(time.CLOCK_UPTIME_RAW) if when is None else when, job_id, file=log)
+
+
+def job_line(line, expected):
+    name, tick, job_id = line.split()
+    if name != expected or not math.isfinite(float(tick)) or str(uuid.UUID(job_id)) != job_id.lower():
+        raise ValueError('Invalid job event')
+    return float(tick), job_id.upper()
+
+
+class ReplayJob:
+    """Hold the real probe output until the agent queries the accepted job."""
+    def __init__(self, args, turn):
+        args = dict(args)
+        if args.pop('background', None) is not True:
+            raise ValueError('A background checkbox action is required')
+        raw = json.dumps(policy_payload(args)).encode()
+        if len(raw) > 4096:
+            raise ValueError('Policy too large')
+        self.args, self.turn = args, turn
+        self.worker = subprocess.Popen([str(folder/'BenchProbe'), '--replay-job'], cwd=folder,
+                                       stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        # No status call is guaranteed. Bound even the initial read and reap a
+        # hung probe without waiting for another RPC from the client.
+        self.timer = threading.Timer(10, self.terminate)
+        self.timer.daemon = True
+        self.timer.start()
+        try:
+            self.worker.stdin.write(raw)
+            self.worker.stdin.close()
+            self.pending, self.id = job_line(self.worker.stdout.readline(256).decode(), 'pending')
+            job_event('pending', self.id, self.pending)
+        except Exception:
+            self.close()
+            raise
+
+    def terminate(self):
+        if self.worker.poll() is None:
+            self.worker.kill()
+        self.worker.wait()
+
+    def close(self):
+        self.timer.cancel()
+        self.terminate()
+        self.worker.stdin.close()
+        self.worker.stdout.close()
+
+    def finish(self, args):
+        if not isinstance(args, dict) or set(args) != {'job_id'} or not isinstance(args['job_id'], str) \
+                or args['job_id'].upper() != self.id:
+            raise ValueError('Unknown job')
+        job_event('opensky_status', self.id)
+        output = self.worker.stdout.read().decode()
+        lines = output.splitlines()
+        if self.worker.wait() or len(lines) != 2 or not lines[0].startswith('issued '):
+            raise ValueError('Incomplete job')
+        ready, job_id = job_line(lines[-1], 'readyJob')
+        if job_id != self.id or not self.pending <= float(lines[0].split()[1]) <= ready:
+            raise ValueError('Uncorrelated job receipt')
+        job_event('readyJob', self.id, ready)
+        judge_warm(self.args, self.turn, subprocess.CompletedProcess(self.worker.args, 0, output))
+
+
 class Board:
     def __init__(self):
         self.blue = sequence[0] if sequence else 0
@@ -255,6 +338,13 @@ class Board:
         self.count = 0
         self.last_seed = None
         self.turn = 0
+        self.job = None
+        self.finished = None
+
+    def close(self):
+        if self.job:
+            self.job.close()
+            self.job = None
 
     def accept_seed(self):
         seed = folder / 'attached'
@@ -270,6 +360,7 @@ class Board:
             if not self.turn < int(cell) <= 4:
                 raise ValueError('Invalid turn')
             self.turn = int(cell)
+            self.finished = None
             self.began = float(began)
         if str(uuid.UUID(ticket)).upper() != ticket or (not warm and int(cell) != self.blue):
             raise ValueError('Invalid initial frame')
@@ -287,7 +378,21 @@ class Board:
             time.sleep(11)
             mark('waitEnd')
             return [text('Wait completed.')]
+        if background and self.job:
+            job = self.job
+            try:
+                if name != 'opensky_status':
+                    raise ValueError('Expected status for the pending job')
+                job.finish(args)
+                self.finished = job.id
+                return [text(f'state=verified job_id={job.id}. Task finished.')]
+            finally:
+                self.close()
         self.accept_seed()
+        if background and name == 'opensky_stop' and self.finished and args == {}:
+            job_event('opensky_stop', self.finished)
+            self.finished = None
+            return [text('Stopped')]
         mark(name if name in {t['name'] for t in tools} else 'unknown')
         if warm and (name != 'opensky_act' or not isinstance(args, dict)):
             raise ValueError('Expected an attached frame and one policy')
@@ -301,6 +406,10 @@ class Board:
             if warm:
                 if not 0 <= time.clock_gettime(time.CLOCK_UPTIME_RAW) - self.began < 30:
                     raise ValueError('Expired')
+                if background:
+                    self.job = ReplayJob(args, self.turn)
+                    return [text(f'state=pending job_id={self.job.id}. Use opensky_status(job_id) before '
+                                 'reporting success or stopping. Never repeat the action.')]
                 judge_warm(args, self.turn)
                 return [text('State verified. Task finished. Stop.')]
             if policy:
@@ -363,6 +472,13 @@ class Board:
 
 def main():
     board = Board()
+    try:
+        serve(board)
+    finally:
+        board.close()
+
+
+def serve(board):
     for line in sys.stdin:
         rpc = json.loads(line)
         if 'id' not in rpc:
@@ -377,7 +493,7 @@ def main():
         elif method == 'tools/call':
             try:
                 msg['result'] = dict(content=board.call(params['name'], params.get('arguments', {})))
-            except (ValueError, KeyError, TypeError, OverflowError):
+            except (ValueError, KeyError, TypeError, OverflowError, OSError):
                 mark('rejected')
                 msg['result'] = dict(isError=True, content=[text('Rejected. End this task.')])
         elif method == 'ping':

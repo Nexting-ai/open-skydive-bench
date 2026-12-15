@@ -1,0 +1,8 @@
+client,mode,turn,target,route,audio_end_to_transcript_ms,ready_input_to_pipe_ms,pipe_to_tool_ms,tool_or_local_transcript_to_hit_ms,audio_end_to_hit_ms,input_end_to_completion_ms,pipe_to_text_delta_ms
+claude,voice,1,每日新闻,model,368.41,5.41,3922.6,179.21,4475.64,7159.89,
+claude,voice,2,天气预报,local,598.98,,,32.94,631.92,660.05,
+claude,voice,3,体育新闻,local,366.62,,,30.8,397.41,419.34,
+claude,voice,4,电影推荐,local,362.03,,,32.71,394.73,419.33,
+claude,text,1,,model,,0.14,,,,1041.84,1036.15
+claude,text,2,,model,,0.11,,,,870.04,861.7
+claude,text,3,,model,,0.12,,,,965.55,959.64

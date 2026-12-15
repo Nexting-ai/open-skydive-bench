@@ -1,0 +1,34 @@
+#!/bin/bash
+set -euo pipefail
+root="$(cd "$(dirname "$0")" && pwd)"
+src="${OPENSKY_SOURCE:-$root/../../../open-skydive}"
+base="${OPENSKY_BENCH_ROOT:-${TMPDIR:-/tmp}}"
+test -f "$src/Sources/AssistantCore/DesktopJobs.swift" || {
+    echo "Set OPENSKY_SOURCE to an OpenSkydive checkout with DesktopJobs.swift" >&2
+    exit 2
+}
+out="$(mktemp -d "$base/verified-plan.XXXXXXXX")"
+echo "Results: $out"
+mkdir -p "$out/Sources/PlanProbe" "$out/tmp"
+export TMPDIR="$out/tmp"
+cp -R "$src/Sources/AssistantCore" "$out/Sources/"
+cp "$root/PlanProbe.swift" "$out/Sources/PlanProbe/"
+cd "$out"
+cat > Package.swift <<'SWIFT'
+// swift-tools-version: 6.0
+import PackageDescription
+let package = Package(name: "PlanProbe", platforms: [.macOS(.v14)], targets: [
+    .target(name: "AssistantCore"),
+    .executableTarget(name: "PlanProbe", dependencies: ["AssistantCore"])
+])
+SWIFT
+shasum -a 256 Package.swift Sources/*/*.swift > source.sha256
+cmd=(swift)
+if command -v nexting-swift >/dev/null; then cmd=(nexting-swift sky-verified-plan); fi
+"${cmd[@]}" build -c release > build.log 2>&1 || { tail -40 build.log >&2; exit 1; }
+bin="$("${cmd[@]}" build -c release --show-bin-path)"
+"$bin/PlanProbe" > events.jsonl
+rc=0
+python3 -B "$root/judge.py" events.jsonl > results.csv || rc=$?
+cat results.csv
+exit "$rc"
