@@ -63,6 +63,10 @@ if [[ $mode == build-warm ]]; then
     targets=(--product BenchProbe -Xswiftc -DWARM_BENCH)
     if grep -q 'public struct VoiceBindings' Sources/AssistantCore/*.swift; then
         targets+=(-Xswiftc -DWARM_BINDINGS)
+        if grep -q 'public struct SpeechRevisions' Sources/AssistantCore/*.swift &&
+           grep -q 'newerActivity' Sources/OpenSkydive/VoiceAgent.swift; then
+            targets+=(-Xswiftc -DSTREAM_TURNS)
+        fi
     fi
 fi
 "${build[@]}" build -c release ${targets[@]+"${targets[@]}"} > "$out/build.log" 2>&1 || { grep 'error:' "$out/build.log" |cut -c1-220 |head -20; exit 1; }

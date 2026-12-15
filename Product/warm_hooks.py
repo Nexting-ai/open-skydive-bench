@@ -7,7 +7,11 @@ def instrument(source):
         ('        process = child', '        print("launched", child.processIdentifier); fflush(nil)\n'),
         ('    private func write(_ object:', '    var benchPID: Int32 { process?.processIdentifier ?? -1 }\n'),
         ('        let line = data, generation = owner',
+         '        #if STREAM_TURNS\n        let packet = StreamTurns.packet(object, submitted: submitted)\n        #endif\n'
          '        let benchTurn = object["method"] as? String == "turn/start" || object["type"] as? String == "user"\n'),
+        ('        let event = codex?.receive(obj)',
+         '        #if STREAM_TURNS\n        StreamTurns.received(obj)\n'
+         '        defer { StreamTurns.rendered(answer, completed: completed) }\n        #endif\n'),
         ('            status = L("Replying")',
          '            if answer.isEmpty && !delta.isEmpty { print("reply", CACurrentMediaTime()); fflush(nil) }\n'),
     ]
@@ -17,7 +21,11 @@ def instrument(source):
             raise ValueError(f'Review timing hook for this version: {anchor.strip()}')
         source = source.replace(anchor, before + anchor)
     return 'import QuartzCore\n' + source.replace(
-        write, write + '\n                if benchTurn { print("pipe", CACurrentMediaTime()); fflush(nil) }')
+        write, write + '\n                let tick = CACurrentMediaTime()'
+        '\n                if benchTurn { print("pipe", tick); fflush(nil) }'
+        '\n                #if STREAM_TURNS'
+        '\n                if let packet { print("sent", tick, packet); fflush(nil) }'
+        '\n                #endif')
 
 
 if __name__ == '__main__':

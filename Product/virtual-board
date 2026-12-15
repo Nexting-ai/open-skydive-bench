@@ -18,6 +18,8 @@ grid_file = folder / "sequence"
 sequence = [int(x) for x in grid_file.read_text().split()] if grid_file.is_file() else []
 policy = (folder / "policy").is_file()
 warm = (folder / "warm-turns").is_file()
+stream = (folder / "stream-turns").is_file()
+no_tools = (folder / "no-tools").is_file()
 side = 512 if sequence or policy else 320
 guide = None
 symbols = (folder / "symbols").is_file()
@@ -48,7 +50,10 @@ tools = [
 
 
 plan = (folder / "plan").is_file()
-if policy and (folder/'natural').is_file() and __name__ == '__main__':
+if stream:
+    # The managed client verifies the six standard tool names. Only status is callable here.
+    tools[3] = tool('status', 'Wait in the synthetic listening test. No desktop or other side effects.')
+elif policy and (folder/'natural').is_file() and __name__ == '__main__':
     tools = json.loads((folder/'tools.json').read_text())
 elif policy:
     tools[2] = tool('act', 'Submit one checkbox policy using the IDs of the visible controls.',
@@ -274,6 +279,14 @@ class Board:
             self.began = float(began)
 
     def call(self, name, args):
+        if stream:
+            if no_tools or name != 'opensky_status' or args != {} or self.count:
+                raise ValueError('Only one empty status request permitted')
+            self.count += 1
+            mark('waitBegin')
+            time.sleep(11)
+            mark('waitEnd')
+            return [text('Wait completed.')]
         self.accept_seed()
         mark(name if name in {t['name'] for t in tools} else 'unknown')
         if warm and (name != 'opensky_act' or not isinstance(args, dict)):
@@ -375,7 +388,7 @@ def main():
 
 
 if __name__ == '__main__':
-    if sys.argv[-1] == '--rulers':
+    if not stream and sys.argv[-1] == '--rulers':
         with subprocess.Popen([str(folder/'BenchProbe'), '--guide-frames'], stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, text=True) as guide:
             main()

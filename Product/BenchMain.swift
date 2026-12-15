@@ -31,6 +31,17 @@ import SwiftUI
         Task {
             do {
                 #if WARM_BENCH
+                #if STREAM_TURNS
+                if #available(macOS 26, *), args.first == "--stream-turns" {
+                    try await LiveAgent.run(Array(args.dropFirst()), local: false, grid: true, stream: true)
+                    exit(0)
+                }
+                if #available(macOS 26, *), args.count == 2, ["--stream-audio", "--natural-audio"].contains(args[0]) {
+                    try await StreamTurns.replay(nil, folder: URL(fileURLWithPath: args[1]),
+                                                 natural: args[0] == "--natural-audio")
+                    exit(0)
+                }
+                #endif
                 if #available(macOS 26, *), args.first == "--warm-turns" {
                     try await LiveAgent.run(Array(args.dropFirst()), local: false, grid: true, warm: true)
                     exit(0)

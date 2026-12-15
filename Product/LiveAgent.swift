@@ -6,7 +6,8 @@ import AssistantCore
 /// a screen driver, grant input or route a command to the frontmost app.
 @available(macOS 26, *)
 @MainActor enum LiveAgent {
-    static func run(_ args: [String], local: Bool, grid: Bool = false, warm: Bool = false) async throws {
+    static func run(_ args: [String], local: Bool, grid: Bool = false, warm: Bool = false,
+                    stream: Bool = false) async throws {
         guard args.count == (grid ? 3 : 6),
               let agent = InstalledAgent.known.first(where: { $0.executable == args[0] }),
               ["codex","claude","gemini","opencode","cursor-agent"].contains(agent.executable),
@@ -42,6 +43,11 @@ import AssistantCore
         mark("connect")
         let quick = ProcessInfo.processInfo.environment["OPENSKY_BENCH_QUICK"] == "1"
         let natural = FileManager.default.fileExists(atPath: folder.appendingPathComponent("natural").path)
+        if stream {
+            guard grid, !warm, !local, quick, !natural, row != nil, ["codex","claude"].contains(agent.executable),
+                  FileManager.default.fileExists(atPath: folder.appendingPathComponent("stream-turns").path)
+            else { throw AssistantError("Expected an isolated voice-only fixture") }
+        }
         if warm {
             #if !WARM_BINDINGS
             guard !FileManager.default.fileExists(atPath: folder.appendingPathComponent("continuation").path)
@@ -66,6 +72,12 @@ import AssistantCore
         }
         mark("ready")
         #if WARM_BENCH
+        #if STREAM_TURNS
+        if stream, let row {
+            try await StreamTurns.run(talk, session: row, folder: folder)
+            return
+        }
+        #endif
         if warm, let row {
             try await WarmTurns.run(talk, session: row, folder: folder, rulers: agent.executable == "codex")
             return
