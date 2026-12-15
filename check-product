@@ -20,7 +20,7 @@ mkdir -p "$out"/{tmp,home,suite}
 cp -R Package.swift Sources Tests Assets "$out/suite/"
 cp -R "$bench/Product" "$out/suite/checks"
 cd "$out/suite"
-shasum -a 256 Package.swift Sources/*/*.swift checks/* > "$out/sources.sha256"
+shasum -a 256 Package.swift Sources/*/*.swift checks/*.* > "$out/sources.sha256"
 # Use a copy of the production view/controller code in a separate executable.
 # The MCP child is built from the unmodified production entry point.
 mkdir Sources/BenchProbe
