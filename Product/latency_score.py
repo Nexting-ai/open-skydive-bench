@@ -3,12 +3,13 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 from pathlib import Path
 import statistics
 import sys
 
 from live_cases import CASES, HERE
-from model_grid import cells
+from model_grid import cells, symbol_cells
 
 
 def write(rows, header):
@@ -73,35 +74,53 @@ def grid(log):
 
 
 def model(run):
-    sequence = cells()
+    symbols = (run/'symbols').exists()
+    sequence = symbol_cells() if symbols else cells()
+    target = 'plus' if symbols else 'blue'
     if list(map(int,(run/'sequence').read_text().split())) != sequence:
         raise ValueError('Grid sequence mismatch')
     events = dict(line.split() for line in (run/'events').read_text().splitlines() if len(line.split()) == 2)
-    if 'done' not in events:
+    if not {'prompt', 'done'} <= events.keys():
         raise ValueError('Incomplete client trace')
+    prompt, done = float(events['prompt']), float(events['done'])
+    if not math.isfinite(prompt) or not math.isfinite(done) or done <= prompt:
+        raise ValueError('Invalid prompt interval')
     rows = []
-    epoch = previous = None
+    epoch = previous = last_event = None
     index = 0
     for line in (run/'actions').read_text().splitlines():
         action, value = line.split()
         t = float(value)
+        if not math.isfinite(t) or (last_event is not None and t < last_event):
+            raise ValueError('Clock mismatch')
+        last_event = t
+        if action in ('blue', 'plus', 'red') and action != target:
+            raise ValueError('Wrong target type')
         if action == 'display':
             if epoch is not None:
                 raise ValueError('Duplicate start')
             epoch = previous = t
-        if epoch is None or t-epoch > 60:
+        if epoch is None:
+            if action in (target, 'miss'):
+                raise ValueError('Click before first image')
             continue
-        if t < previous:
-            raise ValueError('Clock mismatch')
-        if action in ('blue','miss','rejected'):
+        if t-epoch > 60 or t > done:
+            continue
+        if action in (target,'miss','rejected'):
             rows.append([action,sequence[index],round(1000*(t-epoch),2),round(1000*(t-previous),2)])
-            if action == 'blue':
+            if action == target:
                 previous = t
                 index += 1
-    if epoch is None:
-        raise ValueError('No image')
-    print('prompt to first image',round(1000*(epoch-float(events['prompt'])),2),
-          'hits',index,'deadline', 'deadline' in events,file=sys.stderr)
+    if epoch is None or not prompt <= epoch <= done:
+        raise ValueError('Missing or mistimed image')
+    hits = [r for r in rows if r[0] == target]
+    clicks = [r for r in rows if r[0] != 'rejected']
+    print('prompt to first image',round(1000*(epoch-prompt),2),
+          'hits',index,'clicks',len(clicks),'rejected',len(rows)-len(clicks),
+          'first hit ms', hits[0][2] if hits else None,
+          'mean ms', round(1000*(previous-epoch)/index,2) if index else None,
+          'median ms', statistics.median(r[3] for r in hits) if hits else None,
+          'deadline', 'deadline' in events,file=sys.stderr)
     write(rows,['event','cell_0_based','since_first_image_ms','since_target_ms'])
 
 

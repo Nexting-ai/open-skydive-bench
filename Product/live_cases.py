@@ -60,6 +60,7 @@ def main():
         out = root/(('local-' if a.connected_local else '')+case)
         out.mkdir(mode=0o700)
         shutil.copy2(HERE/'virtual-board', out/'virtual-board')
+        shutil.copy2(exe, out/'BenchProbe')
         files = prepare(out, a.samples.resolve(), case, a.connected_local)
         try:
             with (out/'events').open('w') as log:

@@ -40,7 +40,8 @@ import AssistantCore
             fflush(nil)
         }
         mark("connect")
-        talk.connect(route, directory: bar.settings.directory, bridge: bridge.path)
+        let quick = ProcessInfo.processInfo.environment["OPENSKY_BENCH_QUICK"] == "1"
+        talk.connect(route, directory: bar.settings.directory, bridge: bridge.path, quick: quick)
         defer { talk.stop() }
         let limit = ContinuousClock.now + .seconds(40)
         while talk.active && !talk.ready && ContinuousClock.now < limit { try await Task.sleep(for: .milliseconds(10)) }
@@ -52,8 +53,10 @@ import AssistantCore
         if grid {
             guard row != nil, FileManager.default.fileExists(atPath: folder.appendingPathComponent("sequence").path)
             else { throw AssistantError("Missing grid or session") }
+            let symbols = FileManager.default.fileExists(atPath: folder.appendingPathComponent("symbols").path)
+            let subject = symbols ? "一个白底黑色加号按钮和其他干扰项。只点击白底黑色加号按钮" : "一个蓝色方块"
             mark("prompt")
-            talk.stable("新的纯视觉测试。只用这次的 opensky 工具。用 opensky_start 以 control 模式打开虚拟测试板。每幅图有一个蓝色方块。按当前图片找中心，用归一化坐标和最新 frame_id 调用 opensky_act 点击一次，每次都会返回下一张新图片。持续重复，直至工具提示结束或拒绝。不要靠旧图或猜测，不要使用其他工具。")
+            talk.stable("新的纯视觉测试。只用这次的 opensky 工具。用 opensky_start 以 control 模式打开虚拟测试板。每幅图有\(subject)。按当前图片找中心，用归一化坐标和最新 frame_id 调用 opensky_act 点击一次，每次都会返回下一张新图片。持续重复，直至工具提示结束或拒绝。不要靠旧图或猜测，不要使用其他工具。")
             let start = CACurrentMediaTime()
             while talk.active && talk.inFlight {
                 guard owner == talk.owner, !talk.desktopAllowed else { throw AssistantError("Session changed") }

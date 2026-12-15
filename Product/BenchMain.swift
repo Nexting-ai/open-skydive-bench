@@ -11,6 +11,14 @@ import SwiftUI
 
     static func main() {
         let args = Array(CommandLine.arguments.dropFirst())
+        if args == ["--guide-frames"] {
+            while let line = readLine() {
+                guard let data = Data(base64Encoded: line), let guided = VisualGuide.render(data) else { exit(1) }
+                print(guided.base64EncodedString())
+                fflush(nil)
+            }
+            return
+        }
         if args == ["--session-grid-board"] { NextingBoard.run(grid: true); return }
         if args == ["--nexting-board"] { NextingBoard.run(); return }
         let app = NSApplication.shared

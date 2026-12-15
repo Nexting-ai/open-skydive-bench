@@ -1,4 +1,7 @@
+import base64
 import csv
+import struct
+import zlib
 import io
 from pathlib import Path
 import runpy
@@ -8,7 +11,7 @@ from contextlib import redirect_stdout, redirect_stderr
 from unittest.mock import patch
 
 from latency_score import model
-from model_grid import cells, HERE
+from model_grid import cells, symbol_cells, HERE
 from video_grid import detect, WIDTH, HEIGHT
 
 
@@ -62,3 +65,56 @@ class TestLatency(unittest.TestCase):
             self.assertEqual([r['event'] for r in rows],['miss','blue'])
             self.assertEqual(float(rows[1]['since_target_ms']),5000)
             self.assertEqual(rows[1]['cell_0_based'],'111')
+
+    def test_symbols_show_one_plus_and_ignore_blue_distractor(self):
+        board = runpy.run_path(str(HERE/'virtual-board'))['Board']
+        order = symbol_cells()
+        self.assertEqual(len(order), 323)
+        self.assertNotEqual(order, cells())
+        events = []
+        with patch.dict(board.call.__globals__, sequence=order, side=512, symbols=True, mark=events.append):
+            device = board()
+            frame, picture = device.call('opensky_start', {'mode':'control'})
+            data = base64.b64decode(picture['data'])
+            size, = struct.unpack('>I', data[33:37])
+            pixels = zlib.decompress(data[41:41+size])
+            def sample(cell, dx, dy):
+                x = cell % 16 * 32 + 16 + dx
+                y = cell // 16 * 32 + 16 + dy
+                index = y * (512*3 + 1) + 1 + x*3
+                return pixels[index:index+3]
+            blue, = [c for c in range(256) if sample(c,0,0)==bytes([26,128,255])]
+            icons = [c for c in range(256) if sample(c,0,0)==bytes(3)]
+            self.assertEqual(len(icons),3)
+            self.assertEqual([c for c in icons if sample(c,8,0)==sample(c,0,8)==bytes(3)], [order[0]])
+            for cell,event in [(blue,'miss'),(order[0],'plus')]:
+                frame, _ = device.call('opensky_act', dict(
+                    frame_id=frame['text'].split('=')[1], action='click',
+                    x=(cell%16+.5)/16, y=(cell//16+.5)/16))
+                self.assertEqual(events[-1],event)
+            self.assertEqual(device.blue, order[1])
+
+    def test_symbol_score_verifies_sequence_and_counts_retry_time(self):
+        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()):
+            run = Path(tmp)
+            (run/'symbols').touch()
+            (run/'events').write_text('prompt 3\ndone 70\n')
+            (run/'actions').write_text('display 6\nmiss 8\nplus 9\nplus 67\n')
+            (run/'sequence').write_text(' '.join(map(str,cells())))
+            with self.assertRaises(ValueError):
+                model(run)
+            (run/'sequence').write_text(' '.join(map(str,symbol_cells())))
+            model(run)
+            rows = list(csv.DictReader(io.StringIO(out.getvalue())))
+            self.assertEqual([r['event'] for r in rows],['miss','plus'])
+            self.assertEqual(float(rows[-1]['since_target_ms']),3000)
+
+    def test_grid_rejects_wrong_or_out_of_order_events(self):
+        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            run = Path(tmp)
+            (run/'sequence').write_text(' '.join(map(str,cells())))
+            (run/'events').write_text('prompt 3\ndone 70\n')
+            for bad in ('plus 7', 'miss 9\nblue 8', 'blue nan', 'display 7'):
+                (run/'actions').write_text('display 6\n'+bad+'\n')
+                with self.assertRaises(ValueError):
+                    model(run)

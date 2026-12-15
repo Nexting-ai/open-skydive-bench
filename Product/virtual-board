@@ -1,9 +1,11 @@
 #!/usr/bin/python3
 """Virtual MCP device for the paid voice benchmark. No OS input or capture."""
 import base64
+import hashlib
 import json
 from pathlib import Path
 import struct
+import subprocess
 import sys
 import time
 import uuid
@@ -14,6 +16,8 @@ actions = folder / "actions"
 grid_file = folder / "sequence"
 sequence = [int(x) for x in grid_file.read_text().split()] if grid_file.is_file() else []
 side = 512 if sequence else 320
+guide = None
+symbols = (folder / "symbols").is_file()
 
 
 def mark(event):
@@ -63,10 +67,31 @@ def image(blue):
                     row[1+k*3:4+k*3] = bytes((54, 66, 89))
     else:
         targets.append((15, (255, 51, 51)))
+    if symbols:
+        # All icons have the same hit area. The current canvas alone
+        # distinguishes + from minus, x and the solid blue distractor.
+        spots = [blue]
+        for n in hashlib.sha256(f'icons/{blue}'.encode()).digest():
+            if n not in spots:
+                spots.append(n)
+            if len(spots) == 4:
+                break
+        targets = [(i,(248,248,248)) for i in spots[:3]] + [(spots[3],(26,128,255))]
     for i, color in targets:
         x, y = rect(i)
         for row in rows[y:y+width]:
             row[1+x*3:1+(x+width)*3] = bytes(color) * width
+    if symbols:
+        for kind, cell in enumerate(spots[:3]):
+            x,y = rect(cell)
+            for j in range(-10,11):
+                for i in range(-10,11):
+                    ink = abs(j) <= 2 or (kind == 0 and abs(i) <= 2)
+                    if kind == 2:
+                        ink = abs(abs(i) - abs(j)) <= 2
+                    if ink:
+                        k = 1 + (x+15+i)*3
+                        rows[y+15+j][k:k+3] = bytes(3)
     png = (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', side, side, 8, 2, 0, 0, 0))
            + chunk(b'IDAT', zlib.compress(b''.join(rows), 1)) + chunk(b'IEND', b''))
     return dict(type='image', mimeType='image/png', data=base64.b64encode(png).decode())
@@ -106,7 +131,7 @@ class Board:
             time.sleep(0.030)
             if sequence and time.clock_gettime(time.CLOCK_UPTIME_RAW) - self.began >= 60:
                 return [text('Time is up. Stop.')]
-            mark(hit)
+            mark('plus' if symbols and hit == 'blue' else hit)
             if hit == 'blue':
                 self.hits += 1
                 if sequence and self.hits >= len(sequence):
@@ -122,7 +147,16 @@ class Board:
         if self.mode not in ('preview', 'control'):
             raise ValueError('start required')
         self.frame = str(uuid.uuid4())
-        result = [text('frame_id=' + self.frame), image(self.blue)]
+        picture = image(self.blue)
+        note = ''
+        if guide:
+            print(picture['data'], file=guide.stdin, flush=True)
+            encoded = guide.stdout.readline().strip()
+            if not encoded:
+                raise ValueError('Frame render failed')
+            picture.update(data=encoded, mimeType='image/jpeg')
+            note = '\nUse the outside percentage rulers to measure x and y from the top-left of the inner image. Divide percent by 100. Never click a ruler.'
+        result = [text('frame_id=' + self.frame + note), picture]
         if sequence and self.began is None:
             self.began = time.clock_gettime(time.CLOCK_UPTIME_RAW)
             mark('display')
@@ -156,4 +190,9 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[-1] == '--rulers':
+        with subprocess.Popen([str(folder/'BenchProbe'), '--guide-frames'], stdin=subprocess.PIPE,
+                              stdout=subprocess.PIPE, text=True) as guide:
+            main()
+    else:
+        main()
