@@ -1,6 +1,14 @@
 # OpenSkydive Bench
 
-Measure how quickly a computer-use agent acts, whether it stops after a correction, and whether the final files reflect the latest request. The judge runs separately from [OpenSkydive](https://github.com/Nexting-ai/open-skydive) and [Nexting](https://github.com/Nexting-ai/nexting). The default test uses Python 3.9+ and the standard library. It needs no model, account, microphone or desktop control.
+Can an agent you already use learn to operate your Mac as naturally as Skydive when you add [OpenSkydive](https://github.com/Nexting-ai/open-skydive)? This benchmark tests that goal. It measures when the agent acts, whether it hits the right target and what happens when you change your mind.
+
+## What the numbers mean
+
+- **Voice response.** Start at the last audio sample and end at the first correct input. Track early actions on unfinished commands separately. Our engineering target is 170 ms for simple local commands.
+- **Visual reaction.** Start when a new target is available. The [OpenAI demonstration](https://player.vimeo.com/video/1255220650?h=bb4965e9e1) reports a 178 ms average for Skydive Fastest. This measures visual reaction during a running task.
+- **Agent performance.** Have the selected agent inspect an image and choose the action. Report misses, timeouts and failed connections alongside latency. Local shortcuts have their own results.
+
+[Read the frame audit, real-session replay and speech experiments](Product/latency/README.md). The judge runs separately from OpenSkydive. The default offline test uses Python 3.9+ and the standard library. It needs no model, account, microphone or desktop control.
 
 ## Resumed sessions
 

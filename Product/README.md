@@ -1,5 +1,7 @@
 # 悬浮条与 Agent 连接回归
 
+[170 毫秒目标验证](latency/README.md) 分开测量视觉反应和说完话到首次命中，并记录改口前抢点。
+
 [真实会话对照测试](live-results/README.md) 记录了语音到首次命中、改口后取消和改点的耗时，包含未通过的轮次。全程使用内存测试板。
 
 [OpenSkydive 0.8.0 会话实测](session-results/README.md)。在评测仓库根目录用 `./check-product --simulate` 跑无窗口的合成会话，`--grid` 跑 16 × 16 蓝块，`--sessions` 跑系统听写与真实窗口点击。后两项单独运行，需要 NextingRealtime。会话来自合成文件，检查范围包括浮窗选择、系统听写、分句、本机目标识别与执行器，未向真实客户端发送聊天。检测到接管时停止真实窗口语音组。

@@ -6,8 +6,8 @@ import AssistantCore
 /// a screen driver, grant input or route a command to the frontmost app.
 @available(macOS 26, *)
 @MainActor enum LiveAgent {
-    static func run(_ args: [String], local: Bool) async throws {
-        guard args.count == 6,
+    static func run(_ args: [String], local: Bool, grid: Bool = false) async throws {
+        guard args.count == (grid ? 3 : 6),
               let agent = InstalledAgent.known.first(where: { $0.executable == args[0] }),
               ["codex","claude","gemini","opencode","cursor-agent"].contains(agent.executable),
               let server = Bundle.main.executableURL?.deletingLastPathComponent().appendingPathComponent("virtual-board"),
@@ -17,7 +17,7 @@ import AssistantCore
         guard try Data(contentsOf: bridge) == Data(contentsOf: server) else { throw AssistantError("Board mismatch") }
         let log = folder.appendingPathComponent("actions")
         guard !FileManager.default.fileExists(atPath: log.path) else { throw AssistantError("Reused output") }
-        let files = try args.suffix(3).map { try AVAudioFile(forReading: URL(fileURLWithPath: $0)) }
+        let files = try args.suffix(grid ? 0 : 3).map { try AVAudioFile(forReading: URL(fileURLWithPath: $0)) }
         let bar = BarController(desktop: MacDesktop())
         var row: LocalSession?
         if let engine = LocalSession.Engine(executable: agent.executable) {
@@ -49,6 +49,27 @@ import AssistantCore
         }
         mark("ready")
         let owner = talk.owner
+        if grid {
+            guard row != nil, FileManager.default.fileExists(atPath: folder.appendingPathComponent("sequence").path)
+            else { throw AssistantError("Missing grid or session") }
+            mark("prompt")
+            talk.stable("新的纯视觉测试。只用这次的 opensky 工具。用 opensky_start 以 control 模式打开虚拟测试板。每幅图有一个蓝色方块。按当前图片找中心，用归一化坐标和最新 frame_id 调用 opensky_act 点击一次，每次都会返回下一张新图片。持续重复，直至工具提示结束或拒绝。不要靠旧图或猜测，不要使用其他工具。")
+            let start = CACurrentMediaTime()
+            while talk.active && talk.inFlight {
+                guard owner == talk.owner, !talk.desktopAllowed else { throw AssistantError("Session changed") }
+                let trace = (try? String(contentsOf: log, encoding: .utf8)) ?? ""
+                let now = CACurrentMediaTime()
+                if let line = trace.split(separator: "\n").first(where: { $0.hasPrefix("display ") }),
+                   let raw = line.split(separator: " ").last, let began = Double(raw) {
+                    if now - began >= 60 { mark("deadline"); break }
+                } else if now - start >= 55 { throw AssistantError("Missing first image") }
+                try await Task.sleep(for: .milliseconds(20))
+            }
+            guard talk.active, talk.submitted == 1, !talk.desktopAllowed,
+                  !NSApp.windows.contains(where: { $0.isVisible }) else { throw AssistantError("Incomplete test") }
+            mark("done")
+            return
+        }
         if local {
             guard let row else { throw AssistantError("A resumed session is required") }
             try await SessionReplay().runLocal(row, files: files)

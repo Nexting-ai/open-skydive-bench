@@ -47,6 +47,31 @@ import AVFoundation
         return row
     }
 
+    /// Measure each target from generation, including the wait for the
+    /// product to request a new frame. The board alone knows the sequence.
+    func runGrid() async throws {
+        let row = try fixture(.codex, FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
+        let device = SimulatedBoard(grid: true)
+        guard let command = SessionAction("Keep clicking the blue square") else { throw AssistantError("Unknown command") }
+        var failed = false
+        device.onHit = { result in if result != "blue" { failed = true } }
+        defer { cancel() }
+        while !device.expired {
+            let loop = LiveLoop(device: device)
+            loop.start(planner: nil, live: true, automatic: true)
+            loop.targetAvailable = { true }
+            loop.refreshAfterInput = { [weak loop] in loop?.ingest(try device.sample()) }
+            let runner = SessionExecutor(session: row, loop: loop, pid: getpid())
+            executor = runner
+            device.startBurst()
+            loop.ingest(try device.sample())
+            let count = try await runner.execute(command, in: row)
+            cancel()
+            guard !failed, count > 0 else { throw AssistantError("Miss or stalled grid") }
+        }
+        print("PASS")
+    }
+
     func runLocal(_ row: LocalSession, files: [AVAudioFile]) async throws {
         let device = SimulatedBoard()
         device.onHit = { [weak self] color in
@@ -177,9 +202,37 @@ import AVFoundation
 @MainActor private final class SimulatedBoard: LiveDevice {
     var onHit: ((String) -> Void)?
     private var blue = 0
-    private let side = 320
+    private let grid: Bool
+    private var side: Int { grid ? 512 : 320 }
+    private var seed: UInt64 = 14723
+    private var origin = 0.0, generated = 0.0
+    private var burst = true
+    var expired: Bool { origin > 0 && CACurrentMediaTime() - origin >= 60 }
+
+    init(grid: Bool = false) {
+        self.grid = grid
+        if grid { blue = -1; advance() }
+    }
+
+    func startBurst() {
+        burst = true
+        if origin == 0 {
+            origin = CACurrentMediaTime()
+            generated = origin
+        }
+    }
+
+    private func advance() {
+        let previous = blue
+        repeat {
+            seed = seed &* 6364136223846793005 &+ 1442695040888963407
+            blue = Int(seed >> 32) % 256
+        } while blue == previous
+    }
+
     private func rect(_ index: Int) -> CGRect {
-        CGRect(x: index%4*80+14, y: index/4*80+14, width: 52, height: 52)
+        if grid { return CGRect(x: (index%16)*32+2, y: (15-index/16)*32, width: 30, height: 30) }
+        return CGRect(x: index%4*80+14, y: index/4*80+14, width: 52, height: 52)
     }
 
     func sample() throws -> LiveSample {
@@ -193,8 +246,10 @@ import AVFoundation
         context.fill(bounds)
         context.setFillColor(red:0.1,green:0.5,blue:1,alpha:1)
         context.fill(rect(blue))
-        context.setFillColor(red:1,green:0.2,blue:0.2,alpha:1)
-        context.fill(rect(15))
+        if !grid {
+            context.setFillColor(red:1,green:0.2,blue:0.2,alpha:1)
+            context.fill(rect(15))
+        }
         guard let image = context.makeImage() else { throw AssistantError("No image") }
         let (jpeg, scene) = try CaptureEncoder.encode(image)
         return LiveSample(frame: Frame(jpeg:jpeg,bounds:bounds,targetPID:getpid()),scene:scene)
@@ -207,7 +262,15 @@ import AVFoundation
         try validate()
         let p = CGPoint(x:position.x*Double(side),y:(1-position.y)*Double(side))
         if rect(blue).contains(p) {
-            blue = (blue+1)%15
+            if grid {
+                let hit = CACurrentMediaTime()
+                if hit - origin <= 60 {
+                    print("target", blue, (generated-origin)*1000, (hit-origin)*1000, burst ? 1 : 0)
+                }
+                burst = false
+                advance()
+                generated = hit
+            } else { blue = (blue+1)%15 }
             onHit?("blue")
         } else { onHit?(rect(15).contains(p) ? "red" : "miss") }
     }

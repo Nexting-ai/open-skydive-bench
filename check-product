@@ -10,7 +10,8 @@ case "${1:-}" in
   --grid) mode=grid ;;
   --simulate) mode=simulate ;;
   --build-live) mode=build-live ;;
-  *) echo 'Usage: ./check-product [--agents | --voice | --sessions | --grid | --simulate | --build-live]' >&2; exit 2 ;;
+  --build-pause-probe) mode=pause-probe ;;
+  *) echo 'Usage: ./check-product [--agents | --voice | --sessions | --grid | --simulate | --build-live | --build-pause-probe]' >&2; exit 2 ;;
 esac
 base="${OPENSKY_BENCH_ROOT:-${TMPDIR:-/tmp}}"
 test -d "$base"
@@ -21,6 +22,25 @@ mkdir -p "$out"/{tmp,home,suite}
 cp -R Package.swift Sources Tests Assets "$out/suite/"
 cp -R "$bench/Product" "$out/suite/checks"
 cd "$out/suite"
+# Experimental speech segmentation lives only in a disposable build. It
+# must never replace the user's app or drive a real agent or a window.
+if [[ $mode == pause-probe ]]; then
+    python3 - <<'PYTHON'
+from pathlib import Path
+vad = Path('Sources/AssistantCore/VoiceActivity.swift')
+source = vad.read_text()
+old = 'private static let release = 17'
+if source.count(old) != 1:
+    raise SystemExit('Review the endpoint settings for this product version')
+vad.write_text(source.replace(old, 'private static let release = 6').replace('// 340 ms', '// 120 ms'))
+entry = Path('checks/BenchMain.swift')
+source = entry.read_text()
+args = 'let args = Array(CommandLine.arguments.dropFirst())'
+if source.count(args) != 1:
+    raise SystemExit('Review the benchmark entry point')
+entry.write_text(source.replace(args, args + '\n        guard args.first == "--simulate-session", args.count == 5 else { exit(2) }'))
+PYTHON
+fi
 shasum -a 256 Package.swift Sources/*/*.swift checks/*.* checks/virtual-board > "$out/sources.sha256"
 # Use a copy of the production view/controller code in a separate executable.
 # The MCP child is built from the unmodified production entry point.
@@ -32,8 +52,15 @@ cp checks/*.swift Sources/BenchProbe/
 echo 'package.targets.append(.executableTarget(name:"BenchProbe", dependencies:["AssistantCore"]))' >> Package.swift
 build=(nexting-swift sky-product)
 if ! command -v nexting-swift >/dev/null; then build=(swift); fi
-"${build[@]}" build -c release > "$out/build.log" 2>&1 || { grep 'error:' "$out/build.log" |cut -c1-220 |head -20; exit 1; }
+targets=()
+if [[ $mode == pause-probe ]]; then targets=(--product BenchProbe); fi
+"${build[@]}" build -c release ${targets[@]+"${targets[@]}"} > "$out/build.log" 2>&1 || { grep 'error:' "$out/build.log" |cut -c1-220 |head -20; exit 1; }
 bin="$("${build[@]}" build -c release --show-bin-path)"
+if [[ $mode == pause-probe ]]; then
+    cp "$bin/BenchProbe" "$out/PauseProbe"
+    echo "$out/PauseProbe"
+    exit 0
+fi
 if [[ $mode == build-live ]]; then
     mkdir "$out/live"
     cp "$bin/BenchProbe" "$out/live/"

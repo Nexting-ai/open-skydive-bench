@@ -1,0 +1,13 @@
+voice,gap_ms,endpoint_ms,result,blue_relative_to_correction_ms
+Tingting185,100,340,no_blue_observed,
+Tingting185,100,120,no_blue_observed,
+Tingting185,220,340,no_blue_observed,
+Tingting185,220,120,early_blue,-51.64
+Tingting185,300,340,no_blue_observed,
+Tingting185,300,120,early_blue,-135.89
+Meijia185,100,340,no_blue_observed,
+Meijia185,100,120,no_blue_observed,
+Meijia185,220,340,no_blue_observed,
+Meijia185,220,120,early_blue,-60.26
+Meijia185,300,340,no_blue_observed,
+Meijia185,300,120,early_blue,-141.18

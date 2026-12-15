@@ -11,7 +11,9 @@ import zlib
 
 folder = Path(__file__).resolve().parent
 actions = folder / "actions"
-side = 320
+grid_file = folder / "sequence"
+sequence = [int(x) for x in grid_file.read_text().split()] if grid_file.is_file() else []
+side = 512 if sequence else 320
 
 
 def mark(event):
@@ -39,6 +41,8 @@ tools = [
 
 
 def rect(i):
+    if sequence:
+        return i % 16 * 32 + 1, i // 16 * 32 + 1
     return i % 4 * 80 + 14, (3 - i // 4) * 80 + 14
 
 
@@ -48,10 +52,21 @@ def chunk(kind, data):
 
 def image(blue):
     rows = [bytearray(b'\0' + bytes([26] * 3) * side) for _ in range(side)]
-    for i, color in [(blue, (26, 128, 255)), (15, (255, 51, 51))]:
+    targets = [(blue, (26, 128, 255))]
+    width = 30 if sequence else 52
+    if sequence:
+        for j, row in enumerate(rows):
+            if j % 32 == 0:
+                row[1:] = bytes((54, 66, 89)) * side
+            else:
+                for k in range(0, side, 32):
+                    row[1+k*3:4+k*3] = bytes((54, 66, 89))
+    else:
+        targets.append((15, (255, 51, 51)))
+    for i, color in targets:
         x, y = rect(i)
-        for row in rows[y:y+52]:
-            row[1+x*3:1+(x+52)*3] = bytes(color) * 52
+        for row in rows[y:y+width]:
+            row[1+x*3:1+(x+width)*3] = bytes(color) * width
     png = (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', side, side, 8, 2, 0, 0, 0))
            + chunk(b'IDAT', zlib.compress(b''.join(rows), 1)) + chunk(b'IEND', b''))
     return dict(type='image', mimeType='image/png', data=base64.b64encode(png).decode())
@@ -63,7 +78,9 @@ def text(msg):
 
 class Board:
     def __init__(self):
-        self.blue = 0
+        self.blue = sequence[0] if sequence else 0
+        self.began = None
+        self.hits = 0
         self.frame = None
         self.mode = None
         self.count = 0
@@ -77,18 +94,24 @@ class Board:
                 raise ValueError('invalid frame or scope')
             self.frame = None
             self.count += 1
-            if self.count > 12 or args.get('action') != 'click':
+            if self.count > (len(sequence) if sequence else 12) or args.get('action') != 'click':
                 raise ValueError('action refused')
             x, y = (args[k] * side for k in ('x','y'))
             hit = 'miss'
-            for i, key in [(self.blue, 'blue'), (15, 'red')]:
+            width = 30 if sequence else 52
+            for i, key in ([(self.blue, 'blue')] if sequence else [(self.blue, 'blue'), (15, 'red')]):
                 a, b = rect(i)
-                if a <= x < a+52 and b <= y < b+52:
+                if a <= x < a+width and b <= y < b+width:
                     hit = key
             time.sleep(0.030)
+            if sequence and time.clock_gettime(time.CLOCK_UPTIME_RAW) - self.began >= 60:
+                return [text('Time is up. Stop.')]
             mark(hit)
             if hit == 'blue':
-                self.blue = (self.blue + 1) % 15
+                self.hits += 1
+                if sequence and self.hits >= len(sequence):
+                    return [text('Finished. Stop.')]
+                self.blue = sequence[self.hits] if sequence else (self.blue + 1) % 15
         elif name == 'opensky_stop':
             self.mode = self.frame = None
             return [text('Stopped')]
@@ -99,7 +122,11 @@ class Board:
         if self.mode not in ('preview', 'control'):
             raise ValueError('start required')
         self.frame = str(uuid.uuid4())
-        return [text('frame_id=' + self.frame), image(self.blue)]
+        result = [text('frame_id=' + self.frame), image(self.blue)]
+        if sequence and self.began is None:
+            self.began = time.clock_gettime(time.CLOCK_UPTIME_RAW)
+            mark('display')
+        return result
 
 
 def main():
