@@ -27,6 +27,7 @@ Use the [stdio adapter protocol](Skydive-v2/adapters.md) for headless runs. Each
 | 65-trial plan and scoring rules | [Suite](Skydive-v2/README.md) · [Protocol](Skydive-v2/protocol.md) |
 | Historical timing and model decisions | [Timing audit](Skydive-v2/audit.py) · [Re-score decisions](Skydive-v2/recheck.py) |
 | 590 action and 480 session cases | [Dataset v1](Dataset-v1/README.md) |
+| Speech input, background speech and noise | [On-device replay](SpeechInput/README.md) |
 | macOS product and simulated MCP clients | [Product checks](Product/README.md) |
 | Earlier interruption and grid baselines | [Scorer](score.py) · [Recorded events](results) |
 
