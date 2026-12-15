@@ -10,7 +10,8 @@ final class NextingPipe: @unchecked Sendable {
         let pid: Int32?
         let frameID, error, text, hit: String?
         let jpeg: Data?
-        let time: Double?
+        let time, submitted: Double?
+        let cell: Int?
     }
     let child = Process()
     private let queue = DispatchQueue(label: "org.openskydive.nexting.io", qos: .userInitiated)

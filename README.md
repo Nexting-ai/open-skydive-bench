@@ -2,6 +2,10 @@
 
 Measure how quickly a computer-use agent acts, whether it stops after a correction, and whether the final files reflect the latest request. The judge runs separately from [OpenSkydive](https://github.com/Nexting-ai/open-skydive) and [Nexting](https://github.com/Nexting-ai/nexting). The default test uses Python 3.9+ and the standard library. It needs no model, account, microphone or desktop control.
 
+## Resumed sessions
+
+[OpenSkydive 0.8.0 measurements and reproduction](Product/session-results/README.md) cover visual reaction, voice correction, interruption failures and an in-memory test that needs no desktop access. The existing v0.1.0 results below describe an earlier checkout. Use the linked 0.8.0 product snapshot for the current product checks.
+
 ## Release v0.1.0
 
 The product and speech checks were run against [OpenSkydive v0.7.4](https://github.com/Nexting-ai/open-skydive/tree/v0.7.4). Use sibling checkouts or set `OPENSKY_SOURCE` to the product source directory. The standalone Python checks below work without the app.

@@ -81,9 +81,27 @@ actor NextingColorPlanner: OmniInference {
 }
 
 @MainActor final class NextingBoard: NSView {
+    private var grid = false
+    private var seed: UInt64 = 14723
+    private var current = -1
+    private var submitted: Double?
+
+    private func advance() {
+        let old = current
+        repeat {
+            seed = seed &* 6364136223846793005 &+ 1442695040888963407
+            current = Int(seed >> 32) % 256
+        } while current == old
+        submitted = nil
+        needsDisplay = true
+    }
+
     private var positions = Array(0..<16).shuffled()
     private var blue = 0, red = 1
     private func tile(_ i: Int) -> CGRect {
+        if grid {
+            return CGRect(x: (i % 16)*32+2, y: (15-i/16)*32, width: 30, height: 30)
+        }
         let n = positions[i]
         return CGRect(x: (n % 4)*80+14, y: (n / 4)*80+14, width: 52, height: 52)
     }
@@ -91,6 +109,17 @@ actor NextingColorPlanner: OmniInference {
         NSColor(srgbRed: 0.07, green: 0.10, blue: 0.16, alpha: 1).setFill()
         bounds.fill()
         NSColor(srgbRed: 0.06, green: 0.54, blue: 1, alpha: 1).setFill()
+        if grid {
+            for i in 0..<256 {
+                NSColor(srgbRed:0.21,green:0.26,blue:0.35,alpha:1).setFill()
+                tile(i).insetBy(dx:-2,dy:-2).fill()
+                (i == current ? NSColor(srgbRed:0.085,green:0.54,blue:1,alpha:1) :
+                                NSColor(srgbRed:0.06,green:0.10,blue:0.15,alpha:1)).setFill()
+                tile(i).fill()
+            }
+            if submitted == nil { submitted = CACurrentMediaTime() }
+            return
+        }
         tile(blue).fill()
         NSColor(srgbRed: 1, green: 0.24, blue: 0.26, alpha: 1).setFill()
         tile(red).fill()
@@ -99,6 +128,16 @@ actor NextingColorPlanner: OmniInference {
     override func mouseDown(with event: NSEvent) {
         let t = CACurrentMediaTime()
         let p = convert(event.locationInWindow, from: nil)
+        if grid {
+            let ok = tile(current).contains(p) && submitted != nil
+            let result: [String:Any] = ["hit":ok ? "blue" : "miss", "time":t,
+                                       "submitted":submitted ?? 0, "cell":current]
+            if ok { advance() }
+            if let data = try? JSONSerialization.data(withJSONObject:result) {
+                FileHandle.standardOutput.write(data + Data([10]))
+            }
+            return
+        }
         let hit: String
         if tile(blue).contains(p) { hit = "blue"; blue = (blue+2) % 16 }
         else if tile(red).contains(p) { hit = "red"; red = (red+2) % 16 }
@@ -106,16 +145,20 @@ actor NextingColorPlanner: OmniInference {
         needsDisplay = true
         FileHandle.standardOutput.write(Data("{\"hit\":\"\(hit)\",\"time\":\(t)}\n".utf8))
     }
-    static func run() {
+    static func run(grid: Bool = false) {
         let app = NSApplication.shared
         app.setActivationPolicy(.regular)
-        let window = NSWindow(contentRect: NSRect(x: 0,y: 0,width: 320,height: 320),
+        let side: CGFloat = grid ? 512 : 320
+        let window = NSWindow(contentRect: NSRect(x: 0,y: 0,width: side,height: side),
                               styleMask: [.titled], backing: .buffered, defer: false)
         window.title = "OpenSkydive · 语音测试"
-        let board = NextingBoard(frame: NSRect(x: 0,y: 0,width: 320,height: 320))
+        let board = NextingBoard(frame: NSRect(x: 0,y: 0,width: side,height: side))
+        board.grid = grid
+        if grid { board.advance() }
         window.contentView = board
-        for index in 0..<16 {
+        for index in 0..<(grid ? 256 : 16) {
             let tile = NextingTile(frame: NSRect(x: index % 4 * 80, y: index / 4 * 80, width: 80, height: 80))
+            if grid { tile.frame = board.tile(index) }
             tile.isTransparent = true
             tile.isBordered = false
             tile.press = { [weak board] event in board?.mouseDown(with: event) }

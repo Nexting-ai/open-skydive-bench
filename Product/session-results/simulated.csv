@@ -1,0 +1,7 @@
+sample,fixture,status,end_to_blue,onset_to_brake,end_to_red,onset_to_red,end_to_stable,stable_to_red
+Tingting185,codex,pass,774.03,59.69,646.02,2106.02,611.58,34.44
+Meijia185,cc,pass,401.28,59.26,657.63,2097.63,623.17,34.46
+Tingting155,codex,pass,612.38,39.47,358.37,1878.37,325.32,33.05
+Meijia155,cc,pass,633.79,60.02,377.53,1877.53,343.76,33.77
+Tingting215,codex,pass,639.07,59.3,646.7,1926.7,613.15,33.55
+Meijia215,cc,pass,405.84,60.29,409.39,1669.39,375.74,33.65

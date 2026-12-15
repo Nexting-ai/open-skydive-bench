@@ -1,0 +1,4 @@
+sample,fixture,status,end_to_blue,onset_to_brake,end_to_red,onset_to_red,end_to_stable,stable_to_red
+Tingting185,codex,failed
+Meijia185,cc,pass,510.83,60.98,743.38,2183.38,613.4,129.97
+Tingting155,codex,interrupted

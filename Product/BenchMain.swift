@@ -11,12 +11,15 @@ import SwiftUI
 
     static func main() {
         let args = Array(CommandLine.arguments.dropFirst())
+        if args == ["--session-grid-board"] { NextingBoard.run(grid: true); return }
         if args == ["--nexting-board"] { NextingBoard.run(); return }
         let app = NSApplication.shared
         app.setActivationPolicy(.accessory)
         Task {
             do {
-                if args.count == 3 && args[0] == "--voice" {
+                if #available(macOS 26, *), ["--session-replay","--simulate-session"].contains(args.first ?? "") {
+                    try await SessionReplay().run(Array(args.dropFirst()), simulated: args.first == "--simulate-session")
+                } else if args.count == 3 && args[0] == "--voice" {
                     let replay = NextingLive()
                     defer { replay.stop() }
                     try await replay.start(replayFiles: Array(args.dropFirst()))

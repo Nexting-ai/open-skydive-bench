@@ -6,7 +6,10 @@ test -f Sources/OpenSkydive/VoiceAgent.swift || { echo "Set OPENSKY_SOURCE to th
 case "${1:-}" in
   ""|--agents) mode=agents ;;
   --voice) mode=voice ;;
-  *) echo 'Usage: ./check-product [--agents | --voice]' >&2; exit 2 ;;
+  --sessions) mode=sessions ;;
+  --grid) mode=grid ;;
+  --simulate) mode=simulate ;;
+  *) echo 'Usage: ./check-product [--agents | --voice | --sessions | --grid | --simulate]' >&2; exit 2 ;;
 esac
 base="${OPENSKY_BENCH_ROOT:-${TMPDIR:-/tmp}}"
 test -d "$base"
@@ -34,6 +37,8 @@ export HOME="$out/home" CFFIXED_USER_HOME="$out/home"
 unset OPENSKY_CLOUD_ENDPOINT OPENSKY_CLOUD_MODEL OPENSKY_CLOUD_PROVIDER OPENSKY_RELAY_SESSION
 if [[ $mode == agents ]]; then
     python3 -B checks/agent_cases.py "$bin/OpenSkydive" "$bin/BenchProbe" | tee "$out/check.log"
+elif [[ $mode == sessions || $mode == grid || $mode == simulate ]]; then
+    python3 -B checks/session_cases.py "$bin/BenchProbe" "$bench/Nexting-Voice/manifest.json" "$mode" | tee "$out/check.log"
 else
     export OPENSKY_ASR_SCRIPT="$PWD/checks/nexting-speech.py"
     python3 -B checks/voice_cases.py "$bin/BenchProbe" | tee "$out/check.log"

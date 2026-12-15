@@ -1,5 +1,9 @@
 # 悬浮条与 Agent 连接回归
 
+新增 [OpenSkydive 0.8.0 会话实测](session-results/README.md)。在评测仓库根目录用 `./check-product --simulate` 跑无窗口的合成会话，`--grid` 跑 16 × 16 蓝块，`--sessions` 跑系统听写与真实窗口点击。后两项单独运行，需要 NextingRealtime。会话来自合成文件，检查范围包括浮窗选择、系统听写、分句、本机目标识别与执行器，未向真实客户端发送聊天。检测到接管时停止真实窗口语音组。
+
+## 历史回归
+
 在评测仓库根目录运行 `./check-product`。本轮验证使用 [OpenSkydive 0.7.4 · 98eaa3c](https://github.com/Nexting-ai/open-skydive/tree/98eaa3cbdce3c7167a2c5f021bfbc4889a881a6f)，49 组检查通过。默认不打开面板、不开麦、不采集桌面、不发送鼠标键盘事件、不启动外部 Agent。只给本轮启动的 OpenSkydive 子进程发送测试消息。输出目录见命令首行。项目主入口和客户端配置保持原样。
 
 ## 默认用例
