@@ -1,6 +1,6 @@
 # 悬浮条与 Agent 连接回归
 
-在评测仓库根目录运行 `./check-product`。本轮验证使用 [OpenSkydive 83edd08](https://github.com/Nexting-ai/open-skydive/tree/83edd081e3d2a6e37687ebe24bf4c66a4ad0252b)，49 组检查通过。默认不打开面板、不开麦、不采集桌面、不发送鼠标键盘事件、不启动外部 Agent。只给本轮启动的 OpenSkydive 子进程发送测试消息。输出目录见命令首行。项目主入口和客户端配置保持原样。
+在评测仓库根目录运行 `./check-product`。本轮验证使用 [OpenSkydive 0.7.4 · 98eaa3c](https://github.com/Nexting-ai/open-skydive/tree/98eaa3cbdce3c7167a2c5f021bfbc4889a881a6f)，49 组检查通过。默认不打开面板、不开麦、不采集桌面、不发送鼠标键盘事件、不启动外部 Agent。只给本轮启动的 OpenSkydive 子进程发送测试消息。输出目录见命令首行。项目主入口和客户端配置保持原样。
 
 ## 默认用例
 

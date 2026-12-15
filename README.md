@@ -2,6 +2,18 @@
 
 Measure how quickly a computer-use agent acts, whether it stops after a correction, and whether the final files reflect the latest request. The judge runs separately from [OpenSkydive](https://github.com/Nexting-ai/open-skydive) and [Nexting](https://github.com/Nexting-ai/nexting). The default test uses Python 3.9+ and the standard library. It needs no model, account, microphone or desktop control.
 
+## Release v0.1.0
+
+The product and speech checks were run against [OpenSkydive v0.7.4](https://github.com/Nexting-ai/open-skydive/tree/v0.7.4). Use sibling checkouts or set `OPENSKY_SOURCE` to the product source directory. The standalone Python checks below work without the app.
+
+| Check | Command from this repository | Recorded result |
+| --- | --- | --- |
+| [App and simulated MCP clients](Product/README.md) | `./check-product` | 49 groups passed |
+| [Generated speech and background noise](SpeechInput/README.md) | `./SpeechInput/check` | 13 replays passed, including noise between two commands |
+| Python scoring and adapter tests | Run both unittest commands below | 7 + 19 tests passed |
+
+The first two checks need macOS and Swift. Speech replay also needs macOS 26, Swift 6.2 or newer, on-device Mandarin recognition and the Tingting and Meijia voices. These results cover scripted clients and synthetic audio. No live assistant accounts or physical desktop inputs were used.
+
 ## Run a paired check
 
 From the repository root, use a new output directory for every run.

@@ -18,7 +18,7 @@
 
 ## 本轮合成回放
 
-[OpenSkydive 65e0823](https://github.com/Nexting-ai/open-skydive/tree/65e0823690bfe2c14bc43dce4b98698972497b7e) 上 13 项通过。
+[OpenSkydive 0.7.4 · 98eaa3c](https://github.com/Nexting-ai/open-skydive/tree/98eaa3cbdce3c7167a2c5f021bfbc4889a881a6f) 上 13 项通过。
 
 ```text
 PASS ambient question onsets 1 changes 10 sent ["今天中午我们去吃什么"] stops 0
