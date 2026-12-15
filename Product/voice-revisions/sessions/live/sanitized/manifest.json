@@ -1,0 +1,18 @@
+{
+  "product": {
+    "base_commit": "78472bb8779bcb7a7cbf5738e3c4cb1a6c172303",
+    "patch_sha256": "d72e88cdd70887b1fd1cd508a063cb30efd5f6957368934cfd5c4549b70198e2"
+  },
+  "bench": {
+    "base_commit": "23f124ab202dc3055b09fce6bdc70fda01c928d9",
+    "patch_sha256": "06c83d4e53f7b8ba9e2f33b24fe344694510d61d3167342e43db414dcfa59462"
+  },
+  "build": "check-product --build-warm, release arm64",
+  "binary_sha256": "cd6e2e1c88a1e9649f88a1c8d2c6c0269bea04501214745dfadcbc078e86ef41",
+  "source_manifest_sha256": "b22dc938908119846ab1b415d038ec6be474fadd1e32545787521b42501a8e8d",
+  "input": "Same synthetic PCM as 0.8.6 measurements. Local macOS SpeechAnalyzer. Synthetic board only. No microphone, desktop or real input.",
+  "session": "Fresh, pre-seeded dedicated chat per trial. Existing authenticated CLI. Same process during each trial.",
+  "stream": "Natural, fixed 800ms silence. No tools. Voice ends estimated from PCM amplitude >100.",
+  "warm": "Continuation, synchronous, 800ms silence after each previous voice turn. Time from trimmed audio file end. Hardware delays simulated at 30ms before input and 17ms after.",
+  "date": "2026-12-15"
+}

@@ -62,6 +62,7 @@ python3 -B Product/stream_turns.py run "$PROBE" claude "$SECOND_CLAUDE_PROJECT" 
 - `addition_` 和 `revision_` 分别对应追加和改口。`audio_end_to_write_ms` 从本段 WAV 送完算到客户端管道写完，合成语音保留自然尾静音，允许负值。`transcript_to_write_ms` 从听写稳定算到管道写完。
 - `quiet_tail_ms` 逐段报告 24 kHz PCM16 最后一个绝对值大于 100 的样本后的时长。固定间隔模式把它加回文件结束后的耗时，得到 `estimated_voice_end_to_write_ms` 和 `estimated_voice_end_to_answer_ms`。阈值只用于估算合成语音的结束点。`late_finals` 统计新一段声音已经开始才送达的旧听写定稿。
 - `final_write_to_answer_ms` 从改口写完算到产品完成回答，实验一还包含工具剩余等待时间。实验二的 `final_audio_end_to_answer_ms` 则从最后一段语音文件送完算到产品完成回答。`tool_end_to_answer_ms` 从工具结束等待算到产品完成回答。计时均采用本机单调时钟。
+- 判分使用未取整的时钟值。固定间隔实验中，每轮完成必须晚于或等于本轮最后一次写入及对应的 Codex 回执，且不能晚于下一轮开始。每轮都要有该轮的模型输出。改口对应的最终输出必须在最后一次提交或 Codex 回执之后、产品记录完成之前到达。工具等待实验同样拒绝先记下回答、后收到模型结果的轨迹。两组都要在回答后再观察至少一秒。时序不成立时，命令报告 `incomplete`，不输出成功延迟。
 - 会话重启、听写错误或合并、违规调用工具、超时等均无法通过。实验一还会拒绝替换回合和错过等待窗口的结果。报告实测时保留失败轮次。固定等待用于检测中途更新，不能拿它推算真实点击延迟、停止距离、服务端首个 token 或真人说话后系统的反应时间。
 
 [连续四轮的语音到模拟点击基线](warm-turns.md) 可另行测量完整操作路径。

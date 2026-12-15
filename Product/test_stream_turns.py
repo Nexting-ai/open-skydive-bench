@@ -95,6 +95,12 @@ class StreamTurns(unittest.TestCase):
         self.assertTrue(row['old_model_after_revision'])
         self.assertFalse(row['old_host_after_revision'])
 
+    def test_held_tool_result_cannot_follow_answer_or_skip_observation(self):
+        for before, after in [('model 19', 'model 20.1'), ('finished 21', 'finished 20.5'),
+                              ('steered 13.37', 'steered 19.5')]:
+            with self.subTest(before=before), self.assertRaises(ValueError):
+                stream_turns.score('codex', EVENTS.replace(before, after), ACTIONS)
+
     def test_rejects_restarts_late_updates_and_partial_runs(self):
         for before, after in [('launched 17', 'launched 17\nlaunched 18'), ('ready 2', 'ready nan'),
                               ('steered 13.37\n', ''), ('steered 9.36', 'steered 9.1'),
@@ -227,6 +233,23 @@ class NaturalTurns(unittest.TestCase):
                               ('launched 17', 'launched 17\nlaunched 18')]:
             with self.subTest(before=before), self.assertRaises(ValueError):
                 stream_turns.score('codex', NATURAL.replace(before, after), '', True)
+
+    def test_completion_must_follow_own_writes_acks_and_model_output(self):
+        for before, after in [('complete 11.9', 'complete 11.35001'), ('complete 11.9', 'complete 11.799999'),
+                              ('model 9 weather\n', ''), ('model 9', 'model 9.3'),
+                              ('complete 9.2', 'complete 11.5'), ('steered 7.5', 'steered 10'),
+                              ('started 11.6', 'started 11.95'), ('started 11.6', 'started 11.85'),
+                              ('finished 13.1', 'finished 12.5')]:
+            with self.subTest(before=before, after=after), self.assertRaises(ValueError):
+                stream_turns.score('codex', NATURAL.replace(before, after), '', True)
+
+    def test_moving_completion_line_does_not_hide_late_result(self):
+        text = NATURAL.replace('model 11.8 correct\ncomplete 11.9 2 correct',
+                               'complete 11.7 2 correct\nmodel 11.8 correct')
+        self.assertRaises(ValueError, stream_turns.score, 'codex', text, '', True)
+        text = text.replace('turn/start', 'user').replace('turn/steer', 'user')
+        text = text.replace('started 4.35\n', '').replace('steered 7.5', 'pipe 7.35').replace('started 11.6\n', '')
+        self.assertRaises(ValueError, stream_turns.score, 'claude', text, '', True)
 
     def test_no_tools_including_status(self):
         with tempfile.TemporaryDirectory() as root:

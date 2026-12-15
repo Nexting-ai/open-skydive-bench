@@ -40,6 +40,8 @@ python3 -B Product/warm_turns.py run "$PROBE" "$CLIENT" "$SECOND_PROJECT" \
 
 所有时间均以本机单调时钟记录，输出单位为毫秒。命中指模拟设备发出点击的时刻，Python 按实际坐标独立校验目标。连接时间另取 `ready - connect`，不计入第一句。
 
+评分器分开核对客户端和虚拟工具日志，检查 30 毫秒的模拟设备等待和 17 毫秒的刷新等待。45 秒的复用期限从最近一次模型调用 `opensky_act` 算到本机选定操作，模型收尾也会消耗这段时间。本机命中不会续期。日志只能独立核对期限，具体绑定是否有效由运行时的 `VoiceBindings` 检查。
+
 | CSV 列 | 起止点 |
 | --- | --- |
 | audio_end_to_transcript_ms | 最后一段音频送完至听写结果稳定 |

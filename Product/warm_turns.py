@@ -17,6 +17,7 @@ import wave
 
 HERE = Path(__file__).resolve().parent
 TARGETS = [('每日新闻', 1), ('天气预报', 3), ('体育新闻', 0), ('电影推荐', 2)]
+BINDING_SECONDS = 45  # VoiceBindings.lifetime, counted from the model tool call.
 
 
 def write_clip(path, data):
@@ -141,11 +142,15 @@ def score(client, events, actions, continuation=False, background=False):
     known.update(f'done{i}' for i in range(1, 8))
     known.update(f'text{i}' for i in range(5, 8))
     known.update(f'{name}{i}' for name in ('stable', 'end', 'local', 'localVerified') for i in range(1, 5))
-    for line in (events + '\n' + actions).splitlines():
+    device_tags = ('opensky_act', 'clicked', 'verified')
+    event_lines = events.splitlines()
+    for number, line in enumerate(event_lines + actions.splitlines()):
         row = line.split()
         if not row:
             continue
         tag, *fields = row
+        if (tag in device_tags) != (number >= len(event_lines)):
+            raise ValueError('Event recorded by wrong source')
         if tag == 'transcript':
             turn = int(fields[0])
             if turn in transcripts:
@@ -181,6 +186,12 @@ def score(client, events, actions, continuation=False, background=False):
         if not all(math.isfinite(t) and t >= 0 for t in ticks) or list(ticks) != sorted(ticks):
             raise ValueError('Invalid timestamp order')
 
+    def check_device(start, hit, ready):
+        # PolicyBoard always waits 30 ms to issue input and 17 ms to expose the
+        # changed state. Allow one microsecond for roundoff between clocks.
+        if hit - start < 0.030 - 1e-6 or ready - hit < 0.017 - 1e-6:
+            raise ValueError('Impossible device latency')
+
     local = [i for i in range(1, 5) if times[f'local{i}']]
     count = 4-len(local)
     if background and len(jobs) != count:
@@ -200,12 +211,17 @@ def score(client, events, actions, continuation=False, background=False):
     ordered(one('connect'), one('ready'), previous)
     rows = []
     model_index = 0
+    binding_deadline = None
     for turn, (target, expected) in enumerate(TARGETS, 1):
         end, stable, done = one(f'end{turn}'), one(f'stable{turn}'), one(f'done{turn}')
         extra = [None] * len(JOB_COLUMNS) if background else []
         if turn in local:
             hit, index = local_hits[local.index(turn)]
-            ordered(previous, end, stable, one(f'local{turn}'), hit, one(f'localVerified{turn}'), done)
+            selected = one(f'local{turn}')
+            ordered(previous, end, stable, selected, hit, one(f'localVerified{turn}'), done)
+            check_device(selected, hit, one(f'localVerified{turn}'))
+            if binding_deadline is None or selected >= binding_deadline:
+                raise ValueError('Expired local binding')
             route, send, request, execution = 'local', None, None, ms(hit, stable)
         else:
             attached = times['attached'][model_index]
@@ -216,14 +232,18 @@ def score(client, events, actions, continuation=False, background=False):
             ordered(previous, end, stable, attached, pipe, tool, hit, verified, done)
             if tool - attached >= 30:
                 raise ValueError('Expired ticket')
+            binding_deadline = tool + BINDING_SECONDS
             if background:
                 step, pending, status, ready, *stop = jobs[model_index]
                 if turn != step:
                     raise ValueError('Wrong job turn')
                 ordered(tool, pending, hit, ready, verified, *stop, done)
                 ordered(pending, status, verified)
+                check_device(pending, hit, ready)
                 extra = [ms(pending, tool), ms(status, pending), ms(ready, pending),
                          ms(verified, ready), ms(done, verified)]
+            else:
+                check_device(tool, hit, verified)
             model_index += 1
             route, send, request, execution = 'model', ms(pipe, stable), ms(tool, pipe), ms(hit, tool)
         if (index != expected or transcripts[turn].rstrip('。.!！') != '勾选' + target

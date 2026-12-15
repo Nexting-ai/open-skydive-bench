@@ -2,6 +2,8 @@
 
 Can an agent you already use learn to operate your Mac as naturally as Skydive when you add [OpenSkydive](https://github.com/Nexting-ai/open-skydive)? This benchmark tests that goal. It measures when the agent acts, whether it hits the right target and what happens when you change your mind.
 
+[Follow one correction from speech to a verified checkbox](Product/voice-revisions/README.md). Replay 20 synthesized commands against macOS dictation and a virtual device, including a 700 ms pause and three misheard names. The [separate real-session report](Product/voice-revisions/sessions/live-final/sanitized/README.md) tracks what Codex and Claude Code actually received, when they replied and which follow-up actions ran locally. Neither experiment measures official Skydive on the same machine.
+
 ## What the numbers mean
 
 - **Voice response.** Start at the last audio sample and end at the first correct input. Track early actions on unfinished commands separately. Our engineering target is 170 ms for simple local commands.

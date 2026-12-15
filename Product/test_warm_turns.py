@@ -68,6 +68,36 @@ class WarmTurns(unittest.TestCase):
         self.assertRaises(ValueError, warm_turns.score, 'claude', events.replace('0.125', '0.5'), actions, True)
         self.assertRaises(ValueError, warm_turns.score, 'claude', events.replace('localVerified2', 'local2'), actions, True)
 
+    def test_expiry_counts_from_last_model_tool_not_local_hit_or_completion(self):
+        # Turn 4 resolves at t=41.01. The first action starts at t=13 and
+        # the first turn ends at t=15. Only the model can reset the lease.
+        for local, delay, succeeds in [((2, 3, 4), 16, True), ((2, 3, 4), 17, False),
+                                       ((2, 4), 17, True)]:
+            events, actions = trace(local)
+            shifted = []
+            for line in events.splitlines():
+                key, value, *rest = line.split()
+                if key not in ('transcript', 'textOK', 'sameProcess', 'launched') and float(value) >= 40:
+                    value = str(float(value) + delay)
+                shifted.append(' '.join([key, value, *rest]))
+            with self.subTest(local=local, delay=delay):
+                if succeeds:
+                    self.assertEqual(len(warm_turns.score('codex', '\n'.join(shifted), actions, True)), 7)
+                else:
+                    self.assertRaises(ValueError, warm_turns.score, 'codex', '\n'.join(shifted), actions, True)
+
+    def test_action_receipt_cannot_come_from_host_instead_of_device(self):
+        events, actions = trace()
+        actions = actions.replace('verified 13.3\n', '')
+        self.assertRaises(ValueError, warm_turns.score, 'codex', events + '\nverified 13.3', actions)
+
+    def test_valid_order_alone_does_not_prove_a_physical_click(self):
+        events, actions = trace((2,))
+        for before, after in [('issued 21.04', 'issued 21.011'), ('localVerified2 21.06', 'localVerified2 21.041'),
+                              ('clicked 1 13.2', 'clicked 1 13.001'), ('verified 13.3', 'verified 13.201')]:
+            with self.subTest(before=before), self.assertRaises(ValueError):
+                warm_turns.score('claude', events.replace(before, after), actions.replace(before, after), True)
+
     def test_invalid_session_or_timing(self):
         events, actions = trace()
         for old, new in [('true 7 0', 'false 7 0'), ('true 7 0', 'true 7 1'), ('textOK 5 true', 'textOK 5 false'),
@@ -304,6 +334,7 @@ class BackgroundScoring(unittest.TestCase):
                               ('000000000002', '000000000001'), ('readyJob 13.25', 'readyJob 13.19'),
                               ('opensky_status 13.29', 'opensky_status 13.4'), ('pending 13.1', 'pending 13.21'),
                               ('opensky_stop 13.4', 'opensky_stop 13.1'), ('readyJob 13.25', 'readyJob nan'),
+                              ('pending 13.1', 'pending 13.19'), ('readyJob 13.25', 'readyJob 13.21'),
                               ('clicked 1 13.2 1', 'clicked')]:
             with self.subTest(before=before), self.assertRaises(ValueError):
                 warm_turns.score('codex', events, actions.replace(before, after), background=True)

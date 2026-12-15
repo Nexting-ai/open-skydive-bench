@@ -109,7 +109,8 @@ def client_receipts(client, log, origin=None):
     for when, info in log['metadata']:
         kind, sent, reported, matched, *_ = info
         sent, reported, matched = int(sent), int(reported), int(matched)
-        if (client != 'claude' or kind not in ('user', 'result') or not 0 <= sent <= 3
+        if (client != 'claude' or kind not in ('user', 'result') or not 1 <= sent <= len(log['sent'])
+                or not log['sent'][sent-1][0] <= when <= log['finished'][0][0]
                 or not 0 <= matched <= min(sent, reported)):
             raise InvalidRun('Invalid receipt')
         receipt = dict(kind=kind, submitted=sent, reported=reported, matched=matched)
@@ -131,8 +132,9 @@ def score_natural(client, log, only, ms):
     if len(log['sent']) != 3 or log['finished'][0][1][:1] != ['0']:
         raise InvalidRun('Missing submissions or interruption')
     rows, pipes = [], []
-    starts = 0
-    acks = sorted(log['started'] + log['steered'])
+    starts = []
+    ready = []
+    acks = log['ack']
     if len(acks) != (3 if client == 'codex' else 0):
         raise InvalidRun('Missing acknowledgement')
     for index, name in enumerate(SPEECH):
@@ -144,42 +146,55 @@ def score_natural(client, log, only, ms):
         if step != name or mode not in ('start', 'update') or (index == 0 and mode != 'start'):
             raise InvalidRun('Missing or unordered message')
         if mode == 'start':
-            starts += 1
+            starts.append(index)
         if client == 'claude' or mode == 'start':
             pipes.append(sent)
-        row = dict(step=name, text=text[0], mode=mode, turn=starts, audio_end_ms=ms(audio, origin),
+        row = dict(step=name, text=text[0], mode=mode, turn=len(starts), audio_end_ms=ms(audio, origin),
                    stable_ms=ms(stable, origin), sent_ms=ms(sent, origin),
                    audio_end_to_write_ms=ms(sent, audio), transcript_to_write_ms=ms(sent, stable))
         if client == 'codex':
-            ack = acks[index][0]
-            kind = 'started' if mode == 'start' else 'steered'
-            if (not sent <= ack <= done or acks[index] not in log[kind]
+            ack, kind = acks[index]
+            if (not sent <= ack <= done or kind != ('started' if mode == 'start' else 'steered')
                     or method != ('turn/start' if mode == 'start' else 'turn/steer')):
                 raise InvalidRun('Invalid Codex acknowledgment')
             row['ack_ms'] = ms(ack, origin)
+            ready.append(ack)
         elif method != 'user':
             raise InvalidRun('Invalid Claude submission')
+        else:
+            ready.append(sent)
         rows.append(row)
-    if pipes != [t for t, _ in log['pipe']] or starts != len(log['complete']):
+    if pipes != [t for t, _ in log['pipe']] or len(starts) != len(log['complete']):
         raise InvalidRun('Mismatched writes or completions')
+    # Compare raw clock samples, not rounded display values. Bind every
+    # observation and acknowledgement to its own non-overlapping turn.
     completed = []
+    remaining = iter(log['model'])
+    observation = next(remaining, None)
     for turn, (when, (number, outcome)) in enumerate(log['complete'], 1):
-        turn_rows = [r for r in rows if r['turn'] == turn]
+        first = starts[turn-1]
+        limit = starts[turn] if turn < len(starts) else len(rows)
+        opened = log['sent'][first][0]
+        next_open = log['sent'][limit][0] if limit < len(rows) else done
         if (number != str(turn) or outcome not in ('weather', 'initial', 'other', 'correct')
-                or not turn_rows[-1]['sent_ms'] <= ms(when, origin) <= ms(done, origin)):
+                or not max(ready[first:limit]) <= when <= next_open):
             raise InvalidRun('Invalid completion')
+        if observation is None or not opened <= observation[0] <= when:
+            raise InvalidRun('Missing model observation in completed turn')
+        while observation is not None and observation[0] <= when:
+            observation = next(remaining, None)
         completed.append(dict(turn=turn, at_ms=ms(when, origin), answer=outcome))
-    if not log['model'] or any(not log['sent'][0][0] <= t <= finish for t, _ in log['model']):
-        raise InvalidRun('Missing model observation')
+    if observation is not None or log['model'][-1][0] < ready[-1]:
+        raise InvalidRun('Model observation outside turn or before final submission')
     final = log['complete'][-1][0]
     correct = (completed[-1]['answer'] == 'correct' and log['answer'][0][1] == ['correct']
-               and log['finished'][0][1] == ['0', 'correct'] and log['model'][-1][1] == ['correct']
-               and log['model'][-1][0] >= log['sent'][-1][0])
+               and log['finished'][0][1] == ['0', 'correct'] and log['model'][-1][1] == ['correct'])
 
     def stale(key):
         return any(t >= log['stable'][-1][0] and v in (['weather'], ['initial']) for t, v in log[key])
 
-    return dict(client=client, late_finals=len(log['lateFinal']), final_correct=correct, same_connection=True, turns=starts, updates=3-starts,
+    return dict(client=client, late_finals=len(log['lateFinal']), final_correct=correct,
+                same_connection=True, turns=len(starts), updates=3-len(starts),
                 old_model_after_revision=stale('model'), old_host_after_revision=stale('host'),
                 steering_acks=len(log['steered']), claude_receipts=client_receipts(client, log, origin),
                 speech=rows, completions=completed, final_write_to_answer_ms=ms(final, log['sent'][-1][0]),
@@ -203,8 +218,12 @@ def score(client, events, actions, natural=False):
             if tag not in recognized or tool != (tag in ('waitBegin', 'waitEnd')):
                 raise InvalidRun('Unexpected event, operation or failed probe')
             t = float(raw)
-            if not math.isfinite(t) or t < 0:
+            if not math.isfinite(t) or t < 0 or (log[tag] and t < log[tag][-1][0]):
                 raise InvalidRun('Invalid clock')
+            if tag in ('started', 'steered'):
+                if log['ack'] and t < log['ack'][-1][0]:
+                    raise InvalidRun('Reordered Codex acknowledgements')
+                log['ack'].append((t, tag))
             log[tag].append((t, fields))
 
     def only(tag):
@@ -217,6 +236,8 @@ def score(client, events, actions, natural=False):
 
     if only('launched') <= 1 or not log['partial'] or not log['activity'] or not log['began']:
         raise InvalidRun('Missing client or recognizer')
+    if only('finished') < only('answer') + 1:
+        raise InvalidRun('Incomplete post-answer observation')
     if natural:
         return score_natural(client, log, only, ms)
     begin, end = only('waitBegin'), only('waitEnd')
@@ -243,7 +264,8 @@ def score(client, events, actions, natural=False):
         raise InvalidRun('Updates must arrive while the tool is active')
     if not all(sent <= ack <= done for sent, (ack, _) in zip((addition, revision), log['steered'])):
         raise InvalidRun('Invalid acknowledgement time')
-    if not log['model'] or any(not first <= t <= finish for t, _ in log['model']):
+    if (not log['model'] or any(not first <= t <= done for t, _ in log['model'])
+            or (log['steered'] and log['steered'][-1][0] > log['model'][-1][0])):
         raise InvalidRun('Missing model observation')
     if log['finished'][0][1][:1] != ['0']:
         raise InvalidRun('Unexpected interruption')

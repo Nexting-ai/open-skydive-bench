@@ -1,0 +1,85 @@
+{
+  "client": "claude",
+  "mode": "warm",
+  "events": [
+    "connect 1181844.1536872503",
+    "launched 101",
+    "ready 1181847.027065417",
+    "end0 1181848.0981778752",
+    "end1 1181849.5096047502",
+    "stable1 1181849.8776308335",
+    "transcript 1 勾选每日新闻。",
+    "attached 1181849.8830456252",
+    "pipe 1181849.8832773336",
+    "reply 1181856.5916390836",
+    "done1 1181856.610364667",
+    "end2 1181858.7807135836",
+    "stable2 1181859.3823235002",
+    "transcript 2 勾选天气预报。",
+    "local2 1181859.3829858752",
+    "issued 1181859.4149908752 0.125 0.546875",
+    "localVerified2 1181859.4331696252",
+    "done2 1181859.4406528336",
+    "end3 1181861.6118954169",
+    "stable3 1181861.9761137918",
+    "transcript 3 勾选体育新闻。",
+    "local3 1181861.9768453753",
+    "issued 1181862.0090566669 0.125 0.125",
+    "localVerified3 1181862.0271211253",
+    "done3 1181862.0304935419",
+    "end4 1181864.247169542",
+    "stable4 1181864.610172167",
+    "transcript 4 勾选电影推荐",
+    "local4 1181864.6108248336",
+    "issued 1181864.6430029168 0.125 0.40625",
+    "localVerified4 1181864.6619656254",
+    "done4 1181864.6671594586",
+    "text5 1181864.6889049169",
+    "pipe 1181864.689228542",
+    "FAIL"
+  ],
+  "actions": [
+    "opensky_act 1181853.726244125",
+    "clicked 1 1181853.914214792 1",
+    "verified 1181853.935999291"
+  ],
+  "samples": {
+    "0.wav": "e5ea01a23fcb85fd8e608c5c672ea5c22dfab6b0e581d782242f478e4b1c5900",
+    "1.wav": "a67cf8c543a7bb88625e035fe5faa552abe67ff1e5accf9358d211afc2b1abe8",
+    "2.wav": "f94734d65d28f902560b3814a19f58b6177f53fb52646751290a2a92a6f51409",
+    "3.wav": "b595b38d543b931094b30c53aad9b113ee573b8188b472cb5a827b62bc23432b",
+    "4.wav": "fa2057be6a503862cdcee8f1e8c73df46cfe934a4e85f8d6db21078c529e3ebd"
+  },
+  "passed": false,
+  "reason": "Text turn timed out",
+  "diagnostic_only": [
+    {
+      "turn": 1,
+      "route": "model",
+      "audio_end_to_hit_ms": 4404.61,
+      "audio_end_to_transcript_ms": 368.03,
+      "audio_end_to_verified_ms": 4426.39
+    },
+    {
+      "turn": 2,
+      "route": "local",
+      "audio_end_to_hit_ms": 634.28,
+      "audio_end_to_transcript_ms": 601.61,
+      "audio_end_to_verified_ms": 652.46
+    },
+    {
+      "turn": 3,
+      "route": "local",
+      "audio_end_to_hit_ms": 397.16,
+      "audio_end_to_transcript_ms": 364.22,
+      "audio_end_to_verified_ms": 415.23
+    },
+    {
+      "turn": 4,
+      "route": "local",
+      "audio_end_to_hit_ms": 395.83,
+      "audio_end_to_transcript_ms": 363.0,
+      "audio_end_to_verified_ms": 414.8
+    }
+  ]
+}

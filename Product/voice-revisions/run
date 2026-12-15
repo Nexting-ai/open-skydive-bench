@@ -1,0 +1,38 @@
+#!/bin/bash
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+source_dir="${OPENSKY_SOURCE:-$here/../../../open-skydive}"
+base="${OPENSKY_BENCH_ROOT:-${TMPDIR:-/tmp}}"
+[[ -f "$source_dir/Sources/OpenSkydive/Dictation.swift" ]] || {
+    echo 'Set OPENSKY_SOURCE to the OpenSkydive checkout.' >&2
+    exit 2
+}
+out="$(mktemp -d "$base/voice-revisions.XXXXXXXX")"
+out="$(cd "$out" && pwd)"
+echo "Results: $out"
+export TMPDIR="$out/tmp"
+mkdir -p "$TMPDIR" "$out/Sources/VoiceProbe"
+cp -R "$source_dir/Sources/AssistantCore" "$out/Sources/"
+for f in "$source_dir"/Sources/OpenSkydive/*.swift; do
+    [[ "$f" == */Entry.swift ]] || cp "$f" "$out/Sources/VoiceProbe/"
+done
+cp "$here/../PolicyBoard.swift" "$here/Probe.swift" "$out/Sources/VoiceProbe/"
+cp "$here/fixtures.py" "$here/judge.py" "$out/"
+cd "$out"
+cat > Package.swift <<'SWIFT'
+// swift-tools-version: 6.2
+import PackageDescription
+let package = Package(name: "VoiceProbe", platforms: [.macOS(.v14)], targets: [
+    .target(name: "AssistantCore"),
+    .executableTarget(name: "VoiceProbe", dependencies: ["AssistantCore"])
+])
+SWIFT
+shasum -a 256 Package.swift Sources/*/*.swift fixtures.py judge.py > source.sha256
+build=(swift)
+if command -v nexting-swift >/dev/null; then build=(nexting-swift sky-voice-revisions); fi
+"${build[@]}" build -j 4 > build.log 2>&1 || { tail -30 build.log >&2; exit 2; }
+bin="$("${build[@]}" build --show-bin-path)"
+python3 -B fixtures.py
+shasum -a 256 clips/*.wav > audio.sha256
+"$bin/VoiceProbe" > events.log
+python3 -B judge.py events.log | tee results.csv

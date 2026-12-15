@@ -1,0 +1,28 @@
+{
+  "observations": [
+    {
+      "labels_mentioned": [
+        "每日新闻"
+      ],
+      "other_characters": 7,
+      "output_length": 11
+    },
+    {
+      "labels_mentioned": [
+        "每日新闻",
+        "天气预报"
+      ],
+      "other_characters": 7,
+      "output_length": 16
+    },
+    {
+      "labels_mentioned": [
+        "每日新闻",
+        "电影推荐"
+      ],
+      "other_characters": 7,
+      "output_length": 16
+    }
+  ],
+  "purpose": "Name occurrence counts and extra characters in the dedicated synthetic test replies. No inference of selection or score override."
+}

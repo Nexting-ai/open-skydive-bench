@@ -82,3 +82,53 @@ class PlanScores(unittest.TestCase):
         self.assertEqual(judge.score(row)['passed'], 1)
         row['checked'] = [judge.NEW]
         self.assertEqual(judge.score(row)['passed'], 0)
+
+    def test_new_input_must_follow_cancel_and_new_device(self):
+        for scenario in ('redirect', 'partial'):
+            for before in ('cancel', 'released', 'pending', 'device'):
+                row = copy.deepcopy(self.rows[scenario])
+                events = row['events']
+                hit = next(e for e in reversed(events) if e['name'] == 'input')
+                events.remove(hit)
+                pos = max(i for i, e in enumerate(events) if e['name'] == before)
+                hit['us'] = events[pos]['us'] - (1000 if before == 'cancel' else 0)
+                events.insert(pos, hit)
+                with self.subTest(scenario=scenario, before=before):
+                    self.assertEqual(judge.score(row)['passed'], 0)
+
+    def test_device_observations_are_required_and_bound_to_coordinates(self):
+        for scenario in ('redirect', 'partial', 'control', 'reorder', 'unchanged'):
+            for mutation in ('missing', 'duplicate', 'wrong'):
+                row = copy.deepcopy(self.rows[scenario])
+                events = row['events']
+                device = next(e for e in reversed(events) if e['name'] == 'device')
+                if mutation == 'missing':
+                    events.remove(device)
+                elif mutation == 'duplicate':
+                    events.insert(events.index(device), device)
+                else:
+                    device['value'] = 'other'
+                with self.subTest(scenario=scenario, mutation=mutation):
+                    self.assertEqual(judge.score(row)['passed'], 0)
+
+    def test_prescribed_device_delay_and_observation_window(self):
+        for event, earlier, delta in [('input', 'device', 1000), ('verified', 'effect', 1000),
+                                      ('end', 'deadline', 90000)]:
+            row = json.loads(self.lines[1])  # 500 ms lead; callback follows replacement receipt
+            events = {e['name']: e for e in row['events']}
+            events[event]['us'] = events[earlier]['us'] + delta
+            with self.subTest(event=event):
+                self.assertEqual(judge.score(row)['passed'], 0)
+
+    def test_wrong_lead_group_even_without_duplicating_another_trial(self):
+        # Give a real 50 ms trial an otherwise valid 100/200/500 ms label.
+        for lead in (100, 200, 500):
+            self.assertEqual(judge.score(dict(self.row, leadMS=lead))['passed'], 0)
+
+    def test_replayed_timings_do_not_count_as_independent_trials(self):
+        rows = list(map(json.loads, self.lines))
+        leg = [row for row in rows if row['scenario'] == 'redirect' and row['leadMS'] == 500]
+        leg[1]['events'] = [dict(e, us=e['us'] + 1) for e in leg[0]['events']]
+        scored = judge.read(map(json.dumps, rows))
+        rejected = [r['trial'] for r in scored if r['scenario'] == 'redirect' and not r['passed']]
+        self.assertEqual(rejected, [1, 2])
