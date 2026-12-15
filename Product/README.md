@@ -1,5 +1,7 @@
 # 悬浮条与 Agent 连接回归
 
+[列表重排、图标追踪与语音改口](policies/README.md) 让真实 Claude Code 和 Codex 会话自行选择操作，分开记录首次决策与后续点击。
+
 [首图、换图与三步操作实测](live-frames/README.md) 将模型规划时间、改口打断和计划内的模拟执行间隔分开报告。
 
 [真实 Agent 的快速操作对照](agent-decisions/README.md) 在默认和快速两种模式下测移动蓝块、加号辨认和语音改口。每次点击的位置由会话里的模型选择。

@@ -37,6 +37,8 @@ def main():
     cli.add_argument('root', type=Path)
     task = cli.add_mutually_exclusive_group()
     task.add_argument('--symbols', action='store_true')
+    task.add_argument('--natural', action='store_true', help='Checkbox task with ordinary wording and the live product tool list')
+    task.add_argument('--policy', action='store_true')
     task.add_argument('--plan', action='store_true')
     task.add_argument('--redirect', action='store_true')
     cli.add_argument('--session', required=True)
@@ -49,6 +51,8 @@ def main():
     name = 'symbols' if args.symbols else 'visual-grid'
     if args.plan or args.redirect:
         name = 'plan' if args.plan else 'redirect'
+    if args.policy or args.natural:
+        name = 'natural' if args.natural else 'policy'
     out = root/(name if args.run is None else f'{name}-{args.run}')
     out.mkdir(mode=0o700)
     shutil.copy2(HERE/'virtual-board', out/'virtual-board')
@@ -56,6 +60,10 @@ def main():
     if args.redirect:
         (out/'redirect').touch()
         args.symbols = True
+    if args.natural:
+        (out/'natural').touch()
+    if args.policy or args.natural:
+        (out/'policy').touch()
     if args.plan:
         (out/'plan').touch()
         args.symbols = True

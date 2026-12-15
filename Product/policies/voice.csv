@@ -1,0 +1,3 @@
+client,case,status,connect_ms,start_tool_ms,first_action_ms,blue_ms,voice_gate_ms,cancel_request_ms,cancel_observed_ms,red_ms,extra_blue,misses,rejected,blue_text_ms,red_text_ms,active_at_revision
+codex,Tingting185,pass,10431.99,,14356.97,14392.25,60.33,74.64,1364.93,15009.18,0,0,0,587.24,572.07,1
+claude,Tingting185,pass,2810.22,,9743.46,9777.2,59.93,81.53,1185.5,10472.54,0,0,0,636.38,570.67,1

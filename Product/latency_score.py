@@ -94,8 +94,10 @@ def redirect(run):
           ['passed','steer_accepted','click_requests','update_ms','update_to_hit_ms'])
 
 
-def plan(run):
-    if not (run/'plan').is_file() or list(map(int, (run/'sequence').read_text().split())) != symbol_cells():
+def plan(run, policy=False):
+    marker = 'policy' if policy else 'plan'
+    order = cells() if policy else symbol_cells()
+    if not (run/marker).is_file() or list(map(int, (run/'sequence').read_text().split())) != order:
         raise ValueError('Wrong plan fixture')
     events = [r.split() for r in (run/'events').read_text().splitlines()]
     prompt, = [float(t) for k,t in events if k == 'prompt']
@@ -108,14 +110,17 @@ def plan(run):
         raise ValueError('Need exactly one plan after the first frame')
     rows = []
     previous = calls[0]
+    allowed = {'correct','miss','rejected'}
+    if policy:
+        allowed.add('verified')
     for event,t in trace:
         if event in ('display','opensky_act','opensky_stop'):
             continue
-        if event not in ('correct','miss','rejected') or not previous <= t <= done:
+        if event not in allowed or not previous <= t <= done:
             raise ValueError('Unexpected event in plan')
         rows.append([event,round(1000*(t-prompt),2),round(1000*(t-calls[0]),2),round(1000*(t-previous),2)])
         previous = t
-    passed = [r[0] for r in rows] == ['correct'] * 3
+    passed = [r[0] for r in rows] == ['correct'] * 3 + (['verified'] if policy else [])
     print('pass',passed,'request ms',round(1000*(calls[0]-prompt),2),file=sys.stderr)
     write(rows,['event','since_prompt_ms','since_plan_ms','step_ms'])
 
@@ -123,7 +128,7 @@ def plan(run):
 def model(run):
     if (run/'redirect').exists():
         raise ValueError('Use redirect events, not the 60 second grid score')
-    if (run/'plan').exists():
+    if (run/'plan').exists() or (run/'policy').exists():
         raise ValueError('Use the plan scorer')
     symbols = (run/'symbols').exists()
     sequence = symbol_cells() if symbols else cells()
@@ -177,7 +182,7 @@ def model(run):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=('grid','voice','model','plan','redirect'))
+    parser.add_argument('mode',choices=('grid','voice','model','plan','policy','redirect'))
     parser.add_argument('source',type=Path)
     parser.add_argument('--samples',type=Path)
     args = parser.parse_args()
@@ -187,8 +192,8 @@ if __name__ == '__main__':
         voice(args.source,args.samples)
     elif args.mode == 'redirect':
         redirect(args.source)
-    elif args.mode == 'plan':
-        plan(args.source)
+    elif args.mode in ('plan','policy'):
+        plan(args.source, policy=args.mode == 'policy')
     elif args.mode == 'grid':
         grid(args.source)
     else:

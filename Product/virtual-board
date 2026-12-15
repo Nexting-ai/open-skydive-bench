@@ -3,6 +3,7 @@
 import base64
 import hashlib
 import json
+import math
 from pathlib import Path
 import struct
 import subprocess
@@ -15,7 +16,8 @@ folder = Path(__file__).resolve().parent
 actions = folder / "actions"
 grid_file = folder / "sequence"
 sequence = [int(x) for x in grid_file.read_text().split()] if grid_file.is_file() else []
-side = 512 if sequence else 320
+policy = (folder / "policy").is_file()
+side = 512 if sequence or policy else 320
 guide = None
 symbols = (folder / "symbols").is_file()
 
@@ -45,7 +47,14 @@ tools = [
 
 
 plan = (folder / "plan").is_file()
-if plan:
+if policy and (folder/'natural').is_file() and __name__ == '__main__':
+    tools = json.loads((folder/'tools.json').read_text())
+elif policy:
+    tools[2] = tool('act', 'Submit one checkbox policy using the IDs of the visible controls.',
+                    dict(frame_id=dict(type='string'), action=dict(type='string', enum=['set_checked']),
+                         ids=dict(type='array', items=dict(type='string')), checked=dict(type='boolean')),
+                    ['frame_id', 'action', 'ids', 'checked'])
+elif plan:
     tools[2]['inputSchema']['properties']['then_clicks'] = dict(
         type='array', minItems=2, maxItems=2,
         items=dict(type='object', properties=dict(x=axis,y=axis), required=['x','y'], additionalProperties=False))
@@ -88,7 +97,61 @@ def judge_plan(args, blue):
         raise ValueError('Plan stopped')
 
 
+def judge_policy(args):
+    if (set(args) != {'frame_id', 'action', 'ids', 'checked'} or args['action'] != 'set_checked'
+            or not isinstance(args['ids'], list) or not all(isinstance(i, str) for i in args['ids'])
+            or type(args['checked']) is not bool):
+        raise ValueError('Invalid checkbox policy')
+    policy_args = {key: value for key, value in args.items() if key != 'frame_id'}
+    try:
+        result = subprocess.run([str(folder/'BenchProbe'), '--replay-policy'], input=json.dumps(policy_args),
+                                text=True, capture_output=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise ValueError('Policy replay failed') from error
+    # Daily, weekly, annual (already checked), monthly, disabled, unrelated.
+    remaining = {0, 1, 3}
+    count = 0
+    with actions.open('a') as log:
+        for line in result.stdout.splitlines():
+            if not line.startswith('issued '):
+                continue
+            tick, x, y = map(float, line.split()[1:])
+            if not math.isfinite(tick):
+                raise ValueError('Invalid click time')
+            hit = next((i for i in remaining if 48 <= x*512 < 80 and
+                        48 <= y*512 - 72*((i + 2*count) % 6) < 80), None)
+            print('correct' if hit is not None else 'miss', tick, file=log)
+            remaining.discard(hit)
+            count += 1
+    if result.returncode or remaining or count != 3:
+        raise ValueError('Policy did not finish correctly')
+    mark('verified')
+
+
+def policy_image():
+    rows = [bytearray(b'\0' + bytes([250] * 3) * side) for _ in range(side)]
+
+    def fill(x, y, width, height, color):
+        for row in rows[y:y+height]:
+            row[1+x*3:1+(x+width)*3] = bytes(color) * width
+
+    for i in range(6):
+        y = 48 + 72*i
+        ink = (170, 175, 182) if i == 4 else (52, 61, 74)
+        fill(48, y, 32, 32, ink)
+        fill(108, y+13, 96 if i < 5 else 192, 6, ink)
+        if i == 2:
+            fill(48, y, 32, 32, (28, 104, 221))
+            for dx in range(-7, 14):
+                fill(60+dx, y+20-abs(dx), 3, 4, (255, 255, 255))
+        else:
+            fill(51, y+3, 26, 26, (227, 229, 231) if i == 4 else (255, 255, 255))
+    return encode_image(rows)
+
+
 def image(blue):
+    if policy:
+        return policy_image()
     rows = [bytearray(b'\0' + bytes([26] * 3) * side) for _ in range(side)]
     if (folder/'redirect').exists() and blue == sequence[1]:
         rows = [bytearray(b'\0' + bytes([96] * 3) * side) for _ in range(side)]
@@ -123,6 +186,10 @@ def image(blue):
                     if ink:
                         k = 1 + (x+15+i)*3
                         rows[y+15+j][k:k+3] = bytes(3)
+    return encode_image(rows)
+
+
+def encode_image(rows):
     png = (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', side, side, 8, 2, 0, 0, 0))
            + chunk(b'IDAT', zlib.compress(b''.join(rows), 1)) + chunk(b'IEND', b''))
     return dict(type='image', mimeType='image/png', data=base64.b64encode(png).decode())
@@ -169,6 +236,11 @@ class Board:
                 raise ValueError('invalid frame or scope')
             self.frame = None
             self.count += 1
+            if policy:
+                if self.count != 1:
+                    raise ValueError('Only one policy permitted')
+                judge_policy(args)
+                return [text('Finished. Stop.')]
             if self.count > (len(sequence) if sequence else 12) or args.get('action') != 'click':
                 raise ValueError('action refused')
             if (folder/'redirect').exists() and self.count != 1:
@@ -216,7 +288,7 @@ class Board:
             picture.update(data=encoded, mimeType='image/jpeg')
             note = '\nUse the outside percentage rulers to measure x and y from the top-left of the inner image. Divide percent by 100. Never click a ruler.'
         result = [text('frame_id=' + self.frame + note), picture]
-        if sequence and self.began is None:
+        if (sequence or policy) and self.began is None:
             self.began = time.clock_gettime(time.CLOCK_UPTIME_RAW)
             mark('display')
         return result

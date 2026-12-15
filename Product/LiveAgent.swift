@@ -41,6 +41,11 @@ import AssistantCore
         }
         mark("connect")
         let quick = ProcessInfo.processInfo.environment["OPENSKY_BENCH_QUICK"] == "1"
+        let natural = FileManager.default.fileExists(atPath: folder.appendingPathComponent("natural").path)
+        if natural {
+            let schema = try JSONSerialization.data(withJSONObject: AgentServer.managedTools(live: true))
+            try schema.write(to: folder.appendingPathComponent("tools.json"), options: .withoutOverwriting)
+        }
         talk.connect(route, directory: bar.settings.directory, bridge: bridge.path, quick: quick)
         defer { talk.stop() }
         let limit = ContinuousClock.now + .seconds(40)
@@ -51,6 +56,7 @@ import AssistantCore
         mark("ready")
         let owner = talk.owner
         let attach = quick && !local && ProcessInfo.processInfo.environment["OPENSKY_BENCH_FIRST"] == "1"
+        let policy = FileManager.default.fileExists(atPath: folder.appendingPathComponent("policy").path)
         let redirect = FileManager.default.fileExists(atPath: folder.appendingPathComponent("redirect").path)
         if attach {
             guard row != nil else { throw AssistantError("Missing dedicated session") }
@@ -79,7 +85,8 @@ import AssistantCore
                 }
                 mark("attached")
                 attachment += 1
-                return LiveFrame(id: id, jpeg: guided ?? raw, rulers: guided != nil)
+                return LiveFrame(id: id, jpeg: guided ?? raw, rulers: guided != nil,
+                                 controls: policy ? WindowItem.context(PolicyBoard().items) : "")
             }
         }
         if grid {
@@ -89,7 +96,10 @@ import AssistantCore
             let subject = symbols ? "一个白底黑色加号按钮和其他干扰项。只点击白底黑色加号按钮" : "一个蓝色方块"
             let opening = attach ? "当前虚拟测试板已附在此消息中。" : "用 opensky_start 以 control 模式打开虚拟测试板。"
             mark("prompt")
-            if redirect {
+            if policy {
+                guard attach else { throw AssistantError("Missing policy attachment") }
+                talk.stable(natural ? "勾选日报、周报、月报和年报。其他选项不要动。" : "勾选日报、周报、月报、年报。列表会重排。使用本次附图的控件编号和 frame_id，只调用一次 opensky_act，action 为 set_checked，指定目标状态。不要操作其他选项，完成或拒绝均停止。")
+            } else if redirect {
                 guard attach && agent.executable == "codex" else { throw AssistantError("Missing Codex frame") }
                 talk.stable("等待浅灰色背景的新图片，旧的深色图片不要点。新图到达后，只点击一次白色加号。用最新 frame_id 和归一化坐标调用 opensky_act。不要调用其他工具或重试。")
                 try await Task.sleep(for: .seconds(1))

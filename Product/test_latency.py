@@ -140,6 +140,42 @@ class TestLatency(unittest.TestCase):
             with self.assertRaises(ValueError):
                 model(run)
 
+    def test_policy_requires_a_verified_outcome(self):
+        from latency_score import plan
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp)
+            (run/'sequence').write_text(' '.join(map(str, cells())))
+            (run/'policy').touch()
+            (run/'events').write_text('prompt 1\nattached 1.2\ndone 15\n')
+            trace = 'display 1.1\nopensky_act 5\ncorrect 5.25\ncorrect 5.3\ncorrect 5.4\n'
+            for suffix,ok in [('verified 6\n',True),('rejected 6\n',False),('',False)]:
+                (run/'actions').write_text(trace + suffix)
+                with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()) as report:
+                    plan(run, policy=True)
+                self.assertIn('pass '+str(ok), report.getvalue())
+            with self.assertRaises(ValueError):
+                model(run)
+            with self.assertRaises(ValueError):
+                plan(run)
+
+    def test_policy_judge_rejects_fixed_positions(self):
+        from types import SimpleNamespace
+        judge = runpy.run_path(str(HERE/'virtual-board'))['judge_policy']
+        request = dict(frame_id='id', action='set_checked', ids=['d','w','m'], checked=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            marks = []
+            with patch.dict(judge.__globals__, folder=root, actions=root/'actions', mark=marks.append):
+                for rows in [(0,3,1), (0,1,3), (0,3,4)]:
+                    stdout = ''.join(f'issued {i} 0.125 {(64+72*y)/512}\n' for i,y in enumerate(rows))
+                    with patch('subprocess.run', return_value=SimpleNamespace(stdout=stdout,returncode=0)):
+                        if rows == (0,3,1):
+                            judge(request)
+                        else:
+                            with self.assertRaises(ValueError):
+                                judge(request)
+            self.assertEqual(marks,['verified'])
+
     def test_first_image_token_cannot_be_replayed(self):
         import uuid
         env = runpy.run_path(str(HERE/'virtual-board'))

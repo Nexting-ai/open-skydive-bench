@@ -11,6 +11,11 @@ import SwiftUI
 
     static func main() {
         let args = Array(CommandLine.arguments.dropFirst())
+        if args == ["--track-icons"] {
+            do { try TrackingProbe.run() }
+            catch { print("FAIL", error.localizedDescription); exit(1) }
+            return
+        }
         if args == ["--guide-frames"] {
             while let line = readLine() {
                 guard let data = Data(base64Encoded: line), let guided = VisualGuide.render(data) else { exit(1) }
@@ -25,7 +30,9 @@ import SwiftUI
         app.setActivationPolicy(.accessory)
         Task {
             do {
-                if args == ["--replay-plan"] {
+                if args == ["--replay-policy"] {
+                    try await PolicyBoard.replay()
+                } else if args == ["--replay-plan"] {
                     try await PlanBoard.replay()
                 } else if #available(macOS 26, *), args.first == "--model-grid" {
                     try await LiveAgent.run(Array(args.dropFirst()), local: false, grid: true)

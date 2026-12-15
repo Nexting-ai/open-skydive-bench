@@ -1,0 +1,121 @@
+icon,width,height,case,size,left,top,ms,x,y,stop,result
+plus,768,448,move,36,337,299,0.891667,355.0,317.0,,hit
+plus,768,448,move,36,123,53,0.792375,141.0,71.0,,hit
+plus,768,448,missing,36,,,0.752875,,,No unique target. No click sent.,safe_stop
+plus,768,448,move,36,607,289,0.755125,625.0,307.0,,hit
+plus,768,448,duplicate,36,,,0.692666,,,No unique target. No click sent.,safe_stop
+plus,768,448,move,36,143,345,0.825333,161.0,363.0,,hit
+plus,768,448,move,36,242,235,0.88,260.0,253.00000000000003,,hit
+plus,768,448,ambiguous,36,,,0.724834,,,No unique target. No click sent.,safe_stop
+plus,768,448,move,36,412,324,0.746958,430.0,342.0,,hit
+plus,768,448,move,36,310,71,0.74825,328.0,89.0,,hit
+close,768,448,move,36,45,401,0.71125,63.0,419.0,,hit
+close,768,448,move,36,357,262,0.720041,375.0,280.0,,hit
+close,768,448,missing,36,,,0.756791,,,No unique target. No click sent.,safe_stop
+close,768,448,move,36,619,38,0.718083,637.0,56.0,,hit
+close,768,448,duplicate,36,,,0.719292,,,No unique target. No click sent.,safe_stop
+close,768,448,move,36,189,231,0.78425,207.0,249.0,,hit
+close,768,448,move,36,401,398,0.7785,419.0,416.0,,hit
+close,768,448,ambiguous,36,,,0.524834,,,No unique target. No click sent.,safe_stop
+close,768,448,move,36,483,170,0.741291,501.0,188.0,,hit
+close,768,448,move,36,617,384,0.741041,635.0,402.0,,hit
+pause,768,448,move,36,572,264,0.723583,590.0,282.0,,hit
+pause,768,448,move,36,580,374,0.854541,598.0,392.0,,hit
+pause,768,448,missing,36,,,0.803125,,,No unique target. No click sent.,safe_stop
+pause,768,448,move,36,680,154,1.42125,698.0,172.0,,hit
+pause,768,448,duplicate,36,,,0.745417,,,No unique target. No click sent.,safe_stop
+pause,768,448,move,36,447,337,0.824334,465.0,355.0,,hit
+pause,768,448,move,36,275,376,0.758459,293.0,394.0,,hit
+pause,768,448,ambiguous,36,,,0.6255,,,No unique target. No click sent.,safe_stop
+pause,768,448,move,36,555,315,0.738042,573.0,333.0,,hit
+pause,768,448,move,36,36,360,0.778792,54.0,378.0,,hit
+next,768,448,move,36,728,178,0.789708,746.0,196.0,,hit
+next,768,448,move,36,419,77,0.983417,437.0,95.0,,hit
+next,768,448,missing,36,,,0.798417,,,No unique target. No click sent.,safe_stop
+next,768,448,move,36,341,347,0.7535,359.0,365.0,,hit
+next,768,448,duplicate,36,,,0.732584,,,No unique target. No click sent.,safe_stop
+next,768,448,move,36,511,385,0.745042,529.0,403.0,,hit
+next,768,448,move,36,67,63,0.734292,85.0,81.0,,hit
+next,768,448,ambiguous,36,,,0.588167,,,No unique target. No click sent.,safe_stop
+next,768,448,move,36,697,79,0.755041,715.0,97.0,,hit
+next,768,448,move,36,57,199,0.753625,75.0,217.0,,hit
+ring,768,448,move,36,131,384,0.72525,149.0,402.0,,hit
+ring,768,448,move,36,475,160,0.856917,493.0,178.0,,hit
+ring,768,448,missing,36,,,0.766792,,,No unique target. No click sent.,safe_stop
+ring,768,448,move,36,140,236,0.72225,158.0,254.0,,hit
+ring,768,448,duplicate,36,,,0.670084,,,No unique target. No click sent.,safe_stop
+ring,768,448,move,36,77,241,0.721666,95.0,259.0,,hit
+ring,768,448,move,36,348,111,0.705167,366.0,129.0,,hit
+ring,768,448,ambiguous,36,,,0.695333,,,No unique target. No click sent.,safe_stop
+ring,768,448,move,36,553,41,0.730333,571.0,59.0,,hit
+ring,768,448,move,36,293,257,0.740084,311.0,275.0,,hit
+check,768,448,move,36,656,147,0.860708,674.0,165.0,,hit
+check,768,448,move,36,254,295,0.76525,272.0,313.0,,hit
+check,768,448,missing,36,,,0.743,,,No unique target. No click sent.,safe_stop
+check,768,448,move,36,379,322,0.743125,397.0,340.0,,hit
+check,768,448,duplicate,36,,,0.641125,,,No unique target. No click sent.,safe_stop
+check,768,448,move,36,204,14,0.739708,222.0,32.0,,hit
+check,768,448,move,36,66,298,0.748875,84.0,316.0,,hit
+check,768,448,ambiguous,36,,,0.760125,,,No unique target. No click sent.,safe_stop
+check,768,448,move,36,246,367,0.811166,264.0,385.0,,hit
+check,768,448,move,36,200,5,1.028709,218.0,23.0,,hit
+plus,1280,720,move,54,18,481,1.845042,45.0,508.00000000000006,,hit
+plus,1280,720,move,54,756,73,1.551083,783.0,100.0,,hit
+plus,1280,720,missing,54,,,1.556791,,,No unique target. No click sent.,safe_stop
+plus,1280,720,move,54,955,228,1.78775,982.0,255.0,,hit
+plus,1280,720,duplicate,54,,,1.364125,,,No unique target. No click sent.,safe_stop
+plus,1280,720,move,54,572,632,1.491791,599.0,659.0,,hit
+plus,1280,720,move,54,472,147,1.507458,499.0,174.0,,hit
+plus,1280,720,ambiguous,54,,,1.682875,,,No unique target. No click sent.,safe_stop
+plus,1280,720,move,54,885,198,1.717417,912.0,225.0,,hit
+plus,1280,720,move,54,1052,394,1.506333,1079.0,421.0,,hit
+close,1280,720,move,54,576,528,1.567,603.0,555.0,,hit
+close,1280,720,move,54,176,514,1.767167,203.0,541.0,,hit
+close,1280,720,missing,54,,,1.55075,,,No unique target. No click sent.,safe_stop
+close,1280,720,move,54,1084,487,1.481,1111.0,514.0,,hit
+close,1280,720,duplicate,54,,,1.749792,,,No unique target. No click sent.,safe_stop
+close,1280,720,move,54,510,122,1.621625,537.0,149.0,,hit
+close,1280,720,move,54,997,22,1.658292,1024.0,48.99999999999999,,hit
+close,1280,720,ambiguous,54,,,1.429042,,,No unique target. No click sent.,safe_stop
+close,1280,720,move,54,743,100,1.479792,770.0,127.00000000000001,,hit
+close,1280,720,move,54,1021,470,1.478417,1048.0,497.0,,hit
+pause,1280,720,move,54,942,24,1.487958,969.0,51.0,,hit
+pause,1280,720,move,54,514,139,1.533417,541.0,166.0,,hit
+pause,1280,720,missing,54,,,1.460166,,,No unique target. No click sent.,safe_stop
+pause,1280,720,move,54,527,381,1.446541,554.0,408.0,,hit
+pause,1280,720,duplicate,54,,,1.401667,,,No unique target. No click sent.,safe_stop
+pause,1280,720,move,54,775,411,1.467333,802.0,437.99999999999994,,hit
+pause,1280,720,move,54,991,179,1.620625,1018.0,206.0,,hit
+pause,1280,720,ambiguous,54,,,1.33475,,,No unique target. No click sent.,safe_stop
+pause,1280,720,move,54,391,273,1.44475,418.0,300.0,,hit
+pause,1280,720,move,54,46,273,1.844875,73.0,300.0,,hit
+next,1280,720,move,54,493,165,1.651459,520.0,192.0,,hit
+next,1280,720,move,54,92,18,1.74925,119.0,45.0,,hit
+next,1280,720,missing,54,,,1.618125,,,No unique target. No click sent.,safe_stop
+next,1280,720,move,54,963,81,1.586667,990.0,108.0,,hit
+next,1280,720,duplicate,54,,,1.417042,,,No unique target. No click sent.,safe_stop
+next,1280,720,move,54,84,0,1.88475,111.0,27.0,,hit
+next,1280,720,move,54,782,612,1.624,809.0,639.0,,hit
+next,1280,720,ambiguous,54,,,1.535625,,,No unique target. No click sent.,safe_stop
+next,1280,720,move,54,951,71,1.834333,978.0,97.99999999999999,,hit
+next,1280,720,move,54,794,547,2.227583,821.0,574.0,,hit
+ring,1280,720,move,54,433,613,1.53075,460.0,640.0,,hit
+ring,1280,720,move,54,306,302,1.554583,333.0,329.0,,hit
+ring,1280,720,missing,54,,,1.519625,,,No unique target. No click sent.,safe_stop
+ring,1280,720,move,54,1017,372,2.186125,1044.0,399.0,,hit
+ring,1280,720,duplicate,54,,,1.638417,,,No unique target. No click sent.,safe_stop
+ring,1280,720,move,54,678,121,1.523083,705.0,148.0,,hit
+ring,1280,720,move,54,1064,336,1.529292,1091.0,363.0,,hit
+ring,1280,720,ambiguous,54,,,1.512167,,,No unique target. No click sent.,safe_stop
+ring,1280,720,move,54,728,563,1.580583,755.0,590.0,,hit
+ring,1280,720,move,54,1112,596,1.548334,1139.0,623.0,,hit
+check,1280,720,move,54,160,644,1.758125,187.0,671.0,,hit
+check,1280,720,move,54,8,564,1.804625,35.0,591.0,,hit
+check,1280,720,missing,54,,,1.67775,,,No unique target. No click sent.,safe_stop
+check,1280,720,move,54,1057,418,1.695958,1084.0,445.0,,hit
+check,1280,720,duplicate,54,,,1.451208,,,No unique target. No click sent.,safe_stop
+check,1280,720,move,54,416,655,1.571666,443.0,682.0,,hit
+check,1280,720,move,54,982,133,2.130334,1009.0,160.0,,hit
+check,1280,720,ambiguous,54,,,1.49775,,,No unique target. No click sent.,safe_stop
+check,1280,720,move,54,384,571,2.145625,411.0,598.0,,hit
+check,1280,720,move,54,676,418,1.989709,703.0,445.0,,hit
