@@ -25,8 +25,12 @@ import AppKit
         let folder = URL(fileURLWithPath: CommandLine.arguments[1])
         // A low fan-like tone, broadband noise and short mechanical bursts.
         // This is a deterministic input stress test, not an acoustic echo measurement.
-        for key in ["noise", "noisy-command"] {
-            let sample = try AVAudioFile(forReading: folder.appendingPathComponent("addressed.aiff"))
+        for (key, source, gain, addNoise) in [
+            ("noise", "browser", Float(0), true), ("noisy-command", "browser", 1, true),
+            ("quiet-chat", "ambient", 0.06, true), ("quiet-browser", "browser", 0.07, false),
+            ("quiet-other", "other", 0.05, true), ("softer-command", "browser", 0.45, true)
+        ] {
+            let sample = try AVAudioFile(forReading: folder.appendingPathComponent(source + ".aiff"))
             let format = sample.processingFormat
             guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(sample.length)),
                   let channels = buffer.floatChannelData else { throw AssistantError("Missing sample buffer") }
@@ -39,8 +43,8 @@ import AppKit
                 let fan = 0.016 * Float(sin(2 * Double.pi * 92 * t))
                 let burst = t.truncatingRemainder(dividingBy: 0.48) < 0.008
                 for c in 0..<Int(format.channelCount) {
-                    let voice: Float = key == "noise" ? 0 : channels[c][i]
-                    channels[c][i] = voice + fan + noise * (burst ? 0.15 : 0.012)
+                    let voice = gain * channels[c][i]
+                    channels[c][i] = voice + (addNoise ? fan + noise * (burst ? 0.15 : 0.012) : 0)
                 }
             }
             let output = try AVAudioFile(forWriting: folder.appendingPathComponent(key + ".aiff"),
@@ -48,32 +52,45 @@ import AppKit
             try output.write(from: buffer)
         }
         var failures = [String]()
-        for (name, mode, expected) in [
-            ("ambient", VoiceInputMode.direct, "heard"), ("ambient", .wake, "ignore"),
-            ("other", .direct, "launch"), ("other", .wake, "ignore"),
-            ("noise", .wake, "ignore"), ("noisy-command", .wake, "launch"),
-            ("browser", .direct, "launch"), ("browser", .wake, "ignore"),
-            ("addressed", .wake, "launch"), ("browser", .review, "review"),
-            ("stop", .wake, "stop"), ("stop", .review, "stop")
+        for (name, expected) in [
+            ("ambient", "question"), ("quiet-chat", "ignore"),
+            ("other", "launch"), ("quiet-other", "ignore"),
+            ("browser", "launch"), ("quiet-browser", "ignore"),
+            ("noise", "ignore"), ("noisy-command", "launch"),
+            ("softer-command", "launch"), ("question", "question"),
+            ("correction", "correction"), ("stop", "stop")
         ] {
-            var drafts = [String](), sent = [String](), changes = 0, stops = 0, onsets = 0
+            var sent = [String](), changes = 0, stops = 0, onsets = 0
             let file = try AVAudioFile(forReading: folder.appendingPathComponent(name + ".aiff"))
-            try await Dictation.replay(files: [file], language: "zh-CN", mode: mode,
-                onReview: { drafts.append($0) }, advance: { _ in true },
+            try await Dictation.replay(files: [file], language: "zh-CN", advance: { _ in true },
                 onSpeechBegan: { onsets += 1 }, onChange: { _ in changes += 1 },
                 onStable: { sent.append($0) }, onStop: { stops += 1 })
-            let quiet = changes == 0 && onsets == 0
+            let single = sent.count == 1 && stops == 0 && onsets == 1
             let ok: Bool
             switch expected {
-            case "ignore": ok = sent.isEmpty && drafts.isEmpty && quiet && stops == 0
-            case "stop": ok = sent.isEmpty && drafts.isEmpty && stops == 1
-            case "review": ok = sent.isEmpty && quiet && drafts.count == 1 && QuickLaunch.parse(drafts[0]) == .browser
-            case "launch": ok = sent.count == 1 && QuickLaunch.parse(sent[0]) == .browser && drafts.isEmpty && stops == 0
-            default: ok = !sent.isEmpty
+            case "ignore": ok = sent.isEmpty && changes == 0 && onsets == 0 && stops == 0
+            case "stop": ok = sent.isEmpty && stops == 1
+            case "launch": ok = single && QuickLaunch.parse(sent[0]) == .browser
+            case "correction": ok = single && sent[0].contains("备忘录")
+            case "question": ok = single && sent[0].contains(name == "ambient" ? "吃" : "项目")
+            default: throw AssistantError("Unknown expectation")
             }
-            print(ok ? "PASS" : "FAIL", name, mode.rawValue, expected, "onsets", onsets, "changes", changes, "sent", sent, "drafts", drafts, "stops", stops)
-            if !ok { failures.append(name + "-" + mode.rawValue) }
+            print(ok ? "PASS" : "FAIL", name, expected, "onsets", onsets, "changes", changes, "sent", sent, "stops", stops)
+            if !ok { failures.append(name) }
         }
+        // Keep one recognizer alive across the gaps. A silent clip must
+        // never inherit evidence of speech from a previous command.
+        let sequence = try ["browser", "noise", "quiet-other", "correction", "noise"].map {
+            try AVAudioFile(forReading: folder.appendingPathComponent($0 + ".aiff"))
+        }
+        var commands = [String](), beginnings = 0, ended = 0
+        try await Dictation.replay(files: sequence, language: "zh-CN", advance: { _ in true },
+            onSpeechBegan: { beginnings += 1 }, onChange: { _ in },
+            onStable: { commands.append($0) }, onStop: { ended += 1 })
+        let clean = commands.count == 2 && beginnings == 2 && ended == 0 &&
+            QuickLaunch.parse(commands[0]) == .browser && commands[1].contains("备忘录")
+        print(clean ? "PASS" : "FAIL", "continuous", "onsets", beginnings, "sent", commands, "stops", ended)
+        if !clean { failures.append("continuous") }
         if !failures.isEmpty { throw AssistantError(failures.joined(separator: ", ")) }
     }
     #endif

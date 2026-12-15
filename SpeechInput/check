@@ -15,11 +15,12 @@ inputs=("$bin/AssistantCore.o")
 if [[ ! -f "${inputs[0]}" ]]; then inputs=("$bin"/AssistantCore.build/*.swift.o); fi
 swiftc -target "$(uname -m)-apple-macosx14.0" -swift-version 6 -parse-as-library -I "$bin" "${inputs[@]}" \
   Sources/OpenSkydive/{Dictation,RealtimeMic}.swift "$here/Replay.swift" -o "$out/Replay"
-shasum -a 256 Sources/AssistantCore/{VoiceActivity,ContinuousTurns,MicrophoneFilter}.swift \
+shasum -a 256 Sources/AssistantCore/{ForegroundAudio,VoiceActivity,ContinuousTurns,MicrophoneFilter}.swift \
   Sources/OpenSkydive/{Dictation,RealtimeMic}.swift "$here/Replay.swift" "$here/check" > "$out/sources.sha256"
 say -v Tingting -r 175 -o "$out/clips/ambient.aiff" '今天中午我们去吃什么？'
 say -v Tingting -r 180 -o "$out/clips/browser.aiff" '打开浏览器。'
 say -v Meijia -r 180 -o "$out/clips/other.aiff" '打开浏览器。'
-say -v Tingting -r 180 -o "$out/clips/addressed.aiff" '小助手打开浏览器。'
+say -v Tingting -r 175 -o "$out/clips/question.aiff" '这个项目还有什么问题？'
+say -v Tingting -r 185 -o "$out/clips/correction.aiff" '改成打开备忘录。'
 say -v Tingting -r 180 -o "$out/clips/stop.aiff" '停止。'
 "$out/Replay" "$out/clips" | tee "$out/results.log"
