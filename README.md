@@ -8,6 +8,8 @@ Can an agent you already use learn to operate your Mac as naturally as Skydive w
 - **Visual reaction.** Start when a new target is available. The [OpenAI demonstration](https://player.vimeo.com/video/1255220650?h=bb4965e9e1) reports a 178 ms average for Skydive Fastest. This measures visual reaction during a running task.
 - **Agent performance.** Have the selected agent inspect an image and choose the action. Report misses, timeouts and failed connections alongside latency. Local shortcuts have their own results.
 
+[What happens on the second, third and fourth spoken request?](Product/warm-results/README.md) Compare repeated model calls with locally verified actions on controls selected by the same agent. Includes misheard commands and a separate interruption test.
+
 [Can one decision handle a changing window?](Product/policies/README.md) Real Claude Code and Codex sessions select checkboxes on a virtual form that reorders after every click. The report also covers spoken corrections and offline icon tracking.
 
 [First images, mid-turn redirects and three-click plans](Product/live-frames/README.md) separate the wait for a real agent decision from the simulated time between planned inputs.

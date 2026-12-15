@@ -30,7 +30,15 @@ import SwiftUI
         app.setActivationPolicy(.accessory)
         Task {
             do {
-                if args == ["--replay-policy"] {
+                #if WARM_BENCH
+                if #available(macOS 26, *), args.first == "--warm-turns" {
+                    try await LiveAgent.run(Array(args.dropFirst()), local: false, grid: true, warm: true)
+                    exit(0)
+                }
+                #endif
+                if args == ["--replay-warm"] {
+                    try await PolicyBoard.replay(warm: true)
+                } else if args == ["--replay-policy"] {
                     try await PolicyBoard.replay()
                 } else if args == ["--replay-plan"] {
                     try await PlanBoard.replay()

@@ -1,0 +1,17 @@
+run,client,turn,transcript,route,target,audio_end_to_hit_ms,result
+immediate-A,codex,1,勾选每日新闻。,model,每日新闻,15456.66,hit
+immediate-A,codex,2,勾选天气预报。,local,天气预报,634.38,hit
+immediate-A,codex,3,勾旋体育新闻。,none,体育新闻,,ineligible
+immediate-A,codex,4,,none,电影推荐,,not_run
+immediate-A,claude,1,勾选每日新闻,model,每日新闻,4409.27,hit
+immediate-A,claude,2,勾选天气预报。,local,天气预报,628.38,hit
+immediate-A,claude,3,勾旋体育新闻。,none,体育新闻,,ineligible
+immediate-A,claude,4,,none,电影推荐,,not_run
+immediate-B,codex,1,勾选每日新闻,model,每日新闻,20584.4,hit
+immediate-B,codex,2,勾选天气预报。,local,天气预报,643.96,hit
+immediate-B,codex,3,勾旋体育新闻。,none,体育新闻,,ineligible
+immediate-B,codex,4,,none,电影推荐,,not_run
+immediate-B,claude,1,勾选每日新闻。,model,每日新闻,5054.79,hit
+immediate-B,claude,2,勾选天气预报。,local,天气预报,631.72,hit
+immediate-B,claude,3,勾旋体育新闻。,none,体育新闻,,ineligible
+immediate-B,claude,4,,none,电影推荐,,not_run

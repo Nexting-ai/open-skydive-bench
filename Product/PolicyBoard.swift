@@ -7,14 +7,34 @@ import QuartzCore
 @MainActor final class PolicyBoard: LiveDevice, WindowSource {
     weak var loop: LiveLoop?
     private var step = 0
-    private var checked = [false, false, true, false, false, false]
-    private static let controls = [("r6","日报"), ("t3","周报"), ("q1","年报"),
-                                   ("z9","月报"), ("k4","内部报告"), ("a5","自动扣费")]
+    private(set) var checked = [false, false, true, false, false, false]
+    private let controls: [(String, String)]
+    private let reorder: Bool
+
+    init(warmChecks: [Bool]? = nil) {
+        reorder = warmChecks == nil
+        if let warmChecks {
+            checked = warmChecks
+            controls = [("r6","体育新闻"), ("t3","每日新闻"), ("q1","电影推荐"),
+                        ("z9","天气预报"), ("k4","财经新闻"), ("a5","科技新闻")]
+        } else {
+            controls = [("r6","日报"), ("t3","周报"), ("q1","年报"),
+                        ("z9","月报"), ("k4","内部报告"), ("a5","自动扣费")]
+        }
+    }
+
+    static func warmChecks(in folder: URL) throws -> [Bool] {
+        let data = try Data(contentsOf: folder.appendingPathComponent("checks.json"))
+        let values = try JSONDecoder().decode([Bool].self, from: data)
+        guard values.count == 6 else { throw AssistantError("Invalid checkbox state") }
+        return values
+    }
+
     private let bounds = CGRect(x: 0, y: 0, width: 512, height: 512)
 
     var items: [WindowItem] {
-        Self.controls.enumerated().map { index, pair in
-            let row = (index + step * 2) % checked.count
+        controls.enumerated().map { index, pair in
+            let row = reorder ? (index + step * 2) % checked.count : index
             return WindowItem(id: pair.0, role: "checkbox", label: pair.1, checked: checked[index],
                               enabled: index != 4, bounds: CGRect(x: 48, y: 48 + 72 * row, width: 32, height: 32))
         }
@@ -47,21 +67,26 @@ import QuartzCore
         loop?.ingest(try sample())
     }
 
-    static func replay() async throws {
+    static func replay(warm: Bool = false) async throws {
         let raw = FileHandle.standardInput.readDataToEndOfFile()
         guard raw.count <= 4096, let payload = try JSONSerialization.jsonObject(with: raw) as? [String:Any],
               case .setChecked(let ids, let value) = try DesktopPolicy.parse(payload) else {
             throw AssistantError("Expected set_checked")
         }
-        let board = PolicyBoard()
-        let loop = LiveLoop(device: board)
-        board.loop = loop
+        let folder = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
+        let board = PolicyBoard(warmChecks: warm ? try warmChecks(in: folder) : nil)
+        try await board.execute(.setChecked(ids, value))
+    }
+
+    func execute(_ policy: DesktopPolicy) async throws {
+        let loop = LiveLoop(device: self)
+        self.loop = loop
         loop.start(planner: nil, live: true, automatic: true)
         defer { loop.stop() }
         let access = AgentAccess(loop: loop)
-        loop.ingest(try board.sample())
+        loop.ingest(try sample())
         try access.grant()
-        let shot = try access.observe(items: board.items)
-        _ = try await access.perform(id: shot.id, policy: .setChecked(ids, value), source: board)
+        let shot = try access.observe(items: items)
+        _ = try await access.perform(id: shot.id, policy: policy, source: self)
     }
 }

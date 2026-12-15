@@ -17,6 +17,7 @@ actions = folder / "actions"
 grid_file = folder / "sequence"
 sequence = [int(x) for x in grid_file.read_text().split()] if grid_file.is_file() else []
 policy = (folder / "policy").is_file()
+warm = (folder / "warm-turns").is_file()
 side = 512 if sequence or policy else 320
 guide = None
 symbols = (folder / "symbols").is_file()
@@ -97,17 +98,29 @@ def judge_plan(args, blue):
         raise ValueError('Plan stopped')
 
 
-def judge_policy(args):
+def replay_policy(args, mode):
+    # Match the optional metadata accepted by the product's live schema.
+    # It never changes the current action.
+    if 'continue_ids' in args and (warm or (folder/'natural').is_file()):
+        args = dict(args)
+        ids = args.pop('continue_ids')
+        if (not isinstance(ids, list) or len(ids) > 16
+                or not all(isinstance(i, str) for i in ids) or len(set(ids)) != len(ids)):
+            raise ValueError('Invalid continuation IDs')
     if (set(args) != {'frame_id', 'action', 'ids', 'checked'} or args['action'] != 'set_checked'
             or not isinstance(args['ids'], list) or not all(isinstance(i, str) for i in args['ids'])
             or type(args['checked']) is not bool):
         raise ValueError('Invalid checkbox policy')
     policy_args = {key: value for key, value in args.items() if key != 'frame_id'}
     try:
-        result = subprocess.run([str(folder/'BenchProbe'), '--replay-policy'], input=json.dumps(policy_args),
+        return subprocess.run([str(folder/'BenchProbe'), mode], cwd=folder, input=json.dumps(policy_args),
                                 text=True, capture_output=True, timeout=10)
     except (OSError, subprocess.TimeoutExpired) as error:
         raise ValueError('Policy replay failed') from error
+
+
+def judge_policy(args):
+    result = replay_policy(args, '--replay-policy')
     # Daily, weekly, annual (already checked), monthly, disabled, unrelated.
     remaining = {0, 1, 3}
     count = 0
@@ -128,7 +141,35 @@ def judge_policy(args):
     mark('verified')
 
 
-def policy_image():
+def judge_warm(args, turn):
+    # The model can offer bindings. Neither those IDs nor the requested IDs
+    # determine the score. Only issued coordinates count.
+    ids = args.get('continue_ids')
+    state = folder/'checks.json'
+    checks = json.loads(state.read_text())
+    if not isinstance(checks, list) or len(checks) != 6 or any(type(v) is not bool for v in checks):
+        raise ValueError('Invalid checkbox state')
+    result = replay_policy(args, '--replay-warm')
+    landed = []
+    for line in result.stdout.splitlines():
+        if line.startswith('issued '):
+            tick, x, y = map(float, line.split()[1:])
+            row = next((i for i in range(6) if 48 <= x*512 < 80 and 48 <= y*512 - 72*i < 80), None)
+            if row is None or not math.isfinite(tick):
+                raise ValueError('Invalid input')
+            with actions.open('a') as log:
+                print('clicked', turn, tick, row, file=log)
+            landed.append(row)
+    if result.returncode or len(landed) != 1 or checks[landed[0]] or landed[0] == 4:
+        raise ValueError('Expected one unchecked, enabled control')
+    checks[landed[0]] = True
+    state.write_text(json.dumps(checks))
+    if (folder/'continuation').is_file() and ids is not None:
+        (folder/f'bindings-{turn}.json').write_text(json.dumps(ids))
+    mark('verified')
+
+
+def policy_image(bits=4):
     rows = [bytearray(b'\0' + bytes([250] * 3) * side) for _ in range(side)]
 
     def fill(x, y, width, height, color):
@@ -140,7 +181,7 @@ def policy_image():
         ink = (170, 175, 182) if i == 4 else (52, 61, 74)
         fill(48, y, 32, 32, ink)
         fill(108, y+13, 96 if i < 5 else 192, 6, ink)
-        if i == 2:
+        if bits & (1 << i):
             fill(48, y, 32, 32, (28, 104, 221))
             for dx in range(-7, 14):
                 fill(60+dx, y+20-abs(dx), 3, 4, (255, 255, 255))
@@ -208,6 +249,7 @@ class Board:
         self.mode = None
         self.count = 0
         self.last_seed = None
+        self.turn = 0
 
     def accept_seed(self):
         seed = folder / 'attached'
@@ -219,7 +261,12 @@ class Board:
         if (folder/'redirect').exists() and self.count == 0 and int(cell) == sequence[1]:
             self.blue = sequence[1]
             self.hits = 1
-        if str(uuid.UUID(ticket)).upper() != ticket or int(cell) != self.blue:
+        if warm:
+            if not self.turn < int(cell) <= 4:
+                raise ValueError('Invalid turn')
+            self.turn = int(cell)
+            self.began = float(began)
+        if str(uuid.UUID(ticket)).upper() != ticket or (not warm and int(cell) != self.blue):
             raise ValueError('Invalid initial frame')
         self.mode = 'control'
         self.frame = self.last_seed = ticket
@@ -229,6 +276,8 @@ class Board:
     def call(self, name, args):
         self.accept_seed()
         mark(name if name in {t['name'] for t in tools} else 'unknown')
+        if warm and (name != 'opensky_act' or not isinstance(args, dict)):
+            raise ValueError('Expected an attached frame and one policy')
         if name == 'opensky_start':
             self.mode = args.get('mode')
         elif name == 'opensky_act':
@@ -236,6 +285,11 @@ class Board:
                 raise ValueError('invalid frame or scope')
             self.frame = None
             self.count += 1
+            if warm:
+                if not 0 <= time.clock_gettime(time.CLOCK_UPTIME_RAW) - self.began < 30:
+                    raise ValueError('Expired')
+                judge_warm(args, self.turn)
+                return [text('State verified. Task finished. Stop.')]
             if policy:
                 if self.count != 1:
                     raise ValueError('Only one policy permitted')

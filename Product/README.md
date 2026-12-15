@@ -1,5 +1,7 @@
 # 悬浮条与 Agent 连接回归
 
+[同一会话连续四句语音](warm-turns.md) 分开测首次连接、听写、模型等待和虚拟点击，并可对照模型选定控件后的本地执行。[查看实测与失败样本](warm-results/README.md)。
+
 [列表重排、图标追踪与语音改口](policies/README.md) 让真实 Claude Code 和 Codex 会话自行选择操作，分开记录首次决策与后续点击。
 
 [首图、换图与三步操作实测](live-frames/README.md) 将模型规划时间、改口打断和计划内的模拟执行间隔分开报告。

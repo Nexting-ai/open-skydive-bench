@@ -9,9 +9,9 @@ case "${1:-}" in
   --sessions) mode=sessions ;;
   --grid) mode=grid ;;
   --simulate) mode=simulate ;;
-  --build-live) mode=build-live ;;
+  --build-live|--build-warm) mode="${1#--}" ;;
   --build-pause-probe) mode=pause-probe ;;
-  *) echo 'Usage: ./check-product [--agents | --voice | --sessions | --grid | --simulate | --build-live | --build-pause-probe]' >&2; exit 2 ;;
+  *) echo 'Usage: ./check-product [--agents | --voice | --sessions | --grid | --simulate | --build-live | --build-warm | --build-pause-probe]' >&2; exit 2 ;;
 esac
 base="${OPENSKY_BENCH_ROOT:-${TMPDIR:-/tmp}}"
 test -d "$base"
@@ -50,10 +50,21 @@ for f in Sources/OpenSkydive/*.swift; do
 done
 cp checks/*.swift Sources/BenchProbe/
 echo 'package.targets.append(.executableTarget(name:"BenchProbe", dependencies:["AssistantCore"]))' >> Package.swift
+if [[ $mode == build-warm ]]; then
+    # The real executable and its sources never receive timing hooks.
+    python3 -B checks/warm_hooks.py
+    shasum -a 256 Sources/BenchProbe/VoiceAgent.swift >> "$out/sources.sha256"
+fi
 build=(nexting-swift sky-product)
 if ! command -v nexting-swift >/dev/null; then build=(swift); fi
 targets=()
 if [[ $mode == pause-probe ]]; then targets=(--product BenchProbe); fi
+if [[ $mode == build-warm ]]; then
+    targets=(--product BenchProbe -Xswiftc -DWARM_BENCH)
+    if grep -q 'public struct VoiceBindings' Sources/AssistantCore/*.swift; then
+        targets+=(-Xswiftc -DWARM_BINDINGS)
+    fi
+fi
 "${build[@]}" build -c release ${targets[@]+"${targets[@]}"} > "$out/build.log" 2>&1 || { grep 'error:' "$out/build.log" |cut -c1-220 |head -20; exit 1; }
 bin="$("${build[@]}" build -c release --show-bin-path)"
 if [[ $mode == pause-probe ]]; then
@@ -61,7 +72,7 @@ if [[ $mode == pause-probe ]]; then
     echo "$out/PauseProbe"
     exit 0
 fi
-if [[ $mode == build-live ]]; then
+if [[ $mode == build-live || $mode == build-warm ]]; then
     mkdir "$out/live"
     cp "$bin/BenchProbe" "$out/live/"
     cp checks/virtual-board "$out/live/"

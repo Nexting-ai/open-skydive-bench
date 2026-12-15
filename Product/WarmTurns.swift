@@ -1,0 +1,164 @@
+#if WARM_BENCH
+import AppKit
+import AssistantCore
+import AVFoundation
+import QuartzCore
+
+/// Four independent spoken requests followed by three text controls on the same live connection.
+@available(macOS 26, *)
+@MainActor enum WarmTurns {
+    static func run(_ talk: VoiceAgent, session: LocalSession, folder: URL, rulers: Bool) async throws {
+        let pid = talk.benchPID, owner = talk.owner
+        var turn = 0, localCount = 0
+        #if WARM_BINDINGS
+        let continuation = FileManager.default.fileExists(atPath: folder.appendingPathComponent("continuation").path)
+        var bindings: VoiceBindings?
+        var observedItems: [WindowItem] = []
+        var localTask: Task<Void, Never>?
+        var localError: Error?
+        defer { localTask?.cancel() }
+        #endif
+        func mark(_ name: String) {
+            print(name, CACurrentMediaTime())
+            fflush(nil)
+        }
+        func verify() throws {
+            guard pid > 1, talk.benchPID == pid, owner == talk.owner, talk.active, talk.ready,
+                  !talk.desktopAllowed, talk.selectedSession == session, talk.interrupts == 0,
+                  !NSApp.windows.contains(where: { $0.isVisible }) else {
+                throw AssistantError("Unexpected session change")
+            }
+        }
+        try verify()
+        talk.virtualFrame = {
+            try verify()
+            let checks = try PolicyBoard.warmChecks(in: folder)
+            let items = PolicyBoard(warmChecks: checks).items
+            #if WARM_BINDINGS
+            observedItems = items
+            #endif
+            let bits = checks.enumerated().reduce(0) { $0 | ($1.element ? 1 << $1.offset : 0) }
+            let path = folder.appendingPathComponent("first-\(bits).png")
+            guard let image = CGImageSourceCreateWithURL(path as CFURL, nil),
+                  let pixels = CGImageSourceCreateImageAtIndex(image, 0, nil) else {
+                throw AssistantError("Missing picture")
+            }
+            let raw = try CaptureEncoder.encode(pixels).0
+            let guided = rulers ? VisualGuide.render(raw) : nil
+            let id = UUID()
+            let seed = "\(id.uuidString) \(turn) \(CACurrentMediaTime())"
+            try seed.write(to: folder.appendingPathComponent("attached"), atomically: true, encoding: .utf8)
+            mark("attached")
+            return LiveFrame(id: id, jpeg: guided ?? raw, rulers: guided != nil,
+                             controls: WindowItem.context(items))
+        }
+        let clips = try (0...4).map { try AVAudioFile(forReading: folder.appendingPathComponent("\($0).wav")) }
+        let actions = folder.appendingPathComponent("actions")
+        var last = -1
+        var deadline = ContinuousClock.now
+        try await Dictation.replay(files: clips, language: "zh-CN", advance: { index in
+            try verify()
+            if last != index {
+                last = index
+                mark("end\(index)")
+                deadline = ContinuousClock.now + .seconds(55)
+            }
+            if index == 0 { return true }
+            guard ContinuousClock.now < deadline else { throw AssistantError("Voice turn timed out") }
+            #if WARM_BINDINGS
+            if let localError { throw localError }
+            #endif
+            if turn == index, !talk.inFlight, talk.completed + localCount == turn {
+                let log = try String(contentsOf: actions, encoding: .utf8)
+                guard !log.contains("rejected "), log.components(separatedBy: "verified ").count == talk.completed + 1 else {
+                    throw AssistantError("Unverified voice turn")
+                }
+                #if WARM_BINDINGS
+                let path = folder.appendingPathComponent("bindings-\(turn).json")
+                if continuation, FileManager.default.fileExists(atPath: path.path) {
+                    let ids = try JSONDecoder().decode([String].self, from: Data(contentsOf: path))
+                    // Age from the actual tool request, including the model's wait after the action.
+                    guard let token = log.split(separator: "\n").last(where: { $0.hasPrefix("opensky_act ") })?.split(separator: " ").last,
+                          let start = Double(token), start.isFinite, start <= CACurrentMediaTime() else {
+                        throw AssistantError("Missing tool time")
+                    }
+                    let origin = ContinuousClock.now - .seconds(CACurrentMediaTime() - start)
+                    bindings = VoiceBindings(ids: ids, items: observedItems, now: origin)
+                }
+                #endif
+                mark("done\(turn)")
+                return true
+            }
+            return false
+        }, onActivity: { talk.voiceActivity() }, onSpeechBegan: { talk.speechBegan() },
+        onChange: { talk.change($0) }, onStable: { text in
+            turn += 1
+            mark("stable\(turn)")
+            print("transcript", turn, text)
+            fflush(nil)
+            guard turn <= 4, SessionAction(text) == nil, QuickLaunch.spoken(text) == nil,
+                  VoiceAgent.needsScreen(text) else {
+                // Never give a misheard nonvisual utterance a frame that the product would withhold.
+                print("ineligible", turn)
+                fflush(nil)
+                talk.stop()
+                return
+            }
+            #if WARM_BINDINGS
+            if let bindings {
+                do {
+                    let board = PolicyBoard(warmChecks: try PolicyBoard.warmChecks(in: folder))
+                    if let policy = try bindings.resolve(text, items: board.items) {
+                        guard case .setChecked = policy else { throw AssistantError("Unexpected policy") }
+                        let current = turn
+                        mark("local\(current)")
+                        localTask = Task { @MainActor in
+                            do {
+                                try verify()
+                                try await board.execute(policy)
+                                try verify()
+                                try JSONEncoder().encode(board.checked).write(
+                                    to: folder.appendingPathComponent("checks.json"), options: .atomic)
+                                mark("localVerified\(current)")
+                                localCount += 1
+                            } catch { localError = error }
+                        }
+                        return
+                    }
+                } catch { localError = error; return }
+            }
+            // A miss or expiry starts a new model turn. Only a fresh proposal can bind future turns.
+            bindings = nil
+            observedItems = []
+            #endif
+            #if WARM_BINDINGS
+            talk.stable(text, clip: nil, final: true)
+            #else
+            talk.stable(text)
+            #endif
+        }, onStop: { talk.stop() })
+        try verify()
+        guard turn == 4, talk.submitted + localCount == 4, talk.completed + localCount == 4 else {
+            throw AssistantError("Invalid turn count")
+        }
+        talk.virtualFrame = nil
+        for number in [31, 42, 57] {
+            try verify()
+            turn += 1
+            mark("text\(turn)")
+            talk.stable("请只回答数字\(number)，不需要操作电脑或调用工具。")
+            let end = ContinuousClock.now + .seconds(55)
+            while talk.inFlight {
+                guard ContinuousClock.now < end else { throw AssistantError("Text turn timed out") }
+                try await Task.sleep(for: .milliseconds(10))
+            }
+            try verify()
+            mark("done\(turn)")
+            let correct = talk.answer.trimmingCharacters(in: .whitespacesAndNewlines) == String(number)
+            print("textOK", turn, correct)
+            guard talk.completed + localCount == turn, correct else { throw AssistantError("Missing or incorrect reply") }
+        }
+        print("sameProcess", talk.benchPID == pid, talk.submitted, talk.interrupts)
+    }
+}
+#endif

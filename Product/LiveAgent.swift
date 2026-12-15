@@ -6,7 +6,7 @@ import AssistantCore
 /// a screen driver, grant input or route a command to the frontmost app.
 @available(macOS 26, *)
 @MainActor enum LiveAgent {
-    static func run(_ args: [String], local: Bool, grid: Bool = false) async throws {
+    static func run(_ args: [String], local: Bool, grid: Bool = false, warm: Bool = false) async throws {
         guard args.count == (grid ? 3 : 6),
               let agent = InstalledAgent.known.first(where: { $0.executable == args[0] }),
               ["codex","claude","gemini","opencode","cursor-agent"].contains(agent.executable),
@@ -42,6 +42,17 @@ import AssistantCore
         mark("connect")
         let quick = ProcessInfo.processInfo.environment["OPENSKY_BENCH_QUICK"] == "1"
         let natural = FileManager.default.fileExists(atPath: folder.appendingPathComponent("natural").path)
+        if warm {
+            #if !WARM_BINDINGS
+            guard !FileManager.default.fileExists(atPath: folder.appendingPathComponent("continuation").path)
+            else { throw AssistantError("Product does not provide VoiceBindings") }
+            #endif
+            guard grid, !local, quick, natural, row != nil, ["codex","claude"].contains(agent.executable),
+                  ["warm-turns", "policy"].allSatisfy({ FileManager.default.fileExists(atPath: folder.appendingPathComponent($0).path) }),
+                  ProcessInfo.processInfo.environment["OPENSKY_BENCH_FIRST"] == "1" else {
+                throw AssistantError("Expected a dedicated warm-turn fixture")
+            }
+        }
         if natural {
             let schema = try JSONSerialization.data(withJSONObject: AgentServer.managedTools(live: true))
             try schema.write(to: folder.appendingPathComponent("tools.json"), options: .withoutOverwriting)
@@ -54,6 +65,12 @@ import AssistantCore
             throw AssistantError("Connection failed " + error)
         }
         mark("ready")
+        #if WARM_BENCH
+        if warm, let row {
+            try await WarmTurns.run(talk, session: row, folder: folder, rulers: agent.executable == "codex")
+            return
+        }
+        #endif
         let owner = talk.owner
         let attach = quick && !local && ProcessInfo.processInfo.environment["OPENSKY_BENCH_FIRST"] == "1"
         let policy = FileManager.default.fileExists(atPath: folder.appendingPathComponent("policy").path)
