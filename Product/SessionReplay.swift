@@ -47,6 +47,18 @@ import AVFoundation
         return row
     }
 
+    func runLocal(_ row: LocalSession, files: [AVAudioFile]) async throws {
+        let device = SimulatedBoard()
+        device.onHit = { [weak self] color in
+            self?.record("posted")
+            let time = CACurrentMediaTime()
+            self?.hits.append((color, time))
+            self?.record(color, time)
+        }
+        defer { cancel() }
+        try await replay(row, files, device, pid: getpid(), available: { true }, sample: { try device.sample() })
+    }
+
     func run(_ args: [String], simulated: Bool = false) async throws {
         let grid = args.count == 1
         guard grid || args.count == 4, let engine = LocalSession.Engine(rawValue: args[0]),
@@ -58,18 +70,7 @@ import AVFoundation
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let row = try fixture(engine, root)
         let files = try args.dropFirst().map { try AVAudioFile(forReading: URL(fileURLWithPath: $0)) }
-        if simulated {
-            let device = SimulatedBoard()
-            device.onHit = { [weak self] color in
-                self?.record("posted")
-                let time = CACurrentMediaTime()
-                self?.hits.append((color, time))
-                self?.record(color, time)
-            }
-            defer { cancel() }
-            try await replay(row, files, device, pid: getpid(), available: { true }, sample: { try device.sample() })
-            return
-        }
+        if simulated { return try await runLocal(row, files: files) }
         guard let rt = ProcessInfo.processInfo.environment["OPENSKY_NEXTING"] else { throw AssistantError("Missing window driver") }
         let board = try NextingPipe(exe, [grid ? "--session-grid-board" : "--nexting-board"])
         defer { board.close() }

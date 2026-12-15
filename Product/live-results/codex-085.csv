@@ -1,0 +1,7 @@
+client,case,status,connect_ms,start_tool_ms,first_action_ms,blue_ms,voice_gate_ms,cancel_request_ms,cancel_observed_ms,red_ms,extra_blue,misses,rejected,blue_text_ms,red_text_ms,active_at_revision
+codex,Tingting185,pass,6055.32,14594.75,20085.2,20120.12,59.29,497.22,1426.0,9275.01,0,0,0,595.74,576.09,1
+codex,Meijia185,pass,5794.34,15297.66,21049.68,21085.4,60.34,516.07,1433.74,9185.42,0,0,0,361.88,597.49,1
+codex,Tingting155,pass,6280.79,17449.17,22916.98,22953.7,39.75,491.81,1427.81,9012.75,0,0,0,570.71,348.16,1
+codex,Meijia155,pass,6138.87,13953.25,19947.33,19983.61,60.03,636.37,1486.73,10259.04,0,0,0,598.6,353.82,1
+codex,Tingting215,pass,5841.17,8726.96,14143.69,14175.89,59.29,684.46,1272.64,8645.83,0,0,0,594.68,599.44,1
+codex,Meijia215,pass,5682.7,14212.06,21004.23,21038.76,59.87,568.87,1257.5,12990.96,0,0,0,363.43,358.31,1

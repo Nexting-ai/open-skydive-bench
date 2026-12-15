@@ -4,7 +4,9 @@ Measure how quickly a computer-use agent acts, whether it stops after a correcti
 
 ## Resumed sessions
 
-[OpenSkydive 0.8.0 measurements and reproduction](Product/session-results/README.md) cover visual reaction, voice correction, interruption failures and an in-memory test that needs no desktop access. The existing v0.1.0 results below describe an earlier checkout. Use the linked 0.8.0 product snapshot for the current product checks.
+[Live agent results and reproduction](Product/live-results/README.md) compare real Claude Code and Codex sessions with local execution on a virtual board. See the per-trial data for Cursor Agent, OpenCode and Gemini CLI connection and task failures. The live runner is opt-in and can use account credits.
+
+[OpenSkydive 0.8.0 measurements and reproduction](Product/session-results/README.md) cover visual reaction, voice correction, interruption failures and an in-memory test that needs no desktop access. The existing v0.1.0 results below describe an earlier checkout. Use the linked 0.8.0 product snapshot to reproduce those earlier checks.
 
 ## Release v0.1.0
 

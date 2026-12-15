@@ -17,7 +17,9 @@ import SwiftUI
         app.setActivationPolicy(.accessory)
         Task {
             do {
-                if #available(macOS 26, *), ["--session-replay","--simulate-session"].contains(args.first ?? "") {
+                if #available(macOS 26, *), ["--real-agent","--connected-local"].contains(args.first ?? "") {
+                    try await LiveAgent.run(Array(args.dropFirst()), local: args.first == "--connected-local")
+                } else if #available(macOS 26, *), ["--session-replay","--simulate-session"].contains(args.first ?? "") {
                     try await SessionReplay().run(Array(args.dropFirst()), simulated: args.first == "--simulate-session")
                 } else if args.count == 3 && args[0] == "--voice" {
                     let replay = NextingLive()

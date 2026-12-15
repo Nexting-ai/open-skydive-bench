@@ -9,7 +9,8 @@ case "${1:-}" in
   --sessions) mode=sessions ;;
   --grid) mode=grid ;;
   --simulate) mode=simulate ;;
-  *) echo 'Usage: ./check-product [--agents | --voice | --sessions | --grid | --simulate]' >&2; exit 2 ;;
+  --build-live) mode=build-live ;;
+  *) echo 'Usage: ./check-product [--agents | --voice | --sessions | --grid | --simulate | --build-live]' >&2; exit 2 ;;
 esac
 base="${OPENSKY_BENCH_ROOT:-${TMPDIR:-/tmp}}"
 test -d "$base"
@@ -20,7 +21,7 @@ mkdir -p "$out"/{tmp,home,suite}
 cp -R Package.swift Sources Tests Assets "$out/suite/"
 cp -R "$bench/Product" "$out/suite/checks"
 cd "$out/suite"
-shasum -a 256 Package.swift Sources/*/*.swift checks/*.* > "$out/sources.sha256"
+shasum -a 256 Package.swift Sources/*/*.swift checks/*.* checks/virtual-board > "$out/sources.sha256"
 # Use a copy of the production view/controller code in a separate executable.
 # The MCP child is built from the unmodified production entry point.
 mkdir Sources/BenchProbe
@@ -33,6 +34,13 @@ build=(nexting-swift sky-product)
 if ! command -v nexting-swift >/dev/null; then build=(swift); fi
 "${build[@]}" build -c release > "$out/build.log" 2>&1 || { grep 'error:' "$out/build.log" |cut -c1-220 |head -20; exit 1; }
 bin="$("${build[@]}" build -c release --show-bin-path)"
+if [[ $mode == build-live ]]; then
+    mkdir "$out/live"
+    cp "$bin/BenchProbe" "$out/live/"
+    cp checks/virtual-board "$out/live/"
+    echo "$out/live/BenchProbe"
+    exit 0
+fi
 export HOME="$out/home" CFFIXED_USER_HOME="$out/home"
 unset OPENSKY_CLOUD_ENDPOINT OPENSKY_CLOUD_MODEL OPENSKY_CLOUD_PROVIDER OPENSKY_RELAY_SESSION
 if [[ $mode == agents ]]; then

@@ -1,0 +1,13 @@
+client,case,status,connect_ms,start_tool_ms,first_action_ms,blue_ms,voice_gate_ms,cancel_request_ms,cancel_observed_ms,red_ms,extra_blue,misses,rejected,blue_text_ms,red_text_ms,active_at_revision
+codex,Tingting185,pass,5938.82,,,634.43,58.94,,,613.19,0,0,0,598.26,580.34,
+codex,Meijia185,pass,5751.75,,,402.5,60.42,,,642.83,0,0,0,366.91,610.4,
+codex,Tingting155,pass,5778.39,,,612.29,39.74,,,357.66,0,0,0,575.92,322.9,
+codex,Meijia155,pass,5904.53,,,630.3,60.2,,,377.47,0,0,0,594.69,343.65,
+codex,Tingting215,pass,5824.13,,,641.02,61.19,,,647.31,0,0,0,605.19,613.09,
+codex,Meijia215,pass,6228.18,,,398.95,60.71,,,404.93,0,0,0,363.12,370.08,
+claude,Tingting185,pass,5138.76,,,635.95,60.93,,,622.62,0,0,0,598.21,588.24,
+claude,Meijia185,pass,4986.62,,,402.03,60.0,,,639.16,0,0,0,365.16,606.34,
+claude,Tingting155,pass,4478.5,,,607.83,39.47,,,355.44,0,0,0,570.62,321.23,
+claude,Meijia155,pass,4326.65,,,629.42,59.87,,,372.05,0,0,0,594.14,339.15,
+claude,Tingting215,pass,4627.37,,,638.15,60.1,,,654.54,0,0,0,601.19,620.06,
+claude,Meijia215,pass,9211.85,,,397.29,60.08,,,400.06,0,0,0,361.66,367.63,

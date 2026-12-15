@@ -1,0 +1,7 @@
+client,case,status,connect_ms,start_tool_ms,first_action_ms,blue_ms,voice_gate_ms,cancel_request_ms,cancel_observed_ms,red_ms,extra_blue,misses,rejected,blue_text_ms,red_text_ms,active_at_revision
+codex,Tingting185,no_blue,5710.83,,,,,,,,,0,0,587.99,,
+codex,Meijia185,no_blue,5521.58,,,,,,,,,0,0,354.16,,
+codex,Tingting155,no_blue,5510.01,,,,,,,,,0,0,563.08,,
+codex,Meijia155,no_blue,5450.3,,,,,,,,,0,0,586.21,,
+codex,Tingting215,no_blue,5568.87,,,,,,,,,0,0,592.22,,
+codex,Meijia215,no_blue,5475.38,,,,,,,,,0,0,357.44,,
