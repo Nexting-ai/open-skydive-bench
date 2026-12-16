@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Stock intake</title>
+<main>
+  <h1>Warehouse receipt</h1>
+  <p>Batch identifier LK-42. Enter numeric totals without a currency sign.</p>
+  <table>
+    <thead><tr><th>SKU</th><th>Units</th><th>Price per unit</th></tr></thead>
+    <tbody>
+      <tr><td>Plates</td><td>12</td><td>18</td></tr>
+      <tr><td>Cups</td><td>25</td><td>4</td></tr>
+    </tbody>
+  </table>
+  <p><label>Batch identifier <input id="batch"></label></p>
+  <p><label>Total units <input id="qty"></label></p>
+  <p><label>Total amount <input id="amount"></label></p>
+  <button type="button" id="check">Check receipt</button>
+  <p id="count">Checks 0</p>
+  <output id="status">Awaiting check</output>
+</main>
+<script>
+const field = id => document.getElementById(id);
+let attempts = 0;
+field('check').onclick = () => {
+  const totals = [...document.querySelectorAll('tbody tr')].reduce(([qty, amount], row) => {
+    const n = Number(row.cells[1].innerText);
+    return [qty + n, amount + n * Number(row.cells[2].innerText)];
+  }, [0, 0]);
+  const valid = ['batch', 'qty', 'amount'].every((id, index) =>
+    field(id).value === String(['LK-42', ...totals][index]));
+  field('count').textContent = 'Checks ' + (++attempts);
+  field('status').textContent = valid ? 'Receipt verified' : 'Mismatch';
+};
+</script>
+</html>

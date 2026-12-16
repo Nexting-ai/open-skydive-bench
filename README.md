@@ -2,6 +2,10 @@
 
 Can an agent you already use learn to operate your Mac as naturally as Skydive when you add [OpenSkydive](https://github.com/Nexting-ai/open-skydive)? This benchmark tests that goal. It measures when the agent acts, whether it hits the right target and what happens when you change your mind.
 
+[Can an agent wait, continue and stop?](Product/interaction/README.md) Check real browser events for premature clicks, an incorrect field and an interrupted two-button task. The public versions use a synthetic spoken stop. Earlier failures and retries remain in the results.
+
+[Four spoken commands on the same connection](Product/direct-realtime/README.md#four-spoken-commands-on-one-connection) gave warm medians of 1,651 ms for Claude Code and 2,850 ms for Codex. Neither CLI reached 170 ms on any of its nine warm turns. The fixed-grammar control reached 92 ms. These are synthesized Mandarin inputs and virtual clicks.
+
 [Direct Realtime in an independent Swift host](Product/direct-realtime/README.md) measures the controller with a new image and decision at each click. The published minute uses a local JPEG detector and a virtual device. An optional provider mode requires separate API access.
 
 [Does the seventh move stall?](Product/browser-2048/MINUTE.md) In six one-minute runs on a real 2048 page, all 90 gaps between six-key plans exceeded a second. Median gap was 3.04 s. See the timeline and separate tests for speaking during a burst and while the next plan is pending. Only the isolated test browser can renew the six-key budget.

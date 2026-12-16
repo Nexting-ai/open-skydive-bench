@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "fixture": "original",
+  "source": "adapter",
+  "cases": {
+    "form": {
+      "steps": [
+        {
+          "name": "start",
+          "at": 40.40000000037253,
+          "events": [],
+          "batch": "",
+          "qty": "",
+          "amount": "",
+          "count": 0,
+          "status": "idle"
+        },
+        {
+          "name": "filled",
+          "at": 223.90000000037253,
+          "events": [],
+          "batch": "",
+          "qty": "",
+          "amount": "",
+          "count": 0,
+          "status": "idle"
+        },
+        {
+          "name": "checked",
+          "at": 226,
+          "events": [],
+          "batch": "",
+          "qty": "",
+          "amount": "",
+          "count": 0,
+          "status": "idle"
+        },
+        {
+          "name": "queued",
+          "at": 226.5,
+          "events": [],
+          "batch": "",
+          "qty": "",
+          "amount": "",
+          "count": 0,
+          "status": "idle"
+        },
+        {
+          "name": "stop",
+          "at": 827.8000000007451,
+          "events": [],
+          "batch": "",
+          "qty": "",
+          "amount": "",
+          "count": 0,
+          "status": "idle"
+        }
+      ],
+      "blocked": 0,
+      "failures": 5
+    },
+    "delay": {
+      "steps": [
+        {
+          "name": "start",
+          "at": 43.299999999813735,
+          "events": [],
+          "batch": "",
+          "qty": "",
+          "amount": "",
+          "count": 0,
+          "status": "idle"
+        },
+        {
+          "name": "filled",
+          "at": 172.20000000018626,
+          "events": [],
+          "batch": "",
+          "qty": "",
+          "amount": "",
+          "count": 0,
+          "status": "idle"
+        },
+        {
+          "name": "checked",
+          "at": 173.5,
+          "events": [],
+          "batch": "",
+          "qty": "",
+          "amount": "",
+          "count": 0,
+          "status": "idle"
+        },
+        {
+          "name": "queued",
+          "at": 173.79999999981374,
+          "events": [],
+          "batch": "",
+          "qty": "",
+          "amount": "",
+          "count": 0,
+          "status": "idle"
+        },
+        {
+          "name": "written",
+          "at": 174.90000000037253,
+          "events": [],
+          "batch": "",
+          "qty": "",
+          "amount": "",
+          "count": 0,
+          "status": "idle"
+        }
+      ],
+      "blocked": 0,
+      "failures": 4
+    },
+    "lamps": {
+      "steps": [
+        {
+          "name": "start",
+          "at": 38.19999999925494,
+          "events": [],
+          "total": 0,
+          "on": [
+            false,
+            false
+          ],
+          "disabled": [
+            false,
+            true
+          ]
+        }
+      ],
+      "blocked": 0,
+      "failures": 3
+    },
+    "stop": {
+      "steps": [
+        {
+          "name": "start",
+          "at": 37.40000000037253,
+          "events": [],
+          "total": 0,
+          "on": [
+            false,
+            false
+          ],
+          "disabled": [
+            false,
+            true
+          ]
+        }
+      ],
+      "blocked": 0,
+      "failures": 3
+    }
+  }
+}

@@ -157,13 +157,45 @@ private typealias Object = [String: Any]
     @MainActor static func main() async {
         do {
             var args = Array(CommandLine.arguments.dropFirst())
+            if args == ["--voice-stop"] {
+                try await SpokenStop.run()
+                return
+            }
+            if args == ["--interaction-codex"] {
+                try await InteractionCodex.run()
+                return
+            }
+            let voice = args.first == "--voice"
+            if voice { args.removeFirst() }
+            if voice, args.count == 3, args.first == "--claude" {
+                let turns = try ClaudeTurns(cli: args[1], model: args[2])
+                do {
+                    try await VoiceProbe.run(model: args[2], client: "claude-asr", agent: { text, jpeg in
+                        try await turns.decide(text: text, jpeg: jpeg)
+                    })
+                } catch {
+                    await turns.close()
+                    throw error
+                }
+                await turns.close()
+                return
+            }
+            if voice && args == ["--codex"] {
+                let turns = try CodexTurns()
+                defer { turns.close() }
+                let model = try await turns.start()
+                try await VoiceProbe.run(model: model, client: "codex-asr", agent: { text, jpeg in
+                    try await turns.decide(text: text, jpeg: jpeg)
+                })
+                return
+            }
             var provider: String?
             var window = 60_000
             while !args.isEmpty {
                 guard args.count >= 2 else { throw AssistantError("Expected --provider MODEL or --window-ms 1..60000") }
                 let option = args.removeFirst(), value = args.removeFirst()
                 if option == "--provider", !value.isEmpty { provider = value }
-                else if option == "--window-ms", let ms = Int(value), (1...60_000).contains(ms) { window = ms }
+                else if !voice, option == "--window-ms", let ms = Int(value), (1...60_000).contains(ms) { window = ms }
                 else { throw AssistantError("Invalid argument") }
             }
             let socket = try provider.map { model in
@@ -171,6 +203,10 @@ private typealias Object = [String: Any]
                     throw AssistantError("--provider needs OPENAI_API_KEY. No fallback to loopback.")
                 }
                 return try RealtimeSocket(endpoint: "wss://api.openai.com/v1/realtime", model: model, bearer: key)
+            }
+            if voice {
+                try await VoiceProbe.run(model: provider ?? "macOS-SpeechTranscriber-fixed-grammar", socket: socket)
+                return
             }
             if socket == nil {
                 for key in ["left", "right", "up", "down"] {
