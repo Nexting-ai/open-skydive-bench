@@ -2,6 +2,8 @@
 
 Can an agent you already use learn to operate your Mac as naturally as Skydive when you add [OpenSkydive](https://github.com/Nexting-ai/open-skydive)? This benchmark tests that goal. It measures when the agent acts, whether it hits the right target and what happens when you change your mind.
 
+[How quickly can Claude Code and Codex play six moves in 2048?](Product/browser-2048/README.md) In a headless browser, median gaps between planned keys were 107–108 ms. The first dispatch took 11–12 seconds after speech ended with the full page load. In a separate preloaded condition, 4 of 6 trials completed with median waits of 4.75 s for Claude Code and 6.00 s for Codex. See the board checks for how many keys actually moved tiles.
+
 [Can the next three commands all land within 170 ms?](Product/overlap-trials/README.md) Five real sessions per client, a 60 ms simulated frame delay, and a separate check for rapid corrections and verified reversals.
 
 [Can Claude Code and Codex prepare actions ahead of time?](Product/strategy-results/README.md) The three-way test compares a disconnected control, a verified first-turn strategy and fresh tool decisions. [Interruption trials](Product/strategy-interrupt/README.md) distinguish stopping the old action from reaching the new target.

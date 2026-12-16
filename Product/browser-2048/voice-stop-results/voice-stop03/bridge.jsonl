@@ -1,0 +1,9 @@
+{"at":1490.7723063750004,"board":[[2,0,0,0],[0,0,0,0],[0,0,2,0],[0,0,0,0]],"browser":"156.0.8078.4","event":"loaded","score":0}
+{"at":1490.8495487500004,"board":[[2,0,0,0],[0,0,0,0],[0,0,2,0],[0,0,0,0]],"event":"observation","score":0}
+{"at":1491.9329227083338,"event":"plan","keys":["left","down","right","up","right","down"]}
+{"at":1491.9330724166671,"event":"dispatch","key":"left"}
+{"at":1492.026655666667,"browser_effect_ms":12792.5,"browser_key_ms":12770.100000000093,"changed":true,"dispatch_ms":0.90000000013969839,"effect_ms":23.300000000046566,"elapsed_ms":93.019667000000481,"event":"keydown","key":"left","trusted":true}
+{"at":1492.0397560833337,"event":"dispatch","key":"down"}
+{"at":1492.0936416666671,"browser_effect_ms":12891.90000000014,"browser_key_ms":12878.5,"changed":true,"dispatch_ms":2.5,"effect_ms":15.900000000139698,"elapsed_ms":53.324207999999999,"event":"keydown","key":"down","trusted":true}
+{"at":1492.149453916667,"event":"cancelled"}
+{"at":1492.7126814583337,"board":[[0,0,0,0],[0,0,0,0],[0,0,2,0],[4,0,0,2]],"event":"observation","score":4}

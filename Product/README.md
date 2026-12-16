@@ -1,5 +1,7 @@
 # 悬浮条与 Agent 连接回归
 
+[后台实测 2048 连续操作](browser-2048/README.md) 对比 Claude Code 和 Codex 逐步看图与一次规划六步。批量按键间隔中位数约 107 至 108 毫秒，含网页加载时说完到首次派发仍需 11 至 12 秒。提前准备首图的六局中完成了四局，首键中位等待约 4.75 至 6 秒。另列有效步数与[语音打断实测](browser-2048/VOICE_STOP.md)。
+
 [并行首帧与改口实测](overlap-trials/README.md) 包含两种客户端各五组连续语音的成绩、修正点击的完整记录和可选的手动练习窗口。
 
 [三组语音策略实测](strategy-results/README.md) 用相同录音比较断开 Agent、首句生成策略、逐句在线决策。包含按固定间隔继续讲话、去掉模拟首帧等待的对照和[在途改口](strategy-interrupt/README.md)。

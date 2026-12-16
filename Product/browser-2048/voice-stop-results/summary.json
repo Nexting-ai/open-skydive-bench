@@ -1,0 +1,122 @@
+{
+  "summary": {
+    "planned": 5,
+    "passed": 5,
+    "failed": 0,
+    "onset_to_activity_ms": {
+      "n": 5,
+      "median": 60.536,
+      "max": 64.285
+    },
+    "activity_to_cancelled_ms": {
+      "n": 5,
+      "median": 37.308,
+      "max": 41.024
+    },
+    "onset_to_cancelled_ms": {
+      "n": 5,
+      "median": 97.006,
+      "max": 105.309
+    },
+    "onset_to_recognized_stop_ms": {
+      "n": 5,
+      "median": 532.457,
+      "max": 534.538
+    },
+    "dispatches_after_onset": {
+      "n": 5,
+      "sum": 0
+    },
+    "dispatches_after_activity": {
+      "n": 5,
+      "sum": 0
+    }
+  },
+  "trials": {
+    "voice-stop01": {
+      "ok": true,
+      "dispatched": 2,
+      "trusted": 2,
+      "dispatches_after_onset": 0,
+      "dispatches_after_activity": 0,
+      "replies_after_onset": 1,
+      "replies_after_activity": 0,
+      "recognized_stop": true,
+      "second_dispatch_to_onset_ms": 14.962,
+      "onset_to_first_packet_ms": 19.339,
+      "onset_to_activity_ms": 61.167,
+      "activity_to_interrupt_return_ms": 0.264,
+      "activity_to_cancelled_ms": 30.628,
+      "onset_to_cancelled_ms": 91.795,
+      "onset_to_recognized_stop_ms": 531.138
+    },
+    "voice-stop02": {
+      "ok": true,
+      "dispatched": 2,
+      "trusted": 2,
+      "dispatches_after_onset": 0,
+      "dispatches_after_activity": 0,
+      "replies_after_onset": 1,
+      "replies_after_activity": 0,
+      "recognized_stop": true,
+      "second_dispatch_to_onset_ms": 2.628,
+      "onset_to_first_packet_ms": 21.962,
+      "onset_to_activity_ms": 64.285,
+      "activity_to_interrupt_return_ms": 0.215,
+      "activity_to_cancelled_ms": 41.024,
+      "onset_to_cancelled_ms": 105.309,
+      "onset_to_recognized_stop_ms": 533.155
+    },
+    "voice-stop03": {
+      "ok": true,
+      "dispatched": 2,
+      "trusted": 2,
+      "dispatches_after_onset": 0,
+      "dispatches_after_activity": 0,
+      "replies_after_onset": 1,
+      "replies_after_activity": 0,
+      "recognized_stop": true,
+      "second_dispatch_to_onset_ms": 15.304,
+      "onset_to_first_packet_ms": 18.52,
+      "onset_to_activity_ms": 57.311,
+      "activity_to_interrupt_return_ms": 0.312,
+      "activity_to_cancelled_ms": 37.083,
+      "onset_to_cancelled_ms": 94.394,
+      "onset_to_recognized_stop_ms": 531.593
+    },
+    "voice-stop04": {
+      "ok": true,
+      "dispatched": 2,
+      "trusted": 2,
+      "dispatches_after_onset": 0,
+      "dispatches_after_activity": 0,
+      "replies_after_onset": 1,
+      "replies_after_activity": 0,
+      "recognized_stop": true,
+      "second_dispatch_to_onset_ms": 12.804,
+      "onset_to_first_packet_ms": 20.647,
+      "onset_to_activity_ms": 57.689,
+      "activity_to_interrupt_return_ms": 0.234,
+      "activity_to_cancelled_ms": 39.317,
+      "onset_to_cancelled_ms": 97.006,
+      "onset_to_recognized_stop_ms": 532.457
+    },
+    "voice-stop05": {
+      "ok": true,
+      "dispatched": 2,
+      "trusted": 2,
+      "dispatches_after_onset": 0,
+      "dispatches_after_activity": 0,
+      "replies_after_onset": 1,
+      "replies_after_activity": 0,
+      "recognized_stop": true,
+      "second_dispatch_to_onset_ms": 10.134,
+      "onset_to_first_packet_ms": 20.842,
+      "onset_to_activity_ms": 60.536,
+      "activity_to_interrupt_return_ms": 0.303,
+      "activity_to_cancelled_ms": 37.308,
+      "onset_to_cancelled_ms": 97.845,
+      "onset_to_recognized_stop_ms": 534.538
+    }
+  }
+}
