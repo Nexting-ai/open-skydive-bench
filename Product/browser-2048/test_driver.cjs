@@ -2,7 +2,7 @@
 
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const {boardFromPixels, fresh, changedBoard, validate} = require('./driver.cjs');
+const {Driver, boardFromPixels, fresh, changedBoard, validate} = require('./driver.cjs');
 
 test('key command may dispatch one arrow only', () => {
   for (const key of ['up','down','left','right']) {
@@ -13,11 +13,14 @@ test('key command may dispatch one arrow only', () => {
   }
   for (const cmd of [{op:'key', key:'up', count:2}, {op:'start', headless:false},
                      {op:'start', url:'https://example.com/'}, {op:'start',fast:'true'},
-                     {op:'frame',selector:'input'}, {}, {op:'toString'}, null]) {
+                     {op:'frame',selector:'input'}, {op:'frame',visualOnly:1},
+                     {op:'start',visualOnly:true}, {op:'key',key:'up',visualOnly:true},
+                     {}, {op:'toString'}, null]) {
     assert.equal(validate(cmd), false);
   }
   assert.equal(validate({op:'start',fast:true}), true);
   assert.equal(validate({op:'frame'}), true);
+  assert.equal(validate({op:'frame',visualOnly:true}), true);
 });
 
 test('reject unidentified, incomplete and corrupt samples', () => {
@@ -47,16 +50,49 @@ test('only a fresh two-tile board passes initial validation', () => {
   assert.equal(fresh({board:boardFromPixels(pixels),score:0}), false);
 });
 
+test('visual frames wait for pixels and score, preserving unknown colors without guessing', async () => {
+  const rgb = [[250,180,99], ...Array(15).fill([189,172,151])];
+  const driver = new Driver();
+  let reads = 0;
+  driver.probe = {evaluate: (fn, flag) => fn({
+    snapshot(visualOnly) {
+      assert.equal(visualOnly, true);
+      reads++;
+      return {rgb, score:reads < 3 ? 124 : 128, samePixels:reads !== 2};
+    },
+  }, flag)};
+  driver.jpeg = () => 'test-frame';
+  const frame = await driver.request({op:'frame', visualOnly:true});
+  assert.equal(reads, 4);
+  assert.equal(frame.jpeg, 'test-frame');
+  assert.equal(frame.score, 128);
+  assert.equal(frame.board, null);
+  assert.deepEqual(frame.boardRGB, rgb);
+  assert.equal(frame.boardHash, '993e323d508ff0ee49fe21a1329fe0a626e5e91827992c352f731925990b429d');
+});
+
+test('strict mode still rejects unknown colors and visual mode still rejects corrupt observations', async () => {
+  const rgb = [[250,180,99], ...Array(15).fill([189,172,151])];
+  const driver = new Driver();
+  driver.jpeg = () => assert.fail('unexpected frame');
+  for (const [visualOnly, pixels, score, samePixels] of [
+    [false,rgb,128,true], [true,rgb.slice(1),128,true], [true,rgb,-1,true], [true,rgb,128,false],
+  ]) {
+    driver.probe = {evaluate: () => ({rgb:pixels,score,samePixels})};
+    await assert.rejects(driver.request({op:'frame', visualOnly}), /unrecognized or unsettled/);
+  }
+});
+
 test('live isolated browser receives trusted keys and returns a settled board',
      {skip:process.env.RUN_2048_BROWSER_SMOKE !== '1', timeout:95000}, () => {
   const {spawnSync} = require('node:child_process');
   const steps = [
     {op:'start', fast:true}, {op:'frame'},
     {op:'key', key:'left', jpeg:true}, {op:'key', key:'down', jpeg:true},
-    {op:'key', key:'right', jpeg:true}, {op:'frame'}, {op:'close'},
+    {op:'key', key:'right', jpeg:true}, {op:'frame'}, {op:'frame', visualOnly:true}, {op:'close'},
   ];
   const call = spawnSync(process.execPath, [require.resolve('./driver.cjs')], {
-    timeout:90000, encoding:'utf8', input:steps.map(c => JSON.stringify(c)).join('\n')+'\n',
+    timeout:90000, encoding:'utf8', maxBuffer:4*1024*1024, input:steps.map(c => JSON.stringify(c)).join('\n')+'\n',
   });
   assert.equal(call.status, 0, call.stderr);
   const rows = call.stdout.trim().split('\n').map(line => JSON.parse(line));
@@ -85,4 +121,9 @@ test('live isolated browser receives trusted keys and returns a settled board',
   }
   assert.ok(changedBoard(rows[0].board, rows[5].board));
   assert.ok(Number.isSafeInteger(rows[5].score) && rows[5].score >= 0);
+  assert.deepEqual(rows[6].board, rows[5].board);
+  assert.equal(rows[6].score, rows[5].score);
+  assert.deepEqual(boardFromPixels(rows[6].boardRGB), rows[5].board);
+  const hash = require('node:crypto').createHash('sha256').update(Buffer.from(rows[6].boardRGB.flat()));
+  assert.equal(rows[6].boardHash, hash.digest('hex'));
 });

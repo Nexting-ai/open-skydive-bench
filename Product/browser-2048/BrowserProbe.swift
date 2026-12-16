@@ -3,13 +3,13 @@ import AssistantCore
 import AVFoundation
 import QuartzCore
 
-private typealias Record = [String: Any]
-private let root = URL(fileURLWithPath: CommandLine.arguments[0]).standardizedFileURL.deletingLastPathComponent()
+typealias Record = [String: Any]
+let root = URL(fileURLWithPath: CommandLine.arguments[0]).standardizedFileURL.deletingLastPathComponent()
 
 private let prepared = FileManager.default.fileExists(atPath: root.appendingPathComponent("prepared").path)
 private let frameURL = root.appendingPathComponent("prepared-frame.json")
 
-private func event(_ name: String, _ values: Record = [:], log: String = "bridge") throws {
+func event(_ name: String, _ values: Record = [:], log: String = "bridge") throws {
     var row = values
     row["event"] = name
     row["at"] = CACurrentMediaTime()
@@ -21,7 +21,7 @@ private func event(_ name: String, _ values: Record = [:], log: String = "bridge
 
 /// Only a child-owned headless browser. No desktop, clipboard, user profile,
 /// application launch or system event injection is available to these tools.
-@MainActor private final class Browser: LiveDevice {
+@MainActor final class Browser: LiveDevice {
     let child = Process(), input = Pipe(), output = Pipe()
     lazy var loop = LiveLoop(device: self)
     lazy var access = AgentAccess(loop: loop)
@@ -127,38 +127,46 @@ private func event(_ name: String, _ values: Record = [:], log: String = "bridge
         let n = try await access.navigate(id: ticket, plan: plan, validate: { [self] in
             guard !closed, child.isRunning else { throw CancellationError() }
         }, send: { [self] key, _, check in
-            try check()
-            try event("dispatch", ["key":key.rawValue])
-            let tick = ContinuousClock.now
-            let command: Record = ["op":"key","key":key.rawValue,"jpeg":true]
-            let result: Record
-            dispatched += 1
-            if replayingStop {
-                // Replay feeds 20 ms packets on the main actor. A synchronous
-                // wait for the browser reply would pause those packets.
-                try send(command)
-                let reader = output.fileHandleForReading
-                let data = try await Task.detached { try Self.receive(reader) }.value
-                result = try decode(data)
-            } else {
-                result = try call(command)
-            }
-            guard result["trusted"] as? Bool == true, result["key"] as? String == key.rawValue else { throw CancellationError() }
-            try event("keydown", result.filter { ["key","trusted","elapsed_ms","browser_key_ms","browser_effect_ms","dispatch_ms","effect_ms","changed"].contains($0.key) })
-            try ingest(result)
-            issued += 1
-            if issued == stopAt {
-                try event("takeover")
-                loop.userTookOver()
-            }
-            return tick
+            try await keyPair(key, check: check)
         })
         try event("sent", ["count":n])
         return try observation()
     }
+    func keyPair(_ key: NavigationPlan.Key, check: @MainActor () throws -> Void) async throws -> ContinuousClock.Instant {
+        try check()
+        try event("dispatch", ["key":key.rawValue])
+        let tick = ContinuousClock.now
+        let command: Record = ["op":"key","key":key.rawValue,"jpeg":true]
+        let result: Record
+        dispatched += 1
+        if interruptTrial && !waitInterruption && dispatched == 8 {
+            try Data().write(to: triggerURL, options: .withoutOverwriting)
+        }
+        if replayingStop {
+            // Replay feeds 20 ms packets on the main actor. A synchronous
+            // wait for the browser reply would pause those packets.
+            try send(command)
+            let reader = output.fileHandleForReading
+            let data = try await Task.detached { try Self.receive(reader) }.value
+            result = try decode(data)
+        } else {
+            result = try call(command)
+        }
+        guard result["trusted"] as? Bool == true, result["key"] as? String == key.rawValue else { throw CancellationError() }
+        try event("keydown", result.filter { ["key","trusted","elapsed_ms","browser_key_ms","browser_effect_ms","dispatch_ms","effect_ms","changed"].contains($0.key) })
+        try ingest(result)
+        issued += 1
+        if issued == stopAt {
+            try event("takeover")
+            loop.userTookOver()
+        }
+        return tick
+    }
     func serve() async throws {
-        defer { close() }
-        while let line = readLine() {
+        let timed = minuteMode ? Minute(browser: self) : nil
+        defer { timed?.cancel(); close() }
+        // While awaiting an MCP request the previous group may still be moving.
+        while let line = await Task.detached(operation: { readLine() }).value {
             guard let message = try JSONSerialization.jsonObject(with: Data(line.utf8)) as? Record,
                   let method = message["method"] as? String, let id = message["id"] else { continue }
             let params = message["params"] as? Record ?? [:]
@@ -175,7 +183,7 @@ private func event(_ name: String, _ values: Record = [:], log: String = "bridge
                    var schema = tools[i]["inputSchema"] as? Record, var fields = schema["properties"] as? Record {
                     fields = fields.filter { ["frame_id","action","keys"].contains($0.key) }
                     fields["action"] = ["type":"string","enum":["navigate"]] as Record
-                    fields["keys"] = ["type":"array","minItems":prepared ? 6 : 1,"maxItems":serial ? 1 : 6,
+                    fields["keys"] = ["type":"array","minItems":prepared || minuteMode ? 6 : 1,"maxItems":serial ? 1 : 6,
                                       "items":["type":"string","enum":["left","right","up","down"]] as Record] as Record
                     schema["properties"] = fields
                     schema["required"] = ["action","frame_id","keys"]
@@ -192,19 +200,24 @@ private func event(_ name: String, _ values: Record = [:], log: String = "bridge
                         throw CancellationError()
                     }
                     try event(name)
-                    switch name {
-                    case "opensky_start":
-                        guard (params["arguments"] as? Record)?["mode"] as? String == "control" else { throw CancellationError() }
-                        try launch()
-                        result = try observation()
-                    case "opensky_observe": result = try observation()
-                    case "opensky_act": result = try await act(params["arguments"] as? Record ?? [:])
-                    case "opensky_stop":
-                        close()
-                        result = ["content":[["type":"text","text":"stopped"]]]
-                    default: result = ["content":[["type":"text","text":"Isolated browser only"]]]
+                    if let timed {
+                        result = try await timed.call(name, params["arguments"] as? Record ?? [:])
+                    } else {
+                        switch name {
+                        case "opensky_start":
+                            guard (params["arguments"] as? Record)?["mode"] as? String == "control" else { throw CancellationError() }
+                            try launch()
+                            result = try observation()
+                        case "opensky_observe": result = try observation()
+                        case "opensky_act": result = try await act(params["arguments"] as? Record ?? [:])
+                        case "opensky_stop":
+                            close()
+                            result = ["content":[["type":"text","text":"stopped"]]]
+                        default: result = ["content":[["type":"text","text":"Isolated browser only"]]]
+                        }
                     }
                 } catch {
+                    timed?.cancel()
                     try event("rejected")
                     close()
                     result = ["isError":true, "content":[["type":"text","text":"Headless request rejected. Stop."]]]
@@ -368,17 +381,36 @@ private func event(_ name: String, _ values: Record = [:], log: String = "bridge
             }
             try event("preparedReady", log:"voice")
         }
-        let clips = try ["silence","speech"].map { try AVAudioFile(forReading:root.appendingPathComponent($0+".wav")) }
+        let files = ["silence", "speech"] + (interruptTrial ? ["onset", "stop"] : [])
+        let clips = try files.map { try AVAudioFile(forReading:root.appendingPathComponent($0+".wav")) }
+        var playingStop = false, braked = false, stopped = false
         var sent = false, ended = false, invalid = false
         try await Dictation.replay(files:clips, language:"zh-CN", advance:{ i in
             guard talk.active, !talk.desktopAllowed, talk.owner == owner, !invalid else { throw AssistantError("Lost isolated session " + failure) }
             if i == 0 { return true }
             if !ended { try event("audioEnd", log:"voice"); ended = true }
-            return sent
-        }, onActivity:{ talk.voiceActivity() }, onSpeechBegan:{ talk.speechBegan() },
+            guard interruptTrial else { return sent }
+            if i == 2 { try event("firstPacket", log:"voice"); return true }
+            if i == 3 { return true }
+            guard sent else { return false }
+            guard talk.inFlight else { throw AssistantError("Turn ended before the interruption") }
+            guard FileManager.default.fileExists(atPath: triggerURL.path) else { return false }
+            try event("stopAudioStart", log:"voice")
+            playingStop = true
+            return true
+        }, onActivity:{
+            if playingStop && !braked {
+                do {
+                    try event("activity", log:"voice")
+                    try Data().write(to: brakeURL, options: .withoutOverwriting)
+                    braked = true
+                } catch { invalid = true }
+            }
+            talk.voiceActivity()
+        }, onSpeechBegan:{ talk.speechBegan() },
            onChange:{ talk.change($0) }, onStable:{ text in
             guard !sent, ended, !talk.desktopAllowed, QuickLaunch.spoken(text) == nil, SessionAction(text) == nil,
-                  text.contains("六") || text.contains("6") else { invalid = true; return }
+                  (minuteMode ? text.contains("分钟") : text.contains("六") || text.contains("6")) else { invalid = true; return }
             do { try event("final", ["text":text], log:"voice") } catch { invalid = true; return }
             let mode = FileManager.default.fileExists(atPath:root.appendingPathComponent("single").path)
                 ? "对照限制，每次只发一个方向键，再看下一幅图。"
@@ -386,9 +418,24 @@ private func event(_ name: String, _ values: Record = [:], log: String = "bridge
             let request = prepared
                 ? "仅使用 OpenSkydive 隔离的后台浏览器。网页已打开，根据附图和 frame_id 直接调用一次 opensky_act，action 为 navigate，keys 传六个方向键，完成后调用 opensky_stop。"
                 : "仅使用 OpenSkydive 隔离的后台浏览器，打开的网页就是目标。先调用 opensky_start，mode 为 control，依据游戏截图用 navigate 操作，完成后停止。"+mode
-            talk.stable(request+text, clip:nil, final:true)
+            let prompt = (minuteMode ? minutePrompt : request) + text
+            guard VoiceReceiver.valid(prompt) else { invalid = true; return }
+            talk.stable(prompt, clip:nil, final:true)
             sent = true
-        }, onStop:{ invalid = true })
+        }, onStop:{
+            guard playingStop && braked else { invalid = true; return }
+            do { try event("recognizedStop", log:"voice"); stopped = true } catch { invalid = true }
+        })
+        if interruptTrial {
+            guard !invalid, stopped, talk.owner == owner, !talk.desktopAllowed else {
+                throw AssistantError("Missing spoken stop")
+            }
+            // Observe without tearing down the client. For the between-group
+            // probe allow time for a late model request to reach the bridge.
+            try await Task.sleep(for: .seconds(waitInterruption ? 10 : 1))
+            try event("complete", ["active":talk.active, "inFlight":talk.inFlight], log:"voice")
+            return
+        }
         let end = ContinuousClock.now + .seconds(125)
         while talk.active && talk.inFlight && ContinuousClock.now < end { try await Task.sleep(for:.milliseconds(20)) }
         guard sent, !invalid, !prepared || attached, talk.active, talk.ready, talk.owner == owner, !talk.desktopAllowed,

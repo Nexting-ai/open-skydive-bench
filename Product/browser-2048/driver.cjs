@@ -2,6 +2,7 @@
 
 // Observe only the displayed score, painted canvas and browser keyboard events.
 // No game source, storage, network responses or private application state.
+const { createHash, randomUUID } = require('node:crypto');
 const { performance } = require('node:perf_hooks');
 const { createInterface } = require('node:readline');
 const { setTimeout: sleep } = require('node:timers/promises');
@@ -18,12 +19,16 @@ const palette = [
   [8, 242, 177, 119], [16, 246, 147, 97], [32, 247, 126, 98], [64, 247, 99, 65],
 ];
 
+function validPixels(rgb) {
+  return Array.isArray(rgb) && rgb.length === 16 && rgb.every(color =>
+    Array.isArray(color) && color.length === 3 &&
+    color.every(c => Number.isInteger(c) && c >= 0 && c <= 255));
+}
+
 function boardFromPixels(rgb) {
-  if (!Array.isArray(rgb) || rgb.length !== 16) return null;
+  if (!validPixels(rgb)) return null;
   const board = [[], [], [], []];
   for (const [i, color] of rgb.entries()) {
-    if (!Array.isArray(color) || color.length !== 3 ||
-        !color.every(c => Number.isInteger(c) && c >= 0 && c <= 255)) return null;
     const match = palette.find(entry => color.every((v, k) => Math.abs(entry[k+1] - v) <= 4));
     if (!match) return null;
     board[Math.floor(i/4)].push(match[0]);
@@ -42,11 +47,11 @@ function changedBoard(before, after) {
 
 function validate(command) {
   if (!command || typeof command !== 'object' || Array.isArray(command)) return false;
-  const fields = {start:['fast'], frame:[], key:['key','jpeg'], close:[]};
+  const fields = {start:['fast'], frame:['visualOnly'], key:['key','jpeg'], close:[]};
   return typeof command.op === 'string' && Object.hasOwn(fields, command.op) &&
     Object.keys(command).every(k => k === 'op' || fields[command.op].includes(k)) &&
     (command.op !== 'key' || KEYS.has(command.key)) &&
-    ['fast','jpeg'].every(k => !Object.hasOwn(command, k) || typeof command[k] === 'boolean');
+    ['fast','jpeg','visualOnly'].every(k => !Object.hasOwn(command, k) || typeof command[k] === 'boolean');
 }
 
 // This runs on the page. The observer holds no references to game internals.
@@ -72,8 +77,11 @@ function meter(setObserver) {
     return Number(value[1].replaceAll(',', ''));
   }
 
-  function snapshot() {
+  let lastCrop;
+  function snapshot(visualOnly) {
     check();
+    // Do not accumulate translucent shadows from previous observations.
+    raw.clearRect(0, 0, 576, 576);
     raw.drawImage(surface, 0, 0);
     const pixels = raw.getImageData(0, 0, 576, 576).data;
     const rgb = Array.from({length:16}, (_, i) => {
@@ -82,7 +90,22 @@ function meter(setObserver) {
       const offset = 4 * (y*576 + x);
       return Array.from(pixels.subarray(offset, offset+3));
     });
-    return {rgb, score:score()};
+    const sample = {rgb, score:score()};
+    if (visualOnly) {
+      // Require the rendered digits and tile interiors to settle, not just
+      // the nominal colors. Keep the full pixel comparison inside the page.
+      const crop = new Uint32Array(raw.getImageData(40, 48, 480, 480).data.buffer);
+      sample.samePixels = !!lastCrop;
+      if (lastCrop) {
+        for (let i = 0; i < crop.length; i++) {
+          if (crop[i] !== lastCrop[i]) { sample.samePixels = false; break; }
+        }
+      }
+      lastCrop = crop;
+    } else {
+      lastCrop = undefined;
+    }
+    return sample;
   }
 
   function pixels() {
@@ -154,7 +177,7 @@ class Driver {
     page.on('popup', popup => popup.close().catch(() => {}));
     // Install a passive listener first. The site consumes its keydown events
     // before late listeners can see them. Only the requested arrow is measured.
-    const hook = require('node:crypto').randomUUID();
+    const hook = randomUUID();
     await page.addInitScript(token => {
       if (window !== top || location.origin !== 'https://play2048.co') return;
       let observe;
@@ -183,18 +206,26 @@ class Driver {
     return {url:URL, browser:this.browser.version(), fast:this.fast, ...state};
   }
 
-  async settled() {
+  async settled(visualOnly = false) {
     // Keep settled state checks outside the early feedback measurement.
     if (this.lastKey) await sleep(Math.max(0, 245 - (performance.now() - this.lastKey)));
     let previous;
     for (let i = 0; i < 10; i++) {
-      const {rgb, score} = await this.probe.evaluate(m => m.snapshot());
+      const {rgb, score, samePixels} = await this.probe.evaluate((m, visual) => m.snapshot(visual), visualOnly);
       const board = boardFromPixels(rgb);
-      if (board && Number.isSafeInteger(score) && score >= 0 &&
-          previous?.score === score && !changedBoard(previous.board, board)) {
-        return {board, score};
+      if (visualOnly && validPixels(rgb) && Number.isSafeInteger(score) && score >= 0) {
+        const boardHash = createHash('sha256').update(Buffer.from(rgb.flat())).digest('hex');
+        if (samePixels && previous?.score === score && previous.boardHash === boardHash) {
+          return {board, score, boardHash, boardRGB:rgb};
+        }
+        previous = {score, boardHash};
+      } else {
+        if (board && Number.isSafeInteger(score) && score >= 0 &&
+            previous?.score === score && !changedBoard(previous.board, board)) {
+          return {board, score};
+        }
+        previous = board ? {board, score} : null;
       }
-      previous = board ? {board, score} : null;
       await sleep(32);
     }
     throw Error('unrecognized or unsettled board');
@@ -239,7 +270,7 @@ class Driver {
     if (command.op === 'close') return {};
     if (!this.probe) throw Error('start required');
     if (command.op === 'key') return this.key(command);
-    const state = await this.settled();
+    const state = await this.settled(command.visualOnly);
     return {...state, jpeg:await this.jpeg()};
   }
 
@@ -270,5 +301,5 @@ async function run() {
   }
 }
 
-module.exports = {boardFromPixels, changedBoard, fresh, validate};
+module.exports = {Driver, boardFromPixels, changedBoard, fresh, validate};
 if (require.main === module) run().catch(() => { process.exitCode = 1; });

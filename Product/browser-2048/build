@@ -4,7 +4,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 cd "${OPENSKY_SOURCE:?}"
 export TMPDIR="${OPENSKY_BENCH_ROOT:?}"
 build=(swift)
-if command -v nexting-swift >/dev/null; then build=(nexting-swift sky-nav); fi
+if command -v nexting-swift >/dev/null; then build=(nexting-swift "${OPENSKY_BUILD_TASK:-sky-nav}"); fi
 "${build[@]}" build -c release --target AssistantCore
 bin="$("${build[@]}" build -c release --show-bin-path)"
 sources=()
@@ -13,4 +13,4 @@ for f in Sources/OpenSkydive/*.swift; do
 done
 objects=("$bin"/AssistantCore.build/*.o)
 if [[ -f "$bin/AssistantCore.o" ]]; then objects=("$bin/AssistantCore.o"); fi
-swiftc -swift-version 6 -parse-as-library -I "$bin" -I "$bin/Modules" "${objects[@]}" "${sources[@]}" "$here/BrowserProbe.swift" -o "$TMPDIR/BrowserProbe"
+swiftc -swift-version 6 -parse-as-library -I "$bin" -I "$bin/Modules" "${objects[@]}" "${sources[@]}" "$here/BrowserProbe.swift" "$here/Minute.swift" -o "$TMPDIR/BrowserProbe"
