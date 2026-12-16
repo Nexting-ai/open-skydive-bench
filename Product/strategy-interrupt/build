@@ -1,0 +1,22 @@
+#!/bin/bash
+# Compile only a disposable, windowless test entry. Keep the production adapters intact.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+cd "${OPENSKY_SOURCE:?Set OPENSKY_SOURCE to the product checkout}"
+root="$(mktemp -d "${OPENSKY_BENCH_ROOT:?Set OPENSKY_BENCH_ROOT to a private work directory}/strategy-interrupt.XXXXXXXX")"
+mkdir "$root/suite"
+cp -R Package.swift Sources Tests "$root/suite/"
+cp "$here/../virtual-board" "$root/"
+cp "$here/Probe.swift" "$root/suite/Sources/OpenSkydive/Entry.swift"
+cp "$here/../PolicyBoard.swift" "$here/../WarmGate.swift" "$root/suite/Sources/OpenSkydive/"
+cd "$root/suite"
+shasum -a 256 Package.swift Sources/*/*.swift ../virtual-board > "$root/sources.sha256"
+build=(swift)
+if command -v nexting-swift >/dev/null; then build=(nexting-swift sky-strategy-interrupt); fi
+"${build[@]}" build -j 4 -c release --product OpenSkydive -Xswiftc -DWARM_GATE >"$root/build.log" 2>&1 || {
+    grep -m10 'error:' "$root/build.log" >&2
+    exit 1
+}
+bin="$("${build[@]}" build -c release --show-bin-path)"
+cp "$bin/OpenSkydive" "$root/StrategyInterrupt"
+echo "$root/StrategyInterrupt"

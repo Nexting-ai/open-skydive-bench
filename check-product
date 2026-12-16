@@ -61,6 +61,9 @@ targets=()
 if [[ $mode == pause-probe ]]; then targets=(--product BenchProbe); fi
 if [[ $mode == build-warm ]]; then
     targets=(--product BenchProbe -Xswiftc -DWARM_BENCH)
+    if [[ -f Sources/AssistantCore/VoiceStrategy.swift ]] && grep -q 'onFastBrake:' Sources/OpenSkydive/Dictation.swift; then
+        targets+=(-Xswiftc -DVOICE_STRATEGY)
+    fi
     if [[ -f Sources/AssistantCore/DesktopJobs.swift ]] && grep -q 'func enqueueChecked' Sources/AssistantCore/AgentAccess.swift; then
         targets+=(-Xswiftc -DVERIFIED_JOBS)
     fi

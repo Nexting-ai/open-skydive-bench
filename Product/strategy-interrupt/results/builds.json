@@ -1,0 +1,129 @@
+{
+  "platform": "macOS 27.0.1 arm64",
+  "configuration": "release",
+  "board_sha256": "f2493e11257d204c62828b2ac223ef30bd01c091f3672e12b49227e8de4ff764",
+  "product_base": "2406c871fe17def39b4a85e64a6daa67b7148f05",
+  "bench_base": "97083ed7a445d783117d75bb110b243518d397ef",
+  "color": {
+    "probe_sha256": "3b24ae4dc9d027b94784ae0f9d31b1b45371eba04f0e8918897d9d7049bb3237",
+    "sources_sha256": "f05b626ac868ad80abecedea0bffa69c1a7e847b6001e5b4a09ad7da617ec227",
+    "build_script_sha256": "028e50121b558ef34710a44381aee047aee759f784502dfa34a540d88c690644",
+    "inputs": {
+      "Sources/AssistantCore/AgentAccess.swift": "51ba2c18ea0b964985d09fc3b2e6954311e439c2b044b3369e55f955b807728e",
+      "Sources/AssistantCore/CodexVoice.swift": "9cc41c1b43ab2fc9c2a2939ba077c103047776222d8ed3b0af8cd3c3388c13d0",
+      "Sources/AssistantCore/LiveLoop.swift": "2a9a059a64c915316f8a8f95da6a982996a9cfefa3227e98d5f1502f75fd8d13",
+      "Sources/AssistantCore/VoiceActivity.swift": "cc5ab65af11fabc1520fa4ef3b1985b344e34c64e1ceb4f1d1195bc5bcd7fa3c",
+      "Sources/AssistantCore/VoiceBindings.swift": "cc07b32d887332b0acceca9149b1511f44957adb2c69a0da1401cb3d0c2a9782",
+      "Sources/AssistantCore/VoicePreparation.swift": "6ab733c8f7d08c8ed9288ad1a95ad3bd39b89ce07f864bf5f954a7f86fd1230b",
+      "Sources/AssistantCore/VoiceStrategy.swift": "bdf25bf18cb06f1512d57253a43cc0a5b7306ec28c1428aac2740df25198189b",
+      "Sources/BenchProbe/AgentTerminal.swift": "4a6e3a1dbb4b202149dc5f012945e5a26feca2431000a30b0754bbd9f4d7474c",
+      "Sources/BenchProbe/AgentVoice.swift": "312a712f999b41f7150283e62e7c64b831ef80d3b180bd42af44cb182a5e930c",
+      "Sources/BenchProbe/Dictation.swift": "cff5fb0a23d706354a258c2e6a209ac179d254468ea159fd2d7bcc66cf6ce374",
+      "Sources/BenchProbe/LiveAgent.swift": "bad5a52d9471ff2477f49303311e5d7c229a64585db4a1a6110c6e133f270e29",
+      "Sources/BenchProbe/PolicyBoard.swift": "1ff9029230344dc62e8a71541dcc371ef1faddba0927cbb46212538ffa11ff59",
+      "Sources/BenchProbe/SessionReplay.swift": "37d8e89e6de3ddd23a5c18d88af5f020f2c9113c388e5994e2d7c6007dde3b62",
+      "Sources/BenchProbe/VoiceAgent.swift": "77df87a48c8594d2e046aeadfb06de3505acc54eca8c6491124ef92dfc84d5f5",
+      "Sources/BenchProbe/WarmGate.swift": "1801c7bf568658c4c437de4323124b05ad7d34830be9a85ba1b2b1a96a05ae32",
+      "Sources/OpenSkydive/AgentTerminal.swift": "4a6e3a1dbb4b202149dc5f012945e5a26feca2431000a30b0754bbd9f4d7474c",
+      "Sources/OpenSkydive/AgentVoice.swift": "312a712f999b41f7150283e62e7c64b831ef80d3b180bd42af44cb182a5e930c",
+      "Sources/OpenSkydive/Dictation.swift": "cff5fb0a23d706354a258c2e6a209ac179d254468ea159fd2d7bcc66cf6ce374",
+      "Sources/OpenSkydive/Entry.swift": "8f8d6762fce0e45c9664b2704bbf43363b09d62d327b5cea266d41595dea4003",
+      "Sources/OpenSkydive/VoiceAgent.swift": "cd35de5207bc2d61b93644d2bfc065a0d625c1b7f3f457fbe167036b92036443",
+      "checks/LiveAgent.swift": "e40e4994fb567123525c62d7a642a881d16af867fb78727943089a5b39273ac6",
+      "checks/PolicyBoard.swift": "1ff9029230344dc62e8a71541dcc371ef1faddba0927cbb46212538ffa11ff59",
+      "checks/SessionReplay.swift": "a54b7fb543e2fcd877282c1d8297200e31c961cb03cb55ee350aee87204980d0",
+      "checks/WarmGate.swift": "1801c7bf568658c4c437de4323124b05ad7d34830be9a85ba1b2b1a96a05ae32"
+    }
+  },
+  "early": {
+    "probe_sha256": "1bc069ba73122f14373a61fcb62bf17abc6f9cbb2c7a863dd2be8140a00d0d36",
+    "sources_sha256": "137de9248a06d1c9837bc415ebb073346ed997049fedb767d5a0b3027239778b",
+    "inputs": {
+      "Sources/AssistantCore/AgentAccess.swift": "51ba2c18ea0b964985d09fc3b2e6954311e439c2b044b3369e55f955b807728e",
+      "Sources/AssistantCore/CodexVoice.swift": "9cc41c1b43ab2fc9c2a2939ba077c103047776222d8ed3b0af8cd3c3388c13d0",
+      "Sources/AssistantCore/LiveLoop.swift": "2a9a059a64c915316f8a8f95da6a982996a9cfefa3227e98d5f1502f75fd8d13",
+      "Sources/AssistantCore/VoiceActivity.swift": "65842f38f2dcbab8047507c7f74901e9337166deae29882b7cd105eb2422036d",
+      "Sources/AssistantCore/VoiceBindings.swift": "cc07b32d887332b0acceca9149b1511f44957adb2c69a0da1401cb3d0c2a9782",
+      "Sources/AssistantCore/VoicePreparation.swift": "6ab733c8f7d08c8ed9288ad1a95ad3bd39b89ce07f864bf5f954a7f86fd1230b",
+      "Sources/AssistantCore/VoiceStrategy.swift": "bdf25bf18cb06f1512d57253a43cc0a5b7306ec28c1428aac2740df25198189b",
+      "Sources/OpenSkydive/AgentTerminal.swift": "4a6e3a1dbb4b202149dc5f012945e5a26feca2431000a30b0754bbd9f4d7474c",
+      "Sources/OpenSkydive/AgentVoice.swift": "312a712f999b41f7150283e62e7c64b831ef80d3b180bd42af44cb182a5e930c",
+      "Sources/OpenSkydive/Dictation.swift": "7381c02fa0ff847d5f4d71719e14ff0f65834c1f9d6e0af3e6013cb8fcec056d",
+      "Sources/OpenSkydive/Entry.swift": "d51b89aea68a1ce99afebfb2cc4764a05dc72167e513970997e1d7c079a1e9ed",
+      "Sources/OpenSkydive/PolicyBoard.swift": "1ff9029230344dc62e8a71541dcc371ef1faddba0927cbb46212538ffa11ff59",
+      "Sources/OpenSkydive/VoiceAgent.swift": "ab2cd85a362b02911fb449c10fe649f9175d32903f348b219e5e3dc219afa896",
+      "Sources/OpenSkydive/WarmGate.swift": "1801c7bf568658c4c437de4323124b05ad7d34830be9a85ba1b2b1a96a05ae32"
+    }
+  },
+  "before": {
+    "probe_sha256": "368549b98e42e1a86ea6163b6be2e935814ee4744355cede6ec6344a965b8bba",
+    "sources_sha256": "0c19a4081c38790e0602581754ca88f1c918abf20ea236a00fb08ca6d08ee4c9",
+    "inputs": {
+      "Sources/AssistantCore/AgentAccess.swift": "51ba2c18ea0b964985d09fc3b2e6954311e439c2b044b3369e55f955b807728e",
+      "Sources/AssistantCore/CodexVoice.swift": "9cc41c1b43ab2fc9c2a2939ba077c103047776222d8ed3b0af8cd3c3388c13d0",
+      "Sources/AssistantCore/LiveLoop.swift": "2a9a059a64c915316f8a8f95da6a982996a9cfefa3227e98d5f1502f75fd8d13",
+      "Sources/AssistantCore/VoiceActivity.swift": "72313c040a84cde5e17f9f61747c8ee8c36d3fda82e6b199b78b318015a833d0",
+      "Sources/AssistantCore/VoiceBindings.swift": "cc07b32d887332b0acceca9149b1511f44957adb2c69a0da1401cb3d0c2a9782",
+      "Sources/AssistantCore/VoicePreparation.swift": "6ab733c8f7d08c8ed9288ad1a95ad3bd39b89ce07f864bf5f954a7f86fd1230b",
+      "Sources/AssistantCore/VoiceStrategy.swift": "bdf25bf18cb06f1512d57253a43cc0a5b7306ec28c1428aac2740df25198189b",
+      "Sources/OpenSkydive/AgentTerminal.swift": "4a6e3a1dbb4b202149dc5f012945e5a26feca2431000a30b0754bbd9f4d7474c",
+      "Sources/OpenSkydive/AgentVoice.swift": "312a712f999b41f7150283e62e7c64b831ef80d3b180bd42af44cb182a5e930c",
+      "Sources/OpenSkydive/Dictation.swift": "47ff92431d804819adc89deb7e90dc365594516ccaeae802eee9c1d8ecf3a9f6",
+      "Sources/OpenSkydive/Entry.swift": "476c812e89865cb932212bb552ce39ac79e9256bcb0ca4667f44cbb0f829c5d4",
+      "Sources/OpenSkydive/PolicyBoard.swift": "1ff9029230344dc62e8a71541dcc371ef1faddba0927cbb46212538ffa11ff59",
+      "Sources/OpenSkydive/VoiceAgent.swift": "cd35de5207bc2d61b93644d2bfc065a0d625c1b7f3f457fbe167036b92036443",
+      "Sources/OpenSkydive/WarmGate.swift": "1801c7bf568658c4c437de4323124b05ad7d34830be9a85ba1b2b1a96a05ae32"
+    }
+  },
+  "strategy": {
+    "probe_sha256": "6405c81a55a736a7eb155d518ac736f60d90947079942e54ba633071631a588d",
+    "sources_sha256": "644d6ddfcec3ad6eb70dd22a3655a24f069ddbca23325ede08e1933cb330c10b",
+    "clips": {
+      "silence": {
+        "sha256": "e5ea01a23fcb85fd8e608c5c672ea5c22dfab6b0e581d782242f478e4b1c5900",
+        "samples": 24000
+      },
+      "pause100": {
+        "sha256": "58a2f64e4937368f19c47cca70b3f448914fffbb29b10e81ccaf04a99ba7eff4",
+        "samples": 2400
+      },
+      "pause250": {
+        "sha256": "9623afc24a77f9112c0fe5fbece3f9eac2f9a67b504a1d5918149c3974dff188",
+        "samples": 6000
+      },
+      "pause400": {
+        "sha256": "1db727c24ae443e4bc23386b2a893b6c17f222c2499d9f98c87108e29734d35a",
+        "samples": 9600
+      },
+      "daily": {
+        "sha256": "a7619732dd49e06b14eae220875a238d45d8825306505bb4c8cabd1d2a81e473",
+        "samples": 21435
+      },
+      "monthly": {
+        "sha256": "0aad766a01d73c2e2ba39a28de648440e2bc9dcf8fb2f41b21cd53d1da59b53e",
+        "samples": 21798
+      },
+      "revision": {
+        "sha256": "f9bee3f295e45d6fbc462b43f2c174aee81de882809e2fab8753230967bb41f0",
+        "samples": 40284
+      }
+    },
+    "build_script_sha256": "9e3f9b253c2fc9b28ec0e3d96d26d60f11060d29950b4e21f23e8b1eb0f7b72b",
+    "inputs": {
+      "Sources/AssistantCore/AgentAccess.swift": "51ba2c18ea0b964985d09fc3b2e6954311e439c2b044b3369e55f955b807728e",
+      "Sources/AssistantCore/CodexVoice.swift": "9cc41c1b43ab2fc9c2a2939ba077c103047776222d8ed3b0af8cd3c3388c13d0",
+      "Sources/AssistantCore/LiveLoop.swift": "2a9a059a64c915316f8a8f95da6a982996a9cfefa3227e98d5f1502f75fd8d13",
+      "Sources/AssistantCore/VoiceActivity.swift": "65842f38f2dcbab8047507c7f74901e9337166deae29882b7cd105eb2422036d",
+      "Sources/AssistantCore/VoiceBindings.swift": "cf8e44a4a91ed1f5181331569c73ebcf3de43321117085d7091cd6fa722613e1",
+      "Sources/AssistantCore/VoicePreparation.swift": "6ab733c8f7d08c8ed9288ad1a95ad3bd39b89ce07f864bf5f954a7f86fd1230b",
+      "Sources/AssistantCore/VoiceStrategy.swift": "bdf25bf18cb06f1512d57253a43cc0a5b7306ec28c1428aac2740df25198189b",
+      "Sources/OpenSkydive/AgentTerminal.swift": "4a6e3a1dbb4b202149dc5f012945e5a26feca2431000a30b0754bbd9f4d7474c",
+      "Sources/OpenSkydive/AgentVoice.swift": "312a712f999b41f7150283e62e7c64b831ef80d3b180bd42af44cb182a5e930c",
+      "Sources/OpenSkydive/Dictation.swift": "38a022b837bfbcb3dd1d9f039ee40d425e9eb778e2a5cd9bac05333307209ceb",
+      "Sources/OpenSkydive/Entry.swift": "1a4b7ae25e6e13817632b48454dbd03626e35054317923e2ce580a66fbae1f4f",
+      "Sources/OpenSkydive/PolicyBoard.swift": "1ff9029230344dc62e8a71541dcc371ef1faddba0927cbb46212538ffa11ff59",
+      "Sources/OpenSkydive/VoiceAgent.swift": "7cae84d9d7880aeb1824fcd32fcadfe5a7e245b89dd08d336d87c6023d32d572",
+      "Sources/OpenSkydive/WarmGate.swift": "1801c7bf568658c4c437de4323124b05ad7d34830be9a85ba1b2b1a96a05ae32"
+    }
+  }
+}

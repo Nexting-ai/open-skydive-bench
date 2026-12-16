@@ -2,6 +2,8 @@
 
 Can an agent you already use learn to operate your Mac as naturally as Skydive when you add [OpenSkydive](https://github.com/Nexting-ai/open-skydive)? This benchmark tests that goal. It measures when the agent acts, whether it hits the right target and what happens when you change your mind.
 
+[Can Claude Code and Codex prepare actions ahead of time?](Product/strategy-results/README.md) The three-way test compares a disconnected control, a verified first-turn strategy and fresh tool decisions. [Interruption trials](Product/strategy-interrupt/README.md) distinguish stopping the old action from reaching the new target.
+
 [How fast are the second, third and fourth requests?](Product/voice-p0/README.md) Compare per-turn model decisions with controls nominated by the same agent, then replay a change of mind. The report includes rejected runs, first-frame delays and separate cancellation timings.
 
 [Follow one correction from speech to a verified checkbox](Product/voice-revisions/README.md). Replay 20 synthesized commands against macOS dictation and a virtual device, including a 700 ms pause and three misheard names. The [separate real-session report](Product/voice-revisions/sessions/live-final/sanitized/README.md) tracks what Codex and Claude Code actually received, when they replied and which follow-up actions ran locally. Neither experiment measures official Skydive on the same machine.

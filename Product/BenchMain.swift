@@ -31,6 +31,12 @@ import SwiftUI
         Task {
             do {
                 #if WARM_BENCH
+                #if VOICE_STRATEGY
+                if #available(macOS 26, *), args.count == 2, args.first == "--offline-strategy" {
+                    try await OfflineStrategy.run(folder: URL(fileURLWithPath: args[1]))
+                    exit(0)
+                }
+                #endif
                 #if VERIFIED_JOBS
                 if args == ["--replay-job"] {
                     try await PolicyBoard.replay(warm: true, background: true)
