@@ -1,5 +1,7 @@
 # 悬浮条与 Agent 连接回归
 
+[并行首帧与改口实测](overlap-trials/README.md) 包含两种客户端各五组连续语音的成绩、修正点击的完整记录和可选的手动练习窗口。
+
 [三组语音策略实测](strategy-results/README.md) 用相同录音比较断开 Agent、首句生成策略、逐句在线决策。包含按固定间隔继续讲话、去掉模拟首帧等待的对照和[在途改口](strategy-interrupt/README.md)。
 
 [后台操作、改口撤销与回执](verified-plan/README.md) 检查撤销后还有没有旧点击、列表重排和未核验的结果。[真实会话对照](verified-plan/sessions/README.md) 分开计算模型选目标、设备执行、回执查询和复用控件的时间。

@@ -1,0 +1,68 @@
+{
+  "serial_and_parallel_corrections": {
+    "probe_sha256": "b48b50baaa2f835d4ff2d69b33f393134864747db966731f54b0ed28748d8223",
+    "inputs_sha256": "ca245b015a9f533cd677435fc7ae1b940139bcd074efab5a34835d5f130e3dd4",
+    "board_sha256": "f2493e11257d204c62828b2ac223ef30bd01c091f3672e12b49227e8de4ff764",
+    "source_files": {
+      "Sources/AssistantCore/VoiceActivity.swift": "0cb9ed601f7db9e2aa6374f2af7f9a0eeae5a69650cb4ef87553e1f7f37f06b1",
+      "Sources/AssistantCore/VoiceBindings.swift": "cf8e44a4a91ed1f5181331569c73ebcf3de43321117085d7091cd6fa722613e1",
+      "Sources/AssistantCore/VoiceCorrection.swift": "7fbe26fbf66edf70a335295cfb9ee85bb53b5a4f0e0677fd83ba84e8fe462ebe",
+      "Sources/AssistantCore/VoicePreparation.swift": "d3133577a6d1501bf01b20165c56210686d9db48678a9d56ae2a10f313d4a699",
+      "Sources/AssistantCore/VoiceStrategy.swift": "bdf25bf18cb06f1512d57253a43cc0a5b7306ec28c1428aac2740df25198189b",
+      "Sources/OpenSkydive/AgentServer.swift": "6408d1bef5b784a441f017f60d84dfef2c30355c55173a0bbc20a8d3a5037ee1",
+      "Sources/OpenSkydive/CorrectionGate.swift": "439238a0a0994472558525eaffbc0c67b1d199e2310fa2c990af91bfd15a4117",
+      "Sources/OpenSkydive/Dictation.swift": "046c138a9abc7fefa2c5dba8aabd6de27ca5e868e07fb5a2f748a0f136af9ac4",
+      "Sources/OpenSkydive/Entry.swift": "c85c4089a2aacf9ab0737ab2e6a6039b70b467f66f633e0299c225cd4b55c7de",
+      "Sources/OpenSkydive/VoiceAgent.swift": "1bc9456efca93600e30876307435ad72057ba5190db3a5badf125cb65524ee16",
+      "Sources/OpenSkydive/WarmGate.swift": "140795c95011f6f436f764182303fb732b22170273e6c1f26109de3fa2a9c2fe"
+    }
+  },
+  "warm_turns": {
+    "probe_sha256": "a70ff892e8d13bd7648e45cd02aa06d30213530a296404fc6ec5f46d113004ef",
+    "inputs_sha256": "0318113e11424a8f00a2fa97d2d63887bc8aa873a0ae7ae5e82b9fab5d5c9dcb",
+    "board_sha256": "f2493e11257d204c62828b2ac223ef30bd01c091f3672e12b49227e8de4ff764",
+    "source_files": {
+      "Sources/AssistantCore/VoiceActivity.swift": "0cb9ed601f7db9e2aa6374f2af7f9a0eeae5a69650cb4ef87553e1f7f37f06b1",
+      "Sources/AssistantCore/VoiceBindings.swift": "cf8e44a4a91ed1f5181331569c73ebcf3de43321117085d7091cd6fa722613e1",
+      "Sources/AssistantCore/VoiceCorrection.swift": "7fbe26fbf66edf70a335295cfb9ee85bb53b5a4f0e0677fd83ba84e8fe462ebe",
+      "Sources/AssistantCore/VoicePreparation.swift": "d3133577a6d1501bf01b20165c56210686d9db48678a9d56ae2a10f313d4a699",
+      "Sources/AssistantCore/VoiceStrategy.swift": "bdf25bf18cb06f1512d57253a43cc0a5b7306ec28c1428aac2740df25198189b",
+      "Sources/OpenSkydive/AgentServer.swift": "6408d1bef5b784a441f017f60d84dfef2c30355c55173a0bbc20a8d3a5037ee1",
+      "Sources/OpenSkydive/Dictation.swift": "046c138a9abc7fefa2c5dba8aabd6de27ca5e868e07fb5a2f748a0f136af9ac4",
+      "Sources/OpenSkydive/Entry.swift": "8f8d6762fce0e45c9664b2704bbf43363b09d62d327b5cea266d41595dea4003",
+      "Sources/OpenSkydive/VoiceAgent.swift": "1bc9456efca93600e30876307435ad72057ba5190db3a5badf125cb65524ee16",
+      "checks/WarmGate.swift": "140795c95011f6f436f764182303fb732b22170273e6c1f26109de3fa2a9c2fe",
+      "checks/WarmTurns.swift": "1052e8c71f42c65cec797a2439e98371937b9f93bc5957028b5bcfd6f0181281"
+    }
+  },
+  "correction_clips": {
+    "silence": {
+      "sha256": "e5ea01a23fcb85fd8e608c5c672ea5c22dfab6b0e581d782242f478e4b1c5900",
+      "samples": 24000
+    },
+    "pause100": {
+      "sha256": "58a2f64e4937368f19c47cca70b3f448914fffbb29b10e81ccaf04a99ba7eff4",
+      "samples": 2400
+    },
+    "pause250": {
+      "sha256": "9623afc24a77f9112c0fe5fbece3f9eac2f9a67b504a1d5918149c3974dff188",
+      "samples": 6000
+    },
+    "pause400": {
+      "sha256": "1db727c24ae443e4bc23386b2a893b6c17f222c2499d9f98c87108e29734d35a",
+      "samples": 9600
+    },
+    "daily": {
+      "sha256": "a7619732dd49e06b14eae220875a238d45d8825306505bb4c8cabd1d2a81e473",
+      "samples": 21435
+    },
+    "monthly": {
+      "sha256": "0aad766a01d73c2e2ba39a28de648440e2bc9dcf8fb2f41b21cd53d1da59b53e",
+      "samples": 21798
+    },
+    "revision": {
+      "sha256": "f9bee3f295e45d6fbc462b43f2c174aee81de882809e2fab8753230967bb41f0",
+      "samples": 40284
+    }
+  }
+}

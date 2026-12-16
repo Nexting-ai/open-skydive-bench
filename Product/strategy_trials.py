@@ -70,6 +70,8 @@ def run(args):
     root = args.project.resolve(strict=True)
     folder = root/'warm'
     probe = args.probe.resolve(strict=True)
+    if args.overlap and (args.arm != 'prepared' or args.frame_ms != 60):
+        raise ValueError('Overlap requires the prepared strategy and 60 ms first frame')
     if args.arm == 'offline':
         if args.client != 'none' or args.session or args.use_account:
             raise ValueError('Offline mode does not accept a client, session or account')
@@ -83,6 +85,8 @@ def run(args):
     warm_turns.prepare(probe, folder, args.samples, args.arm == 'prepared', args.between_ms)
     (folder/'frame-ms').write_text(str(args.frame_ms))
     (folder/'comparison').touch()
+    if args.overlap:
+        (folder/'overlap').touch()
     if args.paced:
         (folder/'paced').touch()
     env = dict(os.environ, OPENSKY_BENCH_QUICK='1', OPENSKY_BENCH_FIRST='1')
@@ -105,5 +109,6 @@ if __name__ == '__main__':
     parser.add_argument('--frame-ms', type=int, choices=(0, 60, 250), default=60)
     parser.add_argument('--between-ms', type=int, default=800)
     parser.add_argument('--paced', action='store_true')
+    parser.add_argument('--overlap', action='store_true')
     parser.add_argument('--use-account', action='store_true')
     print(json.dumps(run(parser.parse_args()), ensure_ascii=False))

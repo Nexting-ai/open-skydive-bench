@@ -29,6 +29,13 @@ import QuartzCore
         }
         var draft: VoicePreparation?
         var firstCandidate = false
+        let overlap = FileManager.default.fileExists(atPath: folder.appendingPathComponent("overlap").path)
+        var speculative: WarmGate.Acquisition?
+        #if VOICE_PREFETCH
+        defer { speculative?.discard() }
+        #else
+        guard !overlap else { throw AssistantError("Rebuild with voice frame preparation") }
+        #endif
         var delay: Int?
         if FileManager.default.fileExists(atPath: gateFile.path) {
             guard let ms = Int(try String(contentsOf: gateFile, encoding: .utf8)), [0, 60, 250].contains(ms)
@@ -161,6 +168,10 @@ import QuartzCore
             return false
         }
         let activity: @MainActor () -> Void = {
+            #if VOICE_PREFETCH
+            speculative?.discard()
+            speculative = nil
+            #endif
             #if WARM_GATE
             if delay != nil {
                 draft?.brake()
@@ -210,13 +221,18 @@ import QuartzCore
                     return
                 }
                 let hint = draft?.take(text)
+                let acquisition = speculative
+                speculative = nil
+                #if VOICE_PREFETCH
+                defer { if match == nil { acquisition?.discard() } }
+                #endif
                 if match == nil { bindings = nil; observedItems = []; draft = nil }
                 else { mark("local\(current)") }
                 localTask = Task { @MainActor in
                     do {
                         let board = PolicyBoard(warmChecks: try PolicyBoard.warmChecks(in: folder))
                         try await WarmGate.run(board: board, delay: delay, turn: current, text: text,
-                                               bindings: match, hint: hint) {
+                                               bindings: match, hint: hint, acquisition: match == nil ? nil : acquisition) {
                             try Task.checkCancellation()
                             try verify()
                             guard current == turn else { throw CancellationError() }
@@ -269,7 +285,24 @@ import QuartzCore
             talk.stable(text)
             #endif
         }
-        #if VOICE_STRATEGY
+        #if VOICE_PREFETCH
+        try await Dictation.replay(files: clips, language: "zh-CN",
+            fastEnabled: { comparison && bindings?.endpoint != nil },
+            fastCommand: { comparison && bindings?.fastCommand($0) == true },
+            onFastBrake: { _ in localTask?.cancel() },
+            onPrepareFrame: {
+                guard overlap, comparison, continuation, let delay, delay == 60,
+                      turn >= 1, turn < 4, bindings?.endpoint != nil else { return }
+                do {
+                    try verify()
+                    speculative?.discard()
+                    let board = PolicyBoard(warmChecks: try PolicyBoard.warmChecks(in: folder))
+                    speculative = WarmGate.Acquisition(board: board, delay: delay)
+                } catch { localError = error }
+            },
+            advance: advance, onActivity: activity, onSpeechBegan: { talk.speechBegan() },
+            onChange: change, onEarlierFinal: superseded, onStable: stable, onStop: { talk.stop() })
+        #elseif VOICE_STRATEGY
         try await Dictation.replay(files: clips, language: "zh-CN",
             fastEnabled: { comparison && bindings?.endpoint != nil },
             fastCommand: { comparison && bindings?.fastCommand($0) == true },

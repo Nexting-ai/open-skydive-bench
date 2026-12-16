@@ -7,8 +7,34 @@ import QuartzCore
 /// into the production first-frame gate. Local follow-ups also use the
 /// production final resolution, observation, dispatch and receipt checks.
 @MainActor enum WarmGate {
+    #if VOICE_PREFETCH
+    @MainActor final class Acquisition {
+        let started = CACurrentMediaTime()
+        private let capture: VoiceFramePreparation<(LiveSample, Double)>
+        init(board: PolicyBoard, delay: Int) {
+            capture = VoiceFramePreparation(load: {
+                try await Task.sleep(for: .milliseconds(delay))
+                try Task.checkCancellation()
+                return (try board.sample(), CACurrentMediaTime())
+            }, release: { _ in })
+        }
+        func discard() { capture.discard() }
+        func deliver(_ turn: Int) async throws -> LiveSample {
+            let (sample, ready) = try await capture.take()
+            // Report the actual acquisition times even if the frame arrived
+            // before dictation. There is no input until the gate opens.
+            print("prefetch" + String(turn), started)
+            print("frame" + String(turn), ready)
+            fflush(nil)
+            return sample
+        }
+    }
+    #else
+    typealias Acquisition = Never
+    #endif
+
     static func run(board: PolicyBoard, delay: Int, turn: Int, text: String,
-                    bindings: VoiceBindings?, hint: String?,
+                    bindings: VoiceBindings?, hint: String?, acquisition: Acquisition? = nil,
                     validate: @escaping @MainActor () throws -> Void) async throws {
         guard [0, 60, 250].contains(delay) else { throw CancellationError() }
         func mark(_ key: String) {
@@ -22,6 +48,15 @@ import QuartzCore
         try validate()
         mark("opening")
         let frame = Task { @MainActor in
+            #if VOICE_PREFETCH
+            if let acquisition {
+                let sample = try await acquisition.deliver(turn)
+                try Task.checkCancellation()
+                try validate()
+                loop.ingest(sample)
+                return
+            }
+            #endif
             if delay > 0 { try await Task.sleep(for: .milliseconds(delay)) }
             try Task.checkCancellation()
             try validate()

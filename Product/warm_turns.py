@@ -156,7 +156,7 @@ def score(client, events, actions, continuation=False, background=False, frame_m
     known.update(f'text{i}' for i in range(5, 8))
     known.update(f'{name}{i}' for name in ('stable', 'end', 'local', 'localVerified') for i in range(1, 5))
     if frame_ms is not None:
-        known.update(f'{key}{i}' for key in ('candidate', 'opening', 'prescan', 'frame', 'granted')
+        known.update(f'{key}{i}' for key in ('candidate', 'opening', 'prescan', 'prefetch', 'frame', 'granted')
                      for i in range(1, 5))
     if paced:
         known.update(('advance2', 'advance3'))
@@ -274,8 +274,18 @@ def score(client, events, actions, continuation=False, background=False, frame_m
             route, send, request, execution = 'model', ms(pipe, stable), ms(tool, pipe), ms(hit, tool)
         if frame_ms is not None:
             opening, frame, grant = (one(f'{name}{turn}') for name in ('opening', 'frame', 'granted'))
-            ordered(stable, opening, frame, grant, hit)
-            if (frame-opening)*1000 < frame_ms-0.001:
+            begin = opening
+            if times[f'prefetch{turn}']:
+                if turn not in local or frame_ms != 60:
+                    raise ValueError('Unexpected speculative frame')
+                begin = one(f'prefetch{turn}')
+                ordered(previous, begin, stable, opening, grant, hit)
+                ordered(begin, frame, grant)
+                if opening - begin >= 0.240:
+                    raise ValueError('Expired speculative frame')
+            else:
+                ordered(stable, opening, frame, grant, hit)
+            if (frame-begin)*1000 < frame_ms-0.001:
                 raise ValueError('Device skipped the requested first frame delay')
             if turn in local:
                 ordered(stable, selected, opening)
@@ -289,9 +299,9 @@ def score(client, events, actions, continuation=False, background=False, frame_m
             if times[f'prescan{turn}']:
                 if candidate is None or turn not in local:
                     raise ValueError('Speculation cannot open an unbound desktop')
-                ordered(opening, one(f'prescan{turn}'), frame)
+                ordered(opening, one(f'prescan{turn}'), grant if begin != opening else frame)
             extra += [ms(candidate, end) if candidate is not None else None,
-                      ms(frame, opening), ms(grant, frame), int(bool(times[f'prescan{turn}']))]
+                      ms(frame, begin), ms(grant, frame), int(bool(times[f'prescan{turn}']))]
         if (index != expected or transcripts[turn].rstrip('。.!！') != '勾选' + target
                 or done-end >= 55):
             raise ValueError(f'Wrong transcript, hit or timeout on turn {turn}')
