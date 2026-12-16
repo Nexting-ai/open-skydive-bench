@@ -17,6 +17,23 @@ import QuartzCore
         var localTask: Task<Void, Never>?
         var localError: Error?
         defer { localTask?.cancel() }
+        let gateFile = folder.appendingPathComponent("frame-ms")
+        #if WARM_GATE
+        let paced = FileManager.default.fileExists(atPath: folder.appendingPathComponent("paced").path)
+        guard !paced || continuation && FileManager.default.fileExists(atPath: gateFile.path) else {
+            throw AssistantError("Paced mode needs continuation and a frame delay.")
+        }
+        var draft: VoicePreparation?
+        var firstCandidate = false
+        var delay: Int?
+        if FileManager.default.fileExists(atPath: gateFile.path) {
+            guard let ms = Int(try String(contentsOf: gateFile, encoding: .utf8)), [0, 60, 250].contains(ms)
+            else { throw AssistantError("Invalid simulated frame time") }
+            delay = ms
+        }
+        #else
+        guard !FileManager.default.fileExists(atPath: gateFile.path) else { throw AssistantError("Rebuild for VoiceDesktopTurn") }
+        #endif
         #endif
         func mark(_ name: String) {
             print(name, CACurrentMediaTime())
@@ -75,6 +92,14 @@ import QuartzCore
             #if WARM_BINDINGS
             if let localError { throw localError }
             #endif
+            #if WARM_GATE
+            // Only the first, preparatory model decision is a barrier. Keep
+            // feeding the last three clips regardless of pending callbacks.
+            if paced && (index == 2 || index == 3) {
+                mark("advance\(index)")
+                return true
+            }
+            #endif
             if turn == index, !talk.inFlight, talk.completed + localCount == turn {
                 let log = try String(contentsOf: actions, encoding: .utf8)
                 guard !log.contains("rejected "), log.components(separatedBy: "verified ").count == talk.completed + 1 else {
@@ -91,14 +116,41 @@ import QuartzCore
                     }
                     let origin = ContinuousClock.now - .seconds(CACurrentMediaTime() - start)
                     bindings = VoiceBindings(ids: ids, items: observedItems, now: origin)
+                    #if WARM_GATE
+                    draft = VoicePreparation(observedItems.compactMap(VoicePreparation.Hint.init), now: origin)
+                    #endif
                 }
                 #endif
                 mark("done\(turn)")
                 return true
             }
             return false
-        }, onActivity: { talk.voiceActivity() }, onSpeechBegan: { talk.speechBegan() },
-        onChange: { talk.change($0) }, onStable: { text in
+        }, onActivity: {
+            #if WARM_GATE
+            if delay != nil {
+                draft?.brake()
+                localTask?.cancel()
+                firstCandidate = false
+            }
+            #endif
+            talk.voiceActivity()
+        }, onSpeechBegan: { talk.speechBegan() },
+        onChange: { text in
+            #if WARM_GATE
+            if delay != nil, draft?.update(text) != nil, !firstCandidate {
+                firstCandidate = true
+                mark("candidate\(turn + 1)")
+            }
+            #endif
+            talk.change(text)
+        }, onEarlierFinal: { _ in
+            // A superseded instruction is never an actionable final.
+            #if WARM_GATE
+            draft?.brake()
+            localTask?.cancel()
+            localError = AssistantError("Superseded transcript in warm replay")
+            #endif
+        }, onStable: { text in
             turn += 1
             mark("stable\(turn)")
             print("transcript", turn, text)
@@ -112,6 +164,42 @@ import QuartzCore
                 return
             }
             #if WARM_BINDINGS
+            #if WARM_GATE
+            if let delay {
+                let current = turn
+                let match = bindings.flatMap { $0.recognizes(text) ? $0 : nil }
+                if paced && current > 1 && match == nil {
+                    localError = AssistantError("Paced local group unavailable or misrecognized")
+                    return
+                }
+                let hint = draft?.take(text)
+                if match == nil { bindings = nil; observedItems = []; draft = nil }
+                else { mark("local\(current)") }
+                localTask = Task { @MainActor in
+                    do {
+                        let board = PolicyBoard(warmChecks: try PolicyBoard.warmChecks(in: folder))
+                        try await WarmGate.run(board: board, delay: delay, turn: current, text: text,
+                                               bindings: match, hint: hint) {
+                            try Task.checkCancellation()
+                            try verify()
+                            guard current == turn else { throw CancellationError() }
+                        }
+                        try Task.checkCancellation()
+                        try verify()
+                        if match != nil {
+                            try JSONEncoder().encode(board.checked).write(
+                                to: folder.appendingPathComponent("checks.json"), options: .atomic)
+                            mark("localVerified\(current)")
+                            localCount += 1
+                            if paced && current < 4 { mark("done\(current)") }
+                        } else {
+                            talk.stable(text, clip: nil, final: true)
+                        }
+                    } catch { localError = error }
+                }
+                return
+            }
+            #endif
             if let bindings {
                 do {
                     let board = PolicyBoard(warmChecks: try PolicyBoard.warmChecks(in: folder))

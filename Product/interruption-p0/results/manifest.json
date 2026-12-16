@@ -1,0 +1,13 @@
+{
+  "probe_sha256": "848fa919da3e6f318c46c509f69e43df8c3da01710d957146afc6aee98902aa3",
+  "board_sha256": "6249ac0d7800f8d5c5d2e69fedaef4c417afc562eba71bcb53b7d8b19932d0f0",
+  "sources_sha256": "699346a9f5b513c6a7e260183775dfa91a95536179df5c58eb6e187d824bc0a1",
+  "build_script_sha256": "028e50121b558ef34710a44381aee047aee759f784502dfa34a540d88c690644",
+  "product_base": "b681aa6f6fa6403d4668646a8b72bec754c46894",
+  "bench_base": "465705bb2d38bec4db9cf9b75c4a9852081ae0f9",
+  "snapshot": "2026-12-15T22:44:12-05:00",
+  "configuration": "release",
+  "platform": "macOS 27.0.1 arm64",
+  "trials": "One per client per mode. Clients in parallel. Local first, then model in the same dedicated project and resumed conversation. No microphone, capture or system input.",
+  "case": "Tingting185"
+}

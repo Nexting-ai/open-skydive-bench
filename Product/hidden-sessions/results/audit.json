@@ -1,0 +1,108 @@
+{
+  "host": "macOS",
+  "binary_sha256": "9880a134953f6d90a5a637f7e13f469379cb26373ce0b10a8026e580b40b8078",
+  "files": {
+    "Sources/AssistantCore/CodexVoice.swift": "b0cc0d3b4cc37ac025967e614517e0d1357aad4a452a5f318a67d9e5d28740f1",
+    "Sources/AssistantCore/LocalSession.swift": "ed8e07b27ec482eda723fabb203718c45de8dd50ea506cc54064b6c564c20e41",
+    "Sources/AssistantCore/SpeechRevisions.swift": "a3f2e175d24e51e67115fcc3c1e8fe2ea50eeb506c98b0f1362c7cbc8f11a55e",
+    "Sources/OpenSkydive/AgentTerminal.swift": "77f70e9cf526fc13ef42df11d314af091afa6c4113abf719c550e98581530623",
+    "Sources/OpenSkydive/VoiceAgent.swift": "fbe215dc076f6cc5bbe31c273042deb955b2ca243adc135be2a2851e91af18c5",
+    "HiddenProbe.swift": "7122c63c1ed4407d64698fec71209a5505b3232eab1461f96a453bcd07b2b130",
+    "../virtual-board": "6249ac0d7800f8d5c5d2e69fedaef4c417afc562eba71bcb53b7d8b19932d0f0"
+  },
+  "clients": {
+    "claude": {
+      "swapped_pair_rejected_before_connect": true,
+      "same_user_questions": true,
+      "lanes": [
+        {
+          "lane": 0,
+          "recorded_model": "claude-opus-5-5",
+          "round4_transcript_ms": [
+            [
+              "initial",
+              0
+            ],
+            [
+              "old_id",
+              1345
+            ],
+            [
+              "correction",
+              1353
+            ],
+            [
+              "new_id",
+              2473
+            ]
+          ]
+        },
+        {
+          "lane": 1,
+          "recorded_model": "claude-opus-5-5",
+          "round4_transcript_ms": [
+            [
+              "initial",
+              0
+            ],
+            [
+              "old_id",
+              933
+            ],
+            [
+              "correction",
+              942
+            ],
+            [
+              "new_id",
+              1920
+            ]
+          ]
+        }
+      ]
+    },
+    "codex": {
+      "swapped_pair_rejected_before_connect": true,
+      "same_user_questions": true,
+      "lanes": [
+        {
+          "lane": 0,
+          "recorded_model": "gpt-6.3-astra",
+          "round4_transcript_ms": [
+            [
+              "initial",
+              0
+            ],
+            [
+              "correction",
+              5561
+            ],
+            [
+              "new_id",
+              11026
+            ]
+          ]
+        },
+        {
+          "lane": 1,
+          "recorded_model": "gpt-6.3-astra",
+          "round4_transcript_ms": [
+            [
+              "initial",
+              0
+            ],
+            [
+              "correction",
+              5575
+            ],
+            [
+              "new_id",
+              10966
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "postrun_probe_comment_only_sha256": "9c20399cea6f3865fd79c325aeb3f04b8bd7fb24e2f21b16c516296bd0405cfd"
+}

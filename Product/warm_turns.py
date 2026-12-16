@@ -91,6 +91,12 @@ def run(args):
     folder = root/'warm'
     probe = args.probe.resolve(strict=True)
     prepare(probe, folder, args.samples, args.continuation, args.between_ms, args.background)
+    if getattr(args, 'paced', False):
+        if not args.continuation or args.frame_ms is None:
+            raise ValueError("Paced runs require continuation and a frame time")
+        (folder/'paced').touch()
+    if getattr(args, 'frame_ms', None) is not None:
+        (folder/'frame-ms').write_text(str(args.frame_ms))
     env = dict(os.environ, OPENSKY_BENCH_QUICK='1', OPENSKY_BENCH_FIRST='1')
     with (folder/'events').open('x') as events, (folder/'errors').open('x') as errors:
         subprocess.run([probe, '--warm-turns', args.client, args.session, folder], check=True, cwd=root,
@@ -129,7 +135,14 @@ def unpack_jobs(actions):
     return jobs, '\n'.join(simplified)
 
 
-def score(client, events, actions, continuation=False, background=False):
+GATE_COLUMNS = ['candidate_from_audio_end_ms', 'open_to_frame_ms', 'frame_to_grant_ms', 'prescan']
+
+
+def score(client, events, actions, continuation=False, background=False, frame_ms=None, paced=False):
+    if paced and (not continuation or frame_ms is None):
+        raise ValueError('Paced runs require continuation and a frame time')
+    if frame_ms is not None and frame_ms not in (0, 60, 250):
+        raise ValueError('Unsupported frame time')
     if background:
         jobs, actions = unpack_jobs(actions)
     times = defaultdict(list)
@@ -142,6 +155,11 @@ def score(client, events, actions, continuation=False, background=False):
     known.update(f'done{i}' for i in range(1, 8))
     known.update(f'text{i}' for i in range(5, 8))
     known.update(f'{name}{i}' for name in ('stable', 'end', 'local', 'localVerified') for i in range(1, 5))
+    if frame_ms is not None:
+        known.update(f'{key}{i}' for key in ('candidate', 'opening', 'prescan', 'frame', 'granted')
+                     for i in range(1, 5))
+    if paced:
+        known.update(('advance2', 'advance3'))
     device_tags = ('opensky_act', 'clicked', 'verified')
     event_lines = events.splitlines()
     for number, line in enumerate(event_lines + actions.splitlines()):
@@ -194,6 +212,14 @@ def score(client, events, actions, continuation=False, background=False):
 
     local = [i for i in range(1, 5) if times[f'local{i}']]
     count = 4-len(local)
+    if paced:
+        if local != [2, 3, 4]:
+            raise ValueError('Paced test requires all three follow-ups on the nominated group')
+        for n in (2, 3):
+            end, advance = one(f'end{n}'), one(f'advance{n}')
+            ordered(end, advance, one(f'stable{n}'))
+            if advance - end > 0.02:
+                raise ValueError('Late audio advance')
     if background and len(jobs) != count:
         raise ValueError('Missing or extra job')
     if local != [i for i in range(1, 5) if times[f'localVerified{i}']]:
@@ -246,6 +272,26 @@ def score(client, events, actions, continuation=False, background=False):
                 check_device(tool, hit, verified)
             model_index += 1
             route, send, request, execution = 'model', ms(pipe, stable), ms(tool, pipe), ms(hit, tool)
+        if frame_ms is not None:
+            opening, frame, grant = (one(f'{name}{turn}') for name in ('opening', 'frame', 'granted'))
+            ordered(stable, opening, frame, grant, hit)
+            if (frame-opening)*1000 < frame_ms-0.001:
+                raise ValueError('Device skipped the requested first frame delay')
+            if turn in local:
+                ordered(stable, selected, opening)
+                check_device(grant, hit, one(f'localVerified{turn}'))
+            else:
+                ordered(grant, attached, pipe)
+            candidate = None
+            if times[f'candidate{turn}']:
+                candidate = one(f'candidate{turn}')
+                ordered(previous, candidate, stable)
+            if times[f'prescan{turn}']:
+                if candidate is None or turn not in local:
+                    raise ValueError('Speculation cannot open an unbound desktop')
+                ordered(opening, one(f'prescan{turn}'), frame)
+            extra += [ms(candidate, end) if candidate is not None else None,
+                      ms(frame, opening), ms(grant, frame), int(bool(times[f'prescan{turn}']))]
         if (index != expected or transcripts[turn].rstrip('。.!！') != '勾选' + target
                 or done-end >= 55):
             raise ValueError(f'Wrong transcript, hit or timeout on turn {turn}')
@@ -260,7 +306,8 @@ def score(client, events, actions, continuation=False, background=False):
         delta = next((tick for tick in times['reply'] if pipe <= tick <= done), None)
         rows.append([client, 'text', turn-4, '', 'model', None, ms(pipe, start), None,
                      None, None, ms(done, start), ms(delta, pipe) if delta is not None else None]
-                    + ([None] * len(JOB_COLUMNS) if background else []))
+                    + ([None] * len(JOB_COLUMNS) if background else [])
+                     + ([None] * len(GATE_COLUMNS) if frame_ms is not None else []))
         previous = done
         model_index += 1
     return rows
@@ -281,6 +328,10 @@ def main():
     replay.add_argument('--between-ms', type=int, default=0,
                         help='Extra silence before clips 2–4 after the previous turn completes (0–3000)')
     replay.add_argument('--continuation', action='store_true')
+    replay.add_argument('--paced', action='store_true',
+                        help='Start feeding clips 3 and 4 without waiting for the previous result')
+    replay.add_argument('--frame-ms', type=int, choices=(0, 60, 250),
+                        help='Require the product first-frame gate with a synthetic delay on every turn')
     replay.add_argument('--background', action='store_true',
                         help='Require a background checkbox job and matching status call on every model action')
     rescore = commands.add_parser('score')
@@ -292,13 +343,14 @@ def main():
         return
     folder = run(args) if args.command == 'run' else args.folder
     background = (folder/'background').is_file()
+    frame_ms = int((folder/'frame-ms').read_text()) if (folder/'frame-ms').exists() else None
     rows = score(args.client, (folder/'events').read_text(), (folder/'actions').read_text(),
-                 (folder/'continuation').is_file(), background)
+                 (folder/'continuation').is_file(), background, frame_ms, (folder/'paced').is_file())
     writer = csv.writer(sys.stdout, lineterminator='\n')
     writer.writerow(['client', 'mode', 'turn', 'target', 'route', 'audio_end_to_transcript_ms',
                      'ready_input_to_pipe_ms', 'pipe_to_tool_ms', 'tool_or_local_transcript_to_hit_ms',
                      'audio_end_to_hit_ms', 'input_end_to_completion_ms', 'pipe_to_text_delta_ms']
-                    + (JOB_COLUMNS if background else []))
+                    + (JOB_COLUMNS if background else []) + (GATE_COLUMNS if frame_ms is not None else []))
     writer.writerows(rows)
 
 
