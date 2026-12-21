@@ -1,0 +1,86 @@
+[
+  {
+    "id": "176a22c823534ce1",
+    "wav": "f3ea95125fecba1a2818.wav",
+    "frames": [
+      "538ea1b7c9f3649b1771.png",
+      "538ea1b7c9f3649b1771.png",
+      "538ea1b7c9f3649b1771.png"
+    ]
+  },
+  {
+    "id": "9f1240720daadfba",
+    "wav": "3501150c2db94c88d4a5.wav",
+    "frames": [
+      "538ea1b7c9f3649b1771.png",
+      "538ea1b7c9f3649b1771.png",
+      "538ea1b7c9f3649b1771.png"
+    ]
+  },
+  {
+    "id": "4fcbf1c706fac550",
+    "wav": "f3ea95125fecba1a2818.wav",
+    "frames": [
+      "0d1853c4961cc653b6cd.png",
+      "0d1853c4961cc653b6cd.png",
+      "0d1853c4961cc653b6cd.png"
+    ]
+  },
+  {
+    "id": "6625e231713c3388",
+    "wav": "3501150c2db94c88d4a5.wav",
+    "frames": [
+      "0d1853c4961cc653b6cd.png",
+      "0d1853c4961cc653b6cd.png",
+      "0d1853c4961cc653b6cd.png"
+    ]
+  },
+  {
+    "id": "47068bbf58604056",
+    "wav": "135ddd7d7e9009145b82.wav",
+    "frames": [
+      "b76693b9bc05992fdc97.png",
+      "b408a5378c5e3134da85.png",
+      "b76693b9bc05992fdc97.png",
+      "b76693b9bc05992fdc97.png",
+      "b76693b9bc05992fdc97.png"
+    ]
+  },
+  {
+    "id": "232f077209f26042",
+    "wav": "135ddd7d7e9009145b82.wav",
+    "frames": [
+      "b76693b9bc05992fdc97.png",
+      "6013857acd21ad2f415b.png",
+      "b76693b9bc05992fdc97.png",
+      "b76693b9bc05992fdc97.png",
+      "b76693b9bc05992fdc97.png"
+    ]
+  },
+  {
+    "id": "af430e68328f1add",
+    "wav": "19d274766b42687d8311.wav",
+    "frames": [
+      "86cea96acd5be4fb2d11.png",
+      "476e82bb342d302f505c.png",
+      "476e82bb342d302f505c.png",
+      "67c9913271dced256688.png",
+      "d073475e45f6b3be580f.png",
+      "d073475e45f6b3be580f.png",
+      "d073475e45f6b3be580f.png",
+      "d073475e45f6b3be580f.png"
+    ]
+  },
+  {
+    "id": "6cac3be468e30c94",
+    "wav": "f9b0fb05acaa4b3ba58c.wav",
+    "frames": [
+      "91914895b3a583626d28.png",
+      "91914895b3a583626d28.png",
+      "91914895b3a583626d28.png",
+      "91914895b3a583626d28.png",
+      "91914895b3a583626d28.png",
+      "91914895b3a583626d28.png"
+    ]
+  }
+]

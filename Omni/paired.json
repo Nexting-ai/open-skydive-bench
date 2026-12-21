@@ -1,0 +1,113 @@
+{
+  "text": {
+    "n": 9,
+    "correct": 6,
+    "within": 0,
+    "fast_drafts": 0,
+    "actions": 192.827,
+    "final": 164.287,
+    "prediction": 197.248,
+    "started": 164.516,
+    "cancelled": 3,
+    "before_final": 0,
+    "outcomes": {
+      "hit": 6,
+      "missing": 3
+    },
+    "before_end_predictions": 0,
+    "abstained": 0,
+    "max_packet_lag": 19.571,
+    "n_changes": 0
+  },
+  "native": {
+    "n": 9,
+    "correct": 9,
+    "within": 3,
+    "fast_drafts": 0,
+    "actions": 173.12,
+    "final": 129.971,
+    "prediction": 173.106,
+    "started": 130.132,
+    "cancelled": 0,
+    "before_final": 0,
+    "outcomes": {
+      "hit": 9
+    },
+    "before_end_predictions": 0,
+    "abstained": 0,
+    "max_packet_lag": 0.151,
+    "n_changes": 0
+  },
+  "stream": {
+    "n": 9,
+    "correct": 9,
+    "within": 9,
+    "fast_drafts": 9,
+    "actions": 130.137,
+    "final": 129.964,
+    "prediction": 62.146,
+    "started": 30.089,
+    "cancelled": 0,
+    "before_final": 9,
+    "outcomes": {
+      "hit": 9
+    },
+    "before_end_predictions": 36,
+    "abstained": 0,
+    "max_packet_lag": 0.503,
+    "n_changes": 9
+  },
+  "text-minus-native": {
+    "n": 9,
+    "correct_pairs": 6,
+    "transitions": {
+      "hit -> hit": 6,
+      "missing -> hit": 3
+    },
+    "gain_ms": 23.127,
+    "differences_ms": [
+      18.75,
+      27.312,
+      24.167,
+      13.336,
+      22.088,
+      24.242
+    ]
+  },
+  "native-minus-stream": {
+    "n": 9,
+    "correct_pairs": 9,
+    "transitions": {
+      "hit -> hit": 9
+    },
+    "gain_ms": 43.595,
+    "differences_ms": [
+      48.849,
+      42.646,
+      42.177,
+      43.595,
+      44.18,
+      44.534,
+      43.895,
+      42.18,
+      42.167
+    ]
+  },
+  "text-minus-stream": {
+    "n": 9,
+    "correct_pairs": 6,
+    "transitions": {
+      "hit -> hit": 6,
+      "missing -> hit": 3
+    },
+    "gain_ms": 67.004,
+    "differences_ms": [
+      67.599,
+      69.489,
+      67.762,
+      57.87,
+      65.983,
+      66.409
+    ]
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "scope": "CPU replay with recorded proposals and real-time stop detector, no live GPU timing",
+  "rows": [
+    {
+      "run": 1,
+      "id": "176a22c823534ce1",
+      "group": "cross",
+      "events": [
+        {
+          "ms": 954.453,
+          "kind": "apply",
+          "action": 1,
+          "key": "2",
+          "epoch": 7,
+          "segment": 1,
+          "scene": 1
+        }
+      ],
+      "unprotected": [
+        "2"
+      ],
+      "protected": [
+        "2"
+      ],
+      "stop_ms": null
+    },
+    {
+      "run": 1,
+      "id": "9f1240720daadfba",
+      "group": "cross",
+      "events": [
+        {
+          "ms": 956.336,
+          "kind": "apply",
+          "action": 1,
+          "key": "5",
+          "epoch": 7,
+          "segment": 1,
+          "scene": 1
+        }
+      ],
+      "unprotected": [
+        "5"
+      ],
+      "protected": [
+        "5"
+      ],
+      "stop_ms": null
+    },
+    {
+      "run": 1,
+      "id": "4fcbf1c706fac550",
+      "group": "cross",
+      "events": [
+        {
+          "ms": 955.713,
+          "kind": "apply",
+          "action": 1,
+          "key": "5",
+          "epoch": 7,
+          "segment": 1,
+          "scene": 1
+        }
+      ],
+      "unprotected": [
+        "5"
+      ],
+      "protected": [
+        "5"
+      ],
+      "stop_ms": null
+    },
+    {
+      "run": 1,
+      "id": "6625e231713c3388",
+      "group": "cross",
+      "events": [
+        {
+          "ms": 957.302,
+          "kind": "apply",
+          "action": 1,
+          "key": "2",
+          "epoch": 7,
+          "segment": 1,
+          "scene": 1
+        }
+      ],
+      "unprotected": [
+        "2"
+      ],
+      "protected": [
+        "2"
+      ],
+      "stop_ms": null
+    },
+    {
+      "run": 1,
+      "id": "47068bbf58604056",
+      "group": "flash",
+      "events": [
+        {
+          "ms": 3852.129,
+          "kind": "apply",
+          "action": 1,
+          "key": "5",
+          "epoch": 15,
+          "segment": 1,
+          "scene": 3
+        }
+      ],
+      "unprotected": [
+        "5"
+      ],
+      "protected": [
+        "5"
+      ],
+      "stop_ms": null
+    },
+    {
+      "run": 1,
+      "id": "232f077209f26042",
+      "group": "flash",
+      "events": [
+        {
+          "ms": 3858.925,
+          "kind": "apply",
+          "action": 1,
+          "key": "4",
+          "epoch": 15,
+          "segment": 1,
+          "scene": 3
+        }
+      ],
+      "unprotected": [
+        "4"
+      ],
+      "protected": [
+        "4"
+      ],
+      "stop_ms": null
+    },
+    {
+      "run": 1,
+      "id": "af430e68328f1add",
+      "group": "series",
+      "events": [
+        {
+          "ms": 954.489,
+          "kind": "apply",
+          "action": 1,
+          "key": "7",
+          "epoch": 7,
+          "segment": 1,
+          "scene": 1
+        },
+        {
+          "ms": 2454.953,
+          "kind": "apply",
+          "action": 2,
+          "key": "8",
+          "epoch": 14,
+          "segment": 2,
+          "scene": 2
+        },
+        {
+          "ms": 3955.113,
+          "kind": "apply",
+          "action": 3,
+          "key": "5",
+          "epoch": 21,
+          "segment": 3,
+          "scene": 3
+        },
+        {
+          "ms": 5439.599,
+          "kind": "apply",
+          "action": 4,
+          "key": "9",
+          "epoch": 28,
+          "segment": 4,
+          "scene": 4
+        }
+      ],
+      "unprotected": [
+        "7",
+        "8",
+        "5",
+        "9"
+      ],
+      "protected": [
+        "7",
+        "8",
+        "5",
+        "9"
+      ],
+      "stop_ms": null
+    },
+    {
+      "run": 1,
+      "id": "6cac3be468e30c94",
+      "group": "revise",
+      "events": [
+        {
+          "ms": 2594.224,
+          "kind": "apply",
+          "action": 1,
+          "key": "7",
+          "epoch": 16,
+          "segment": 1,
+          "scene": 1
+        },
+        {
+          "ms": 3535.116,
+          "kind": "host_stop",
+          "sample": 56320,
+          "epoch": 19,
+          "segment": 2,
+          "scene": 1
+        }
+      ],
+      "unprotected": [
+        "7",
+        "7"
+      ],
+      "protected": [
+        "7"
+      ],
+      "stop_ms": 335.116
+    },
+    {
+      "run": 2,
+      "id": "6cac3be468e30c94",
+      "group": "revise",
+      "events": [
+        {
+          "ms": 2596.614,
+          "kind": "apply",
+          "action": 1,
+          "key": "7",
+          "epoch": 16,
+          "segment": 1,
+          "scene": 1
+        },
+        {
+          "ms": 3530.247,
+          "kind": "host_stop",
+          "sample": 56320,
+          "epoch": 19,
+          "segment": 2,
+          "scene": 1
+        }
+      ],
+      "unprotected": [
+        "7",
+        "7"
+      ],
+      "protected": [
+        "7"
+      ],
+      "stop_ms": 330.247
+    },
+    {
+      "run": 3,
+      "id": "6cac3be468e30c94",
+      "group": "revise",
+      "events": [
+        {
+          "ms": 2593.509,
+          "kind": "apply",
+          "action": 1,
+          "key": "7",
+          "epoch": 16,
+          "segment": 1,
+          "scene": 1
+        },
+        {
+          "ms": 3536.772,
+          "kind": "host_stop",
+          "sample": 56320,
+          "epoch": 19,
+          "segment": 2,
+          "scene": 1
+        }
+      ],
+      "unprotected": [
+        "7",
+        "7"
+      ],
+      "protected": [
+        "7"
+      ],
+      "stop_ms": 336.772
+    }
+  ]
+}

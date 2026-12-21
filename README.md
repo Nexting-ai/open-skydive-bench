@@ -4,6 +4,10 @@ Can an agent you already use learn to operate your Mac as naturally as Skydive w
 
 [Follow one correction from speech to a verified checkbox](Product/voice-revisions/README.md). Replay 20 synthesized commands against macOS dictation and a virtual device, including a 700 ms pause and three misheard names. The [separate real-session report](Product/voice-revisions/sessions/live-final/sanitized/README.md) tracks what Codex and Claude Code actually received, when they replied and which follow-up actions ran locally. Neither experiment measures official Skydive on the same machine.
 
+## Streaming voice and screen experiment
+
+[Audit the Qwen2.5-Omni-7B results](Omni/README.md) · [中文](Omni/README.zh-CN.md). One H200 ran three input modes on the same synthetic Mandarin clips and virtual keypad. Streaming hit all nine follow-up targets within 170 ms but failed all three stop commands without a host guard. Rebuild the scores offline with `python3 -B Omni/verify.py`. See the [separate stop replay and limitations](Omni/REPORT.md) before extrapolating to a desktop.
+
 ## What the numbers mean
 
 - **Voice response.** Start at the last audio sample and end at the first correct input. Track early actions on unfinished commands separately. Our engineering target is 170 ms for simple local commands.

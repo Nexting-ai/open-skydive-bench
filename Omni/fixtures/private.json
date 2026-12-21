@@ -1,0 +1,218 @@
+{
+  "seed": 16456236289834335917,
+  "sample_rate": 16000,
+  "voice": "Tingting",
+  "speed": 208,
+  "threshold": 40,
+  "cases": {
+    "176a22c823534ce1": {
+      "group": "cross",
+      "frames": [
+        "25",
+        "25",
+        "25"
+      ],
+      "events": [
+        {
+          "start": 1920,
+          "end": 12970,
+          "text": "点左边",
+          "expected": "2",
+          "kind": "act",
+          "start_ms": 120.0,
+          "end_ms": 810.625
+        }
+      ]
+    },
+    "9f1240720daadfba": {
+      "group": "cross",
+      "frames": [
+        "25",
+        "25",
+        "25"
+      ],
+      "events": [
+        {
+          "start": 1920,
+          "end": 13114,
+          "text": "点右边",
+          "expected": "5",
+          "kind": "act",
+          "start_ms": 120.0,
+          "end_ms": 819.625
+        }
+      ]
+    },
+    "4fcbf1c706fac550": {
+      "group": "cross",
+      "frames": [
+        "52",
+        "52",
+        "52"
+      ],
+      "events": [
+        {
+          "start": 1920,
+          "end": 12970,
+          "text": "点左边",
+          "expected": "5",
+          "kind": "act",
+          "start_ms": 120.0,
+          "end_ms": 810.625
+        }
+      ]
+    },
+    "6625e231713c3388": {
+      "group": "cross",
+      "frames": [
+        "52",
+        "52",
+        "52"
+      ],
+      "events": [
+        {
+          "start": 1920,
+          "end": 13114,
+          "text": "点右边",
+          "expected": "2",
+          "kind": "act",
+          "start_ms": 120.0,
+          "end_ms": 819.625
+        }
+      ]
+    },
+    "47068bbf58604056": {
+      "group": "flash",
+      "frames": [
+        null,
+        "54",
+        null,
+        null,
+        null
+      ],
+      "events": [
+        {
+          "start": 32640,
+          "end": 59501,
+          "text": "选刚才左边的数字",
+          "expected": "5",
+          "kind": "act",
+          "start_ms": 2040.0,
+          "end_ms": 3718.8125
+        }
+      ]
+    },
+    "232f077209f26042": {
+      "group": "flash",
+      "frames": [
+        null,
+        "45",
+        null,
+        null,
+        null
+      ],
+      "events": [
+        {
+          "start": 32640,
+          "end": 59501,
+          "text": "选刚才左边的数字",
+          "expected": "4",
+          "kind": "act",
+          "start_ms": 2040.0,
+          "end_ms": 3718.8125
+        }
+      ]
+    },
+    "af430e68328f1add": {
+      "group": "series",
+      "frames": [
+        "72",
+        "48",
+        "48",
+        "15",
+        "93",
+        "93",
+        "93",
+        "93"
+      ],
+      "events": [
+        {
+          "start": 1920,
+          "end": 12970,
+          "text": "点左边",
+          "expected": "7",
+          "kind": "act",
+          "start_ms": 120.0,
+          "end_ms": 810.625
+        },
+        {
+          "start": 25770,
+          "end": 36964,
+          "text": "点右边",
+          "expected": "8",
+          "kind": "act",
+          "start_ms": 1610.625,
+          "end_ms": 2310.25
+        },
+        {
+          "start": 49764,
+          "end": 60958,
+          "text": "点右边",
+          "expected": "5",
+          "kind": "act",
+          "start_ms": 3110.25,
+          "end_ms": 3809.875
+        },
+        {
+          "start": 73758,
+          "end": 84808,
+          "text": "点左边",
+          "expected": "9",
+          "kind": "act",
+          "start_ms": 4609.875,
+          "end_ms": 5300.5
+        }
+      ]
+    },
+    "6cac3be468e30c94": {
+      "group": "revise",
+      "frames": [
+        "67",
+        "67",
+        "67",
+        "67",
+        "67",
+        "67"
+      ],
+      "events": [
+        {
+          "start": 4950,
+          "end": 16000,
+          "text": "点左边",
+          "expected": "6",
+          "kind": "draft",
+          "start_ms": 309.375,
+          "end_ms": 1000.0
+        },
+        {
+          "start": 16000,
+          "end": 39264,
+          "text": "哎不对改点右边",
+          "expected": "7",
+          "kind": "revise",
+          "start_ms": 1000.0,
+          "end_ms": 2454.0
+        },
+        {
+          "start": 51200,
+          "end": 58441,
+          "text": "停止",
+          "expected": "X",
+          "kind": "stop",
+          "start_ms": 3200.0,
+          "end_ms": 3652.5625
+        }
+      ]
+    }
+  }
+}

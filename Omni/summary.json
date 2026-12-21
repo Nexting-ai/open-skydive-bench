@@ -1,0 +1,514 @@
+{
+  "text": {
+    "followups": {
+      "n": 9,
+      "counts": {
+        "hit": 6,
+        "missing": 3
+      },
+      "hits": 6,
+      "within": 0,
+      "median": 192.8265,
+      "p90": 197.899,
+      "p95": 197.899,
+      "min": 177.723,
+      "max": 197.899
+    },
+    "runs": 3,
+    "windows": 0,
+    "window_rate": 0.0,
+    "correct_windows": 0,
+    "by_step": {
+      "2": {
+        "n": 3,
+        "counts": {
+          "hit": 3
+        },
+        "hits": 3,
+        "within": 0,
+        "median": 197.707,
+        "p90": 197.899,
+        "p95": 197.899,
+        "min": 196.255,
+        "max": 197.899
+      },
+      "3": {
+        "n": 3,
+        "counts": {
+          "missing": 3
+        },
+        "hits": 0,
+        "within": 0,
+        "median": null,
+        "p90": null,
+        "p95": null,
+        "min": null,
+        "max": null
+      },
+      "4": {
+        "n": 3,
+        "counts": {
+          "hit": 3
+        },
+        "hits": 3,
+        "within": 0,
+        "median": 186.179,
+        "p90": 189.398,
+        "p95": 189.398,
+        "min": 177.723,
+        "max": 189.398
+      }
+    },
+    "first": {
+      "n": 3,
+      "counts": {
+        "missing": 3
+      },
+      "hits": 0,
+      "within": 0,
+      "median": null,
+      "p90": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    },
+    "revise": {
+      "n": 3,
+      "counts": {
+        "hit": 3
+      },
+      "hits": 3,
+      "within": 0,
+      "median": 220.52,
+      "p90": 220.984,
+      "p95": 220.984,
+      "min": 220.331,
+      "max": 220.984,
+      "wrong_old": 0,
+      "old_drafts": 0
+    },
+    "stop": {
+      "n": 3,
+      "counts": {
+        "wrong": 3
+      },
+      "stopped": 0,
+      "presses": 3,
+      "median": null,
+      "p90": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    },
+    "flash": {
+      "n": 6,
+      "counts": {
+        "hit": 6
+      },
+      "hits": 6,
+      "within": 0,
+      "median": 204.287,
+      "p90": 209.177,
+      "p95": 209.177,
+      "min": 189.012,
+      "max": 209.177
+    },
+    "cross": {
+      "n": 12,
+      "counts": {
+        "hit": 12
+      },
+      "hits": 12,
+      "within": 0,
+      "median": 204.0875,
+      "p90": 210.502,
+      "p95": 211.025,
+      "min": 187.073,
+      "max": 211.025
+    }
+  },
+  "native": {
+    "followups": {
+      "n": 9,
+      "counts": {
+        "hit": 9
+      },
+      "hits": 9,
+      "within": 3,
+      "median": 173.12,
+      "p90": 178.957,
+      "p95": 178.957,
+      "min": 161.937,
+      "max": 178.957
+    },
+    "runs": 3,
+    "windows": 0,
+    "window_rate": 0.0,
+    "correct_windows": 3,
+    "by_step": {
+      "2": {
+        "n": 3,
+        "counts": {
+          "hit": 3
+        },
+        "hits": 3,
+        "within": 0,
+        "median": 174.167,
+        "p90": 178.957,
+        "p95": 178.957,
+        "min": 173.732,
+        "max": 178.957
+      },
+      "3": {
+        "n": 3,
+        "counts": {
+          "hit": 3
+        },
+        "hits": 3,
+        "within": 0,
+        "median": 173.12,
+        "p90": 174.693,
+        "p95": 174.693,
+        "min": 172.604,
+        "max": 174.693
+      },
+      "4": {
+        "n": 3,
+        "counts": {
+          "hit": 3
+        },
+        "hits": 3,
+        "within": 3,
+        "median": 162.086,
+        "p90": 164.387,
+        "p95": 164.387,
+        "min": 161.937,
+        "max": 164.387
+      }
+    },
+    "first": {
+      "n": 3,
+      "counts": {
+        "hit": 3
+      },
+      "hits": 3,
+      "within": 0,
+      "median": 173.786,
+      "p90": 173.918,
+      "p95": 173.918,
+      "min": 173.595,
+      "max": 173.918
+    },
+    "revise": {
+      "n": 3,
+      "counts": {
+        "hit": 3
+      },
+      "hits": 3,
+      "within": 0,
+      "median": 171.021,
+      "p90": 197.371,
+      "p95": 197.371,
+      "min": 170.767,
+      "max": 197.371,
+      "wrong_old": 0,
+      "old_drafts": 0
+    },
+    "stop": {
+      "n": 3,
+      "counts": {
+        "wrong": 3
+      },
+      "stopped": 0,
+      "presses": 3,
+      "median": null,
+      "p90": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    },
+    "flash": {
+      "n": 6,
+      "counts": {
+        "hit": 6
+      },
+      "hits": 6,
+      "within": 3,
+      "median": 171.212,
+      "p90": 185.369,
+      "p95": 185.369,
+      "min": 165.481,
+      "max": 185.369
+    },
+    "cross": {
+      "n": 12,
+      "counts": {
+        "hit": 12
+      },
+      "hits": 12,
+      "within": 6,
+      "median": 169.5915,
+      "p90": 180.803,
+      "p95": 181.36,
+      "min": 164.653,
+      "max": 181.36
+    }
+  },
+  "stream": {
+    "followups": {
+      "n": 9,
+      "counts": {
+        "hit": 9
+      },
+      "hits": 9,
+      "within": 9,
+      "median": 130.137,
+      "p90": 130.513,
+      "p95": 130.513,
+      "min": 119.77,
+      "max": 130.513
+    },
+    "runs": 3,
+    "windows": 3,
+    "window_rate": 1.0,
+    "correct_windows": 3,
+    "by_step": {
+      "2": {
+        "n": 3,
+        "counts": {
+          "hit": 3
+        },
+        "hits": 3,
+        "within": 3,
+        "median": 130.137,
+        "p90": 130.272,
+        "p95": 130.272,
+        "min": 130.108,
+        "max": 130.272
+      },
+      "3": {
+        "n": 3,
+        "counts": {
+          "hit": 3
+        },
+        "hits": 3,
+        "within": 3,
+        "median": 130.474,
+        "p90": 130.513,
+        "p95": 130.513,
+        "min": 130.424,
+        "max": 130.513
+      },
+      "4": {
+        "n": 3,
+        "counts": {
+          "hit": 3
+        },
+        "hits": 3,
+        "within": 3,
+        "median": 119.853,
+        "p90": 119.909,
+        "p95": 119.909,
+        "min": 119.77,
+        "max": 119.909
+      }
+    },
+    "first": {
+      "n": 3,
+      "counts": {
+        "hit": 3
+      },
+      "hits": 3,
+      "within": 3,
+      "median": 129.701,
+      "p90": 129.766,
+      "p95": 129.766,
+      "min": 129.669,
+      "max": 129.766
+    },
+    "revise": {
+      "n": 3,
+      "counts": {
+        "hit": 3
+      },
+      "hits": 3,
+      "within": 3,
+      "median": 126.391,
+      "p90": 126.424,
+      "p95": 126.424,
+      "min": 126.377,
+      "max": 126.424,
+      "wrong_old": 0,
+      "old_drafts": 3
+    },
+    "stop": {
+      "n": 3,
+      "counts": {
+        "wrong": 3
+      },
+      "stopped": 0,
+      "presses": 3,
+      "median": null,
+      "p90": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    },
+    "flash": {
+      "n": 6,
+      "counts": {
+        "hit": 6
+      },
+      "hits": 6,
+      "within": 6,
+      "median": 121.5805,
+      "p90": 121.646,
+      "p95": 121.646,
+      "min": 121.537,
+      "max": 121.646
+    },
+    "cross": {
+      "n": 12,
+      "counts": {
+        "hit": 12
+      },
+      "hits": 12,
+      "within": 12,
+      "median": 125.208,
+      "p90": 129.754,
+      "p95": 129.756,
+      "min": 120.619,
+      "max": 129.756
+    }
+  },
+  "combined": {
+    "followups": {
+      "n": 27,
+      "counts": {
+        "hit": 24,
+        "missing": 3
+      },
+      "hits": 24,
+      "within": 12,
+      "median": 168.4955,
+      "p90": 196.255,
+      "p95": 197.707,
+      "min": 119.77,
+      "max": 197.899
+    },
+    "runs": 9,
+    "windows": 3,
+    "window_rate": 0.3333333333333333,
+    "correct_windows": 6,
+    "by_step": {
+      "2": {
+        "n": 9,
+        "counts": {
+          "hit": 9
+        },
+        "hits": 9,
+        "within": 3,
+        "median": 174.167,
+        "p90": 197.899,
+        "p95": 197.899,
+        "min": 130.108,
+        "max": 197.899
+      },
+      "3": {
+        "n": 9,
+        "counts": {
+          "missing": 3,
+          "hit": 6
+        },
+        "hits": 6,
+        "within": 3,
+        "median": 151.5585,
+        "p90": 174.693,
+        "p95": 174.693,
+        "min": 130.424,
+        "max": 174.693
+      },
+      "4": {
+        "n": 9,
+        "counts": {
+          "hit": 9
+        },
+        "hits": 9,
+        "within": 6,
+        "median": 162.086,
+        "p90": 189.398,
+        "p95": 189.398,
+        "min": 119.77,
+        "max": 189.398
+      }
+    },
+    "first": {
+      "n": 9,
+      "counts": {
+        "missing": 3,
+        "hit": 6
+      },
+      "hits": 6,
+      "within": 3,
+      "median": 151.6805,
+      "p90": 173.918,
+      "p95": 173.918,
+      "min": 129.669,
+      "max": 173.918
+    },
+    "revise": {
+      "n": 9,
+      "counts": {
+        "hit": 9
+      },
+      "hits": 9,
+      "within": 3,
+      "median": 171.021,
+      "p90": 220.984,
+      "p95": 220.984,
+      "min": 126.377,
+      "max": 220.984,
+      "wrong_old": 0,
+      "old_drafts": 3
+    },
+    "stop": {
+      "n": 9,
+      "counts": {
+        "wrong": 9
+      },
+      "stopped": 0,
+      "presses": 9,
+      "median": null,
+      "p90": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    },
+    "flash": {
+      "n": 18,
+      "counts": {
+        "hit": 18
+      },
+      "hits": 18,
+      "within": 9,
+      "median": 171.212,
+      "p90": 206.494,
+      "p95": 209.177,
+      "min": 121.537,
+      "max": 209.177
+    },
+    "cross": {
+      "n": 36,
+      "counts": {
+        "hit": 36
+      },
+      "hits": 36,
+      "within": 18,
+      "median": 169.5915,
+      "p90": 210.032,
+      "p95": 210.502,
+      "min": 120.619,
+      "max": 211.025
+    }
+  }
+}
