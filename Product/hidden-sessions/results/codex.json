@@ -1,0 +1,252 @@
+{
+  "client": "codex",
+  "events": [
+    {
+      "at": 1.0,
+      "event": "connect"
+    },
+    {
+      "at": 2.662542833,
+      "event": "ready"
+    },
+    {
+      "at": 2.6626475,
+      "event": "board",
+      "labels": [],
+      "revision": "",
+      "turn": 1,
+      "word": ""
+    },
+    {
+      "at": 2.665067958,
+      "event": "submit",
+      "lane": 0,
+      "start": 2.663039875,
+      "turn": 1
+    },
+    {
+      "at": 2.666512,
+      "event": "submit",
+      "lane": 1,
+      "start": 2.665156917,
+      "turn": 1
+    },
+    {
+      "at": 14.697941167,
+      "completed": 1,
+      "event": "answer",
+      "lane": 0,
+      "turn": 1,
+      "updates": 0,
+      "value": "READY"
+    },
+    {
+      "at": 17.194424083,
+      "completed": 1,
+      "event": "answer",
+      "lane": 1,
+      "turn": 1,
+      "updates": 0,
+      "value": "READY"
+    },
+    {
+      "at": 17.194553417,
+      "event": "board",
+      "labels": [
+        9390,
+        8500,
+        2403,
+        1984,
+        5142,
+        2708,
+        2918,
+        2674
+      ],
+      "revision": "",
+      "turn": 2,
+      "word": "金鱼"
+    },
+    {
+      "at": 17.19547625,
+      "event": "submit",
+      "lane": 0,
+      "start": 17.194641917,
+      "turn": 2
+    },
+    {
+      "at": 17.196223333,
+      "event": "submit",
+      "lane": 1,
+      "start": 17.195539833,
+      "turn": 2
+    },
+    {
+      "at": 22.738441167,
+      "completed": 2,
+      "event": "answer",
+      "lane": 0,
+      "turn": 2,
+      "updates": 0,
+      "value": "1984"
+    },
+    {
+      "at": 22.798682708,
+      "completed": 2,
+      "event": "answer",
+      "lane": 1,
+      "turn": 2,
+      "updates": 0,
+      "value": "5142"
+    },
+    {
+      "at": 22.798827708,
+      "event": "board",
+      "labels": [
+        8254,
+        6395,
+        6932,
+        6382,
+        7540,
+        3583,
+        8172,
+        6035
+      ],
+      "revision": "",
+      "turn": 3,
+      "word": "白云"
+    },
+    {
+      "at": 22.799988708,
+      "event": "submit",
+      "lane": 0,
+      "start": 22.79889575,
+      "turn": 3
+    },
+    {
+      "at": 22.800829208,
+      "event": "submit",
+      "lane": 1,
+      "start": 22.800073667,
+      "turn": 3
+    },
+    {
+      "at": 27.797632042,
+      "completed": 3,
+      "event": "answer",
+      "lane": 0,
+      "turn": 3,
+      "updates": 0,
+      "value": "6395"
+    },
+    {
+      "at": 28.179314875,
+      "completed": 3,
+      "event": "answer",
+      "lane": 1,
+      "turn": 3,
+      "updates": 0,
+      "value": "8172"
+    },
+    {
+      "at": 28.179397292,
+      "event": "board",
+      "labels": [
+        5237,
+        6151,
+        4939,
+        3380,
+        7389,
+        7240,
+        8203,
+        6210
+      ],
+      "revision": "海风",
+      "turn": 4,
+      "word": "山峰"
+    },
+    {
+      "at": 28.180614458,
+      "event": "submit",
+      "lane": 0,
+      "start": 28.179546125,
+      "turn": 4
+    },
+    {
+      "at": 28.181458292,
+      "event": "submit",
+      "lane": 1,
+      "start": 28.180667542,
+      "turn": 4
+    },
+    {
+      "at": 28.447488125,
+      "event": "correction",
+      "inFlight": true,
+      "lane": 0
+    },
+    {
+      "at": 28.447589583,
+      "event": "correction",
+      "inFlight": true,
+      "lane": 1
+    },
+    {
+      "at": 28.772471208,
+      "event": "update",
+      "lane": 0,
+      "start": 28.77107425,
+      "turn": 4
+    },
+    {
+      "at": 28.779014458,
+      "event": "update",
+      "lane": 1,
+      "start": 28.772545417,
+      "turn": 4
+    },
+    {
+      "at": 39.401589,
+      "completed": 4,
+      "event": "answer",
+      "lane": 1,
+      "turn": 4,
+      "updates": 1,
+      "value": "6210"
+    },
+    {
+      "at": 39.477246958,
+      "completed": 4,
+      "event": "answer",
+      "lane": 0,
+      "turn": 4,
+      "updates": 1,
+      "value": "5237"
+    },
+    {
+      "at": 40.536898417,
+      "event": "finished"
+    }
+  ],
+  "rules": [
+    [
+      8,
+      7,
+      2,
+      6,
+      1,
+      4,
+      3,
+      5
+    ],
+    [
+      1,
+      2,
+      7,
+      3,
+      8,
+      5,
+      6,
+      4
+    ]
+  ]
+}

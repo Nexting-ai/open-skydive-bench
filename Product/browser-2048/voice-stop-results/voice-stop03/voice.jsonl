@@ -1,0 +1,8 @@
+{"at":1491.932606666667,"event":"silenceEnd"}
+{"at":1492.0550596250002,"event":"audioStart"}
+{"at":1492.0735794166669,"event":"firstPacket"}
+{"at":1492.1123708333337,"event":"activity"}
+{"at":1492.112683041667,"event":"interruptReturned"}
+{"at":1492.5752998333337,"event":"audioEnd"}
+{"at":1492.5866525000004,"event":"recognizedStop"}
+{"at":1492.7129652500003,"event":"complete"}

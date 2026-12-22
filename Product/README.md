@@ -1,5 +1,19 @@
 # 悬浮条与 Agent 连接回归
 
+[交互验收与后台原页实测](interaction/UX.zh-CN.md)把“先别点”“现在点一次”“只改出错那一栏”和“做到一半喊停”变成能查网页事件的题。查看[真实会话、失误与重试记录](interaction/README.md)。
+
+[连续四句中文的分段计时](direct-realtime/README.md)使用开源听写模块、同一张合成图片和虚拟点击。每条路径各三组。第二到第四句中位数为 Claude Code 1651 毫秒、Codex 2850 毫秒、本机固定词表 92 毫秒。两款客户端各 9 次都超过了 170 毫秒目标。
+
+[直连 Realtime 与独立 Swift 宿主](direct-realtime/README.md) 通过 SwiftPM 引用开源控制器。每点一次刷新随机目标，区分第六步到第七步与其他步的耗时。已发布的数据来自本机 JPEG 检测和虚拟设备，真实模型需要另测。
+
+[玩一分钟，第七键要等多久？](browser-2048/MINUTE.md) 六局共 90 次换组，每次都等了 1 秒以上，中位 3.04 秒。另测组内和组间说“停下”能否拦住旧操作。只有隔离的测试网页会在每组后补充按键额度。
+
+[后台实测 2048 连续操作](browser-2048/README.md) 对比 Claude Code 和 Codex 逐步看图与一次规划六步。批量按键间隔中位数约 107 至 108 毫秒，含网页加载时说完到首次派发仍需 11 至 12 秒。提前准备首图的六局中完成了四局，首键中位等待约 4.75 至 6 秒。另列有效步数与[语音打断实测](browser-2048/VOICE_STOP.md)。
+
+[并行首帧与改口实测](overlap-trials/README.md) 包含两种客户端各五组连续语音的成绩、修正点击的完整记录和可选的手动练习窗口。
+
+[三组语音策略实测](strategy-results/README.md) 用相同录音比较断开 Agent、首句生成策略、逐句在线决策。包含按固定间隔继续讲话、去掉模拟首帧等待的对照和[在途改口](strategy-interrupt/README.md)。
+
 [后台操作、改口撤销与回执](verified-plan/README.md) 检查撤销后还有没有旧点击、列表重排和未核验的结果。[真实会话对照](verified-plan/sessions/README.md) 分开计算模型选目标、设备执行、回执查询和复用控件的时间。
 
 [连续说话、追加和改口](stream-turns.md) 用真实 Codex 与 Claude Code 会话做两组对照。第一组在工具等待时改口，第二组按固定间隔连续说话，记录每一句进入当前轮还是新一轮，以及最终回答。[实测与失败样本](stream-results/README.md)。

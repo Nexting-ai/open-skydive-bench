@@ -1,0 +1,98 @@
+{
+  "claude": {
+    "planned_sequences": 5,
+    "verified_sequences": 5,
+    "all_three_within_170": 5,
+    "failures": {},
+    "followups": {
+      "planned": 15,
+      "verified": 15,
+      "within_170": 15,
+      "prefetched": 15,
+      "overlapped": 15,
+      "median_ms": 142.178,
+      "p95_ms": 146.794,
+      "max_ms": 146.794
+    },
+    "by_turn": {
+      "2": {
+        "planned": 5,
+        "verified": 5,
+        "within_170": 5,
+        "prefetched": 5,
+        "overlapped": 5,
+        "median_ms": 142.215,
+        "p95_ms": 145.627,
+        "max_ms": 145.627
+      },
+      "3": {
+        "planned": 5,
+        "verified": 5,
+        "within_170": 5,
+        "prefetched": 5,
+        "overlapped": 5,
+        "median_ms": 140.318,
+        "p95_ms": 142.928,
+        "max_ms": 142.928
+      },
+      "4": {
+        "planned": 5,
+        "verified": 5,
+        "within_170": 5,
+        "prefetched": 5,
+        "overlapped": 5,
+        "median_ms": 143.726,
+        "p95_ms": 146.794,
+        "max_ms": 146.794
+      }
+    }
+  },
+  "codex": {
+    "planned_sequences": 5,
+    "verified_sequences": 5,
+    "all_three_within_170": 5,
+    "failures": {},
+    "followups": {
+      "planned": 15,
+      "verified": 15,
+      "within_170": 15,
+      "prefetched": 15,
+      "overlapped": 15,
+      "median_ms": 140.87,
+      "p95_ms": 144.789,
+      "max_ms": 144.789
+    },
+    "by_turn": {
+      "2": {
+        "planned": 5,
+        "verified": 5,
+        "within_170": 5,
+        "prefetched": 5,
+        "overlapped": 5,
+        "median_ms": 140.87,
+        "p95_ms": 144.789,
+        "max_ms": 144.789
+      },
+      "3": {
+        "planned": 5,
+        "verified": 5,
+        "within_170": 5,
+        "prefetched": 5,
+        "overlapped": 5,
+        "median_ms": 142.201,
+        "p95_ms": 144.581,
+        "max_ms": 144.581
+      },
+      "4": {
+        "planned": 5,
+        "verified": 5,
+        "within_170": 5,
+        "prefetched": 5,
+        "overlapped": 5,
+        "median_ms": 140.502,
+        "p95_ms": 143.471,
+        "max_ms": 143.471
+      }
+    }
+  }
+}

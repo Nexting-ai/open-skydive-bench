@@ -1,0 +1,10 @@
+{"at":1021.9986581250002,"board":[[0,0,0,0],[0,0,0,0],[0,0,2,0],[0,0,2,0]],"browser":"156.0.8078.4","event":"loaded","score":0}
+{"at":1022.0763689166669,"board":[[0,0,0,0],[0,0,0,0],[0,0,2,0],[0,0,2,0]],"event":"observation","score":0}
+{"at":1022.0766820416669,"event":"plan","keys":["left","down","right","up","right","down"]}
+{"at":1022.0768104583335,"event":"dispatch","key":"left"}
+{"at":1022.1397090000003,"browser_effect_ms":2823.9000000000233,"browser_key_ms":2799,"changed":true,"dispatch_ms":0.59999999997671694,"effect_ms":25.5,"elapsed_ms":62.550707999999759,"event":"keydown","key":"left","trusted":true}
+{"at":1022.1822582083336,"event":"dispatch","key":"down"}
+{"at":1022.2429126250003,"browser_effect_ms":2923.8000000000466,"browser_key_ms":2904.4000000000233,"changed":true,"dispatch_ms":0.5,"effect_ms":19.900000000023283,"elapsed_ms":60.087875000000167,"event":"keydown","key":"down","trusted":true}
+{"at":1022.2457389166669,"event":"takeover"}
+{"at":1022.2466203333336,"event":"cancelled"}
+{"at":1022.5115324166669,"board":[[0,0,0,0],[4,0,0,0],[0,0,0,0],[4,0,0,2]],"event":"observation","score":4}

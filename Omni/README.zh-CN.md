@@ -1,6 +1,6 @@
 # 用户还在说话时，模型能提前准备并改掉一个点击吗？
 
-[English](README.md) · **简体中文** · [技术报告](REPORT.zh-CN.md) · [推理内核](https://github.com/Nexting-ai/open-skydive/tree/codex/omni-kernel/research/omni)
+[English](README.md) · **简体中文** · [技术报告](REPORT.zh-CN.md) · [推理内核](https://github.com/Nexting-ai/open-skydive/tree/v0.9.0/research/omni)
 
 同一张 H200、同一份 Qwen2.5-Omni-7B 权重，对比三种语音输入方式。用户还在说话时，模型可以提前选键、随时修正。虚拟键盘等到连续六个安静音频包才允许按下。
 
@@ -36,4 +36,4 @@ python3 -B -m unittest -q
 
 原始合成声的再分发条件待核实，仓库不附带 WAV。[音频活动标记](fixtures/activity.json)每 20 毫秒记录一个二进制值，可与标签一起核对推理触发时间，无法还原声音或重跑识别。持有原实验录音时，可运行 `python3 -B verify.py --wav-dir /path/to/fixtures` 额外核对原始文件摘要、格式、活动标记和静音间隔。
 
-如需自行推理，请在[主库实验内核](https://github.com/Nexting-ai/open-skydive/tree/codex/omni-kernel/research/omni)使用获准使用的自备音频。新实验需要单独保存，不能覆盖历史成绩。评测代码采用 [MIT 许可](../LICENSE)，不含模型权重。
+如需自行推理，请在[主库实验内核](https://github.com/Nexting-ai/open-skydive/tree/v0.9.0/research/omni)使用获准使用的自备音频。新实验需要单独保存，不能覆盖历史成绩。评测代码采用 [MIT 许可](../LICENSE)，不含模型权重。

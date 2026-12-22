@@ -1,0 +1,29 @@
+{
+  "adapter": "codex",
+  "sessions": [
+    {
+      "turns": 4,
+      "discarded": 1,
+      "aborted": 1,
+      "model": "gpt-6.3-astra"
+    },
+    {
+      "turns": 3,
+      "discarded": 0,
+      "aborted": 0,
+      "model": "gpt-6.3-astra"
+    },
+    {
+      "turns": 1,
+      "discarded": 0,
+      "aborted": 0,
+      "model": "gpt-6.3-astra"
+    },
+    {
+      "turns": 1,
+      "discarded": 0,
+      "aborted": 1,
+      "model": "gpt-6.3-astra"
+    }
+  ]
+}

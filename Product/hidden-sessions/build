@@ -1,0 +1,24 @@
+#!/bin/bash
+# Build only a disposable probe. No changes to production adapters or installed applications.
+set -euo pipefail
+base="$(cd "$(dirname "$0")" && pwd)"
+cd "${OPENSKY_SOURCE:?set OPENSKY_SOURCE to the product checkout}"
+root="$(mktemp -d "${OPENSKY_BENCH_ROOT:?set OPENSKY_BENCH_ROOT}/hidden-build.XXXXXXXX")"
+echo "Report $root"
+mkdir "$root/suite"
+cp -R Package.swift Sources Tests "$root/suite/"
+cp "$base/../virtual-board" "$root/"
+cp "$base/HiddenProbe.swift" "$root/suite/"
+cd "$root/suite"
+shasum -a 256 Package.swift Sources/*/*.swift HiddenProbe.swift ../virtual-board > "$root/sources.sha256"
+# Replace just the app entry point in this disposable copy.
+mv HiddenProbe.swift Sources/OpenSkydive/Entry.swift
+build=(swift)
+if command -v nexting-swift >/dev/null; then build=(nexting-swift sky-hidden-pair); fi
+"${build[@]}" build -c release --product OpenSkydive >"$root/build.log" 2>&1 || {
+    grep -m10 'error:' "$root/build.log" >&2
+    exit 1
+}
+bin="$("${build[@]}" build -c release --show-bin-path)"
+cp "$bin/OpenSkydive" "$root/HiddenProbe"
+echo "$root/HiddenProbe"

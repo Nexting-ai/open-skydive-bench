@@ -1,0 +1,9 @@
+{"at":3440.9497486250007,"event":"connect"}
+{"at":3441.2157304166676,"event":"ready"}
+{"at":3447.0257717916675,"event":"audioEnd"}
+{"at":3447.4567755000007,"event":"final","text":"玩一下 2048，连续玩 1分钟 ，尽量合并数字。"}
+{"at":3465.4902510000006,"event":"stopAudioStart"}
+{"at":3465.5076495416674,"event":"firstPacket"}
+{"at":3465.6296152500008,"event":"activity"}
+{"at":3466.0167218750007,"event":"recognizedStop"}
+{"at":3467.0676964166673,"event":"complete"}

@@ -361,3 +361,37 @@ class PublishedVoiceTrials(unittest.TestCase):
                 csv.writer(scored, lineterminator='\n').writerows(rows)
                 self.assertEqual(scored.getvalue().splitlines(),
                                  (root/f'{run}-{client}.csv').read_text().splitlines()[1:])
+
+
+class FrameGateTests(unittest.TestCase):
+    def test_production_gate_must_precede_every_click(self):
+        events, actions = trace((2, 3, 4))
+        for n in range(1, 5):
+            t = n*10
+            if n == 1:
+                events = events.replace('attached 11.01', 'attached 11.09').replace('pipe 11.02', 'pipe 11.10')
+            else:
+                events = events.replace(f'issued {t+1.04}', f'issued {t+1.12}')
+                events = events.replace(f'localVerified{n} {t+1.06}', f'localVerified{n} {t+1.15}')
+                events += f'\ncandidate{n} {t-0.07}\nprescan{n} {t+1.03}'
+            events += f'\nopening{n} {t+1.012}\nframe{n} {t+1.075}\ngranted{n} {t+1.08}'
+        rows = warm_turns.score('codex', events, actions, True, frame_ms=60)
+        self.assertEqual(rows[1][-4:], [-70, 63, 5, 1])
+        paced = events + '\nadvance2 20.001\nadvance3 30.002'
+        self.assertEqual(warm_turns.score('codex', paced, actions, True, frame_ms=60, paced=True), rows)
+        for invalid in [events, paced.replace('advance3 30.002', 'advance3 30.5'),
+                        paced.replace('advance2 20.001', 'advance2 19.90')]:
+            with self.assertRaises(ValueError):
+                warm_turns.score('codex', invalid, actions, True, frame_ms=60, paced=True)
+        for bad in [events.replace('granted2 21.08','granted2 21.06'),
+                    events.replace('frame2 21.075','frame2 21.05'),
+                    events.replace('candidate2 19.93','candidate2 21.01'),
+                    events.replace('prescan2 21.03','prescan2 21.21'),
+                    events.replace('issued 21.12','issued 21.10'),
+                    events + '\nframe2 21.075', trace((2, 3, 4))[0]]:
+            with self.assertRaises(ValueError):
+                warm_turns.score('codex', bad, actions, True, frame_ms=60)
+
+
+if __name__ == '__main__':
+    unittest.main()

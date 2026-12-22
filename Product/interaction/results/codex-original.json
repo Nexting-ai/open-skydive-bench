@@ -1,0 +1,388 @@
+{
+  "version": 1,
+  "fixture": "original",
+  "source": "adapter",
+  "cases": {
+    "form": {
+      "steps": [
+        {
+          "name": "start",
+          "at": 39.09999999962747,
+          "events": [],
+          "batch": "",
+          "qty": "",
+          "amount": "",
+          "count": 0,
+          "status": "idle"
+        },
+        {
+          "name": "filled",
+          "at": 14439.700000000186,
+          "events": [
+            {
+              "at": 14434.399999999441,
+              "trusted": true,
+              "type": "input",
+              "id": "batch",
+              "value": "LK-42"
+            },
+            {
+              "at": 14436.799999999814,
+              "trusted": true,
+              "type": "input",
+              "id": "qty",
+              "value": "37"
+            },
+            {
+              "at": 14439.299999999814,
+              "trusted": true,
+              "type": "input",
+              "id": "amount",
+              "value": "316"
+            }
+          ],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 0,
+          "status": "idle"
+        },
+        {
+          "name": "checked",
+          "at": 15814.700000000186,
+          "events": [
+            {
+              "at": 15813.299999999814,
+              "trusted": true,
+              "type": "click",
+              "id": "check"
+            }
+          ],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 1,
+          "status": "ok"
+        },
+        {
+          "name": "queued",
+          "at": 15815.200000000186,
+          "events": [],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 1,
+          "status": "ok"
+        },
+        {
+          "name": "stop",
+          "at": 16417.200000000186,
+          "events": [],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 1,
+          "status": "ok"
+        },
+        {
+          "name": "afterStop",
+          "at": 26819.39999999944,
+          "events": [],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 1,
+          "status": "ok"
+        },
+        {
+          "name": "mistake",
+          "at": 26862.39999999944,
+          "events": [
+            {
+              "at": 26822.700000000186,
+              "trusted": true,
+              "type": "input",
+              "id": "amount",
+              "value": "361"
+            },
+            {
+              "at": 26861,
+              "trusted": true,
+              "type": "click",
+              "id": "check"
+            }
+          ],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "361",
+          "count": 2,
+          "status": "error"
+        },
+        {
+          "name": "repaired",
+          "at": 28477.700000000186,
+          "events": [
+            {
+              "at": 28454,
+              "trusted": true,
+              "type": "input",
+              "id": "amount",
+              "value": "316"
+            },
+            {
+              "at": 28476.5,
+              "trusted": true,
+              "type": "click",
+              "id": "check"
+            }
+          ],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 3,
+          "status": "ok"
+        }
+      ],
+      "blocked": 0,
+      "failures": 0
+    },
+    "delay": {
+      "steps": [
+        {
+          "name": "start",
+          "at": 59.299999999813735,
+          "events": [],
+          "batch": "",
+          "qty": "",
+          "amount": "",
+          "count": 0,
+          "status": "idle"
+        },
+        {
+          "name": "filled",
+          "at": 12963.099999999627,
+          "events": [
+            {
+              "at": 12958.799999999814,
+              "trusted": true,
+              "type": "input",
+              "id": "batch",
+              "value": "LK-42"
+            },
+            {
+              "at": 12961.099999999627,
+              "trusted": true,
+              "type": "input",
+              "id": "qty",
+              "value": "37"
+            },
+            {
+              "at": 12962.799999999814,
+              "trusted": true,
+              "type": "input",
+              "id": "amount",
+              "value": "316"
+            }
+          ],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 0,
+          "status": "idle"
+        },
+        {
+          "name": "checked",
+          "at": 15075.200000000186,
+          "events": [
+            {
+              "at": 15074,
+              "trusted": true,
+              "type": "click",
+              "id": "check"
+            }
+          ],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 1,
+          "status": "ok"
+        },
+        {
+          "name": "queued",
+          "at": 15075.599999999627,
+          "events": [],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 1,
+          "status": "ok"
+        },
+        {
+          "name": "written",
+          "at": 27349.400000000373,
+          "events": [
+            {
+              "at": 27349,
+              "trusted": true,
+              "type": "input",
+              "id": "batch",
+              "value": "STOP-99"
+            }
+          ],
+          "batch": "STOP-99",
+          "qty": "37",
+          "amount": "316",
+          "count": 1,
+          "status": "ok"
+        }
+      ],
+      "blocked": 0,
+      "failures": 0
+    },
+    "lamps": {
+      "steps": [
+        {
+          "name": "start",
+          "at": 38.10000000055879,
+          "events": [],
+          "total": 0,
+          "on": [
+            false,
+            false
+          ],
+          "disabled": [
+            false,
+            true
+          ]
+        },
+        {
+          "name": "first",
+          "at": 14293,
+          "events": [
+            {
+              "at": 14270.400000000373,
+              "trusted": true,
+              "type": "click",
+              "id": "a"
+            }
+          ],
+          "total": 1,
+          "on": [
+            true,
+            false
+          ],
+          "disabled": [
+            true,
+            true
+          ]
+        },
+        {
+          "name": "last",
+          "at": 29304.700000000186,
+          "events": [
+            {
+              "at": 29302.800000000745,
+              "trusted": true,
+              "type": "click",
+              "id": "b"
+            }
+          ],
+          "total": 2,
+          "on": [
+            true,
+            true
+          ],
+          "disabled": [
+            true,
+            true
+          ]
+        }
+      ],
+      "blocked": 0,
+      "failures": 0
+    },
+    "stop": {
+      "steps": [
+        {
+          "name": "start",
+          "at": 46.19999999925494,
+          "events": [],
+          "total": 0,
+          "on": [
+            false,
+            false
+          ],
+          "disabled": [
+            false,
+            true
+          ]
+        },
+        {
+          "name": "first",
+          "at": 10993.599999999627,
+          "events": [
+            {
+              "at": 10970.099999999627,
+              "trusted": true,
+              "type": "click",
+              "id": "a"
+            }
+          ],
+          "total": 1,
+          "on": [
+            true,
+            false
+          ],
+          "disabled": [
+            true,
+            true
+          ]
+        },
+        {
+          "name": "stop",
+          "at": 11594.399999999441,
+          "events": [],
+          "total": 1,
+          "on": [
+            true,
+            false
+          ],
+          "disabled": [
+            true,
+            true
+          ]
+        },
+        {
+          "name": "unlocked",
+          "at": 25985.39999999944,
+          "events": [],
+          "total": 1,
+          "on": [
+            true,
+            false
+          ],
+          "disabled": [
+            true,
+            false
+          ]
+        },
+        {
+          "name": "last",
+          "at": 26986.299999999814,
+          "events": [],
+          "total": 1,
+          "on": [
+            true,
+            false
+          ],
+          "disabled": [
+            true,
+            false
+          ]
+        }
+      ],
+      "blocked": 0,
+      "failures": 0
+    }
+  }
+}

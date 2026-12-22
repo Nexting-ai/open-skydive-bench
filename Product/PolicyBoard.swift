@@ -6,6 +6,7 @@ import QuartzCore
 /// Python judge derives correctness from the points actually issued.
 @MainActor final class PolicyBoard: LiveDevice, WindowSource {
     weak var loop: LiveLoop?
+    var willIssue: (() -> Void)?
     private var step = 0
     private(set) var checked = [false, false, true, false, false, false]
     private let controls: [(String, String)]
@@ -56,12 +57,13 @@ import QuartzCore
         guard case .click(let p) = action else { throw AssistantError("Expected click") }
         try await Task.sleep(for: .milliseconds(30))
         try validate()
-        print("issued", CACurrentMediaTime(), p.x, p.y)
         let point = CGPoint(x: p.x*512, y: p.y*512)
         guard let index = items.firstIndex(where: { $0.bounds.contains(point) && $0.enabled }) else {
             throw AssistantError("Invalid row")
         }
+        willIssue?()
         checked[index].toggle()
+        print("issued", CACurrentMediaTime(), p.x, p.y)
         step += 1
         try await Task.sleep(for: .milliseconds(17))
         loop?.ingest(try sample())

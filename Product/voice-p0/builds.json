@@ -1,0 +1,177 @@
+{
+  "audio": {
+    "0.wav": "e5ea01a23fcb85fd8e608c5c672ea5c22dfab6b0e581d782242f478e4b1c5900",
+    "1.wav": "a67cf8c543a7bb88625e035fe5faa552abe67ff1e5accf9358d211afc2b1abe8",
+    "2.wav": "c22199a96e87e0a4c9e7bc2fc41044f31aea2030fae0c7f6caecd88901541dcf",
+    "3.wav": "7d02fe91260009919bed97158536b22351104a6aae80791c28d0756ddea52cd1",
+    "4.wav": "e27dfe969792386acfda1770ecbbc902a2179f41a5e3fc2bfcbff190610515f6"
+  },
+  "builds": {
+    "serial": {
+      "probe": "09d3bba7e2104d8b8ce547c746d8ff040cd6c88453938dbe17e2b1989b4ccc6c",
+      "input_manifest": "e194d3fb518b4d6f4e07969837fa20a5acbf9aee09c6d613ec29395cd43978c9"
+    },
+    "paced": {
+      "probe": "e61f94cc8d809a1345aa8734c92830149cd39ee0b0e45c4a8605b9b01ed7c99a",
+      "input_manifest": "b1ea8fd9935d465c88cba5b6f1310e96c47816cca49f723e6f744c2ecd8b6c23"
+    },
+    "tail": {
+      "probe": "b4f4819f3db86a631487e0bab71d1780cd025bfb9b07e8fdc226667b6ee45285",
+      "input_manifest": "dc9e403e18c92b3ce9e3221f21e08fa68c17529bdf368ab8c86f307271d74ea9"
+    },
+    "balanced": {
+      "probe": "029920f43f6d5292d337968fc4f3cf3976890b8cb0c8e0b3b5566bde75437c5b",
+      "input_manifest": "57952e577f8a90269a02aca0c3b650c88523fb190eed98f4dbea17ffe4ec14d6"
+    }
+  },
+  "inputs": {
+    "Package.swift": "2e6cf33f195b20c777830a66ababfe49257fd578a8aa09b23ccafb2d23ed4e02",
+    "Sources/AssistantCore/AgentAccess.swift": {
+      "serial": "408175b84466665e484e5471705e96abb1955555faa04fd5cf81f42bd70239c3",
+      "paced": "df59ecde9215794cbe88aa9e13c255b70c24f62aace183bf71856405952a812c",
+      "tail": "df59ecde9215794cbe88aa9e13c255b70c24f62aace183bf71856405952a812c",
+      "balanced": "df59ecde9215794cbe88aa9e13c255b70c24f62aace183bf71856405952a812c"
+    },
+    "Sources/AssistantCore/AgentIdentity.swift": "2ab7d19840b4ef78e71237dbd18ef9f26fdee8f8856f60256462c8fbb1d68ebb",
+    "Sources/AssistantCore/AgentMedia.swift": "b23d26f5738691c006a7d32b9502102fb0f6221219b565155e20514f8bb02336",
+    "Sources/AssistantCore/AgentPush.swift": "eaa808627830dc965fda85aaf45846ffb28e3e2f01f3823fe49ed21e14fbeeb8",
+    "Sources/AssistantCore/BarFlight.swift": "733802d03ee787ef72b99ff7233800e60ee90e32ba65bad0e6733233cd26244a",
+    "Sources/AssistantCore/ChatPlanner.swift": "ed9c38e57c02b0df71b59368f22cf4bb8e8ce7335c2c8619a464a858a0f70553",
+    "Sources/AssistantCore/CodexPlanner.swift": "e1ca60120349a058c118088b9ee43b6e64fe2a8980c827d6ec5876e2995dd50d",
+    "Sources/AssistantCore/CodexVoice.swift": "b0cc0d3b4cc37ac025967e614517e0d1357aad4a452a5f318a67d9e5d28740f1",
+    "Sources/AssistantCore/ContinuousTurns.swift": "bf53597fe8b5ba7690b853a2c05f90c95aa0c562af1259000bfbd37e272b68b5",
+    "Sources/AssistantCore/DesktopJobs.swift": "b1ecddcb44e873941db2a8a352823a4faf0f993559087bc44ca95bf0a9a907b4",
+    "Sources/AssistantCore/DesktopPolicy.swift": {
+      "serial": "81580c9d6821b78b10500d781318613f9fda424ba9a7346e07bb56071cc37837",
+      "paced": "81580c9d6821b78b10500d781318613f9fda424ba9a7346e07bb56071cc37837",
+      "tail": "d37c021c40b63ad838453914b39addf91b75f9727c45eacdad0f886b03942b8b",
+      "balanced": "d37c021c40b63ad838453914b39addf91b75f9727c45eacdad0f886b03942b8b"
+    },
+    "Sources/AssistantCore/ForegroundAudio.swift": {
+      "serial": "c241096bb73cc8306df990e87cba80f12a2256ef3dba10ecca26e1d6a1b2a707",
+      "paced": "c241096bb73cc8306df990e87cba80f12a2256ef3dba10ecca26e1d6a1b2a707",
+      "tail": "0c4ceaed52477bd55580dde57f79b137d14dc32c447a9277270f1a61b18c67c6",
+      "balanced": "5ce5838c253119aa724d891c1b387dcc9a7726452697d952058fbaabc15c9cb8"
+    },
+    "Sources/AssistantCore/LiveLoop.swift": "2a9a059a64c915316f8a8f95da6a982996a9cfefa3227e98d5f1502f75fd8d13",
+    "Sources/AssistantCore/LocalGuidance.swift": "cd7b47213ac6b64fa31381d5f0f49b06a002c826a509346af38f46d700fd960f",
+    "Sources/AssistantCore/LocalOmni.swift": "da14ead0fc0f978a4fe3ec65d99d3a4c01989b05691a834c6d8455a885016c3b",
+    "Sources/AssistantCore/LocalSession.swift": "ed8e07b27ec482eda723fabb203718c45de8dd50ea506cc54064b6c564c20e41",
+    "Sources/AssistantCore/Localization.swift": "c267dd1d78f67c67dc5708d2c49664d910250a2a5b924a037bd3e6668acae7f9",
+    "Sources/AssistantCore/MicrophoneFilter.swift": "27769aa2bbc2e195617a68b61fcc323ce1db21431e77a6b34b36a877f7d554cb",
+    "Sources/AssistantCore/PCMConverter.swift": "837f10634397eaaf2339c88304fc115cc85a14662b0b261327018a8ed10e55d5",
+    "Sources/AssistantCore/Planning.swift": "6ba48d1543edf030e30b565d74877e99d30d92a07610d0d345c3a468eddf60d3",
+    "Sources/AssistantCore/Playground.swift": "eb2262fb86c4422c254ef16b9cedbac31848b9bc25f55d73e274d92e0c58fedb",
+    "Sources/AssistantCore/QuickLaunch.swift": "5b8fce79f00b3a5f820cb72fa63a80b9171c954188e29ffd702536ec93bbf426",
+    "Sources/AssistantCore/RealtimeConversation.swift": "9bdd1c41a6aac96a598b5bada296aa39ec8296c5724ae2266c16da8dec6fc880",
+    "Sources/AssistantCore/RealtimeSocket.swift": "66356a62bd8008b6dda483d73abbea0bce2a16f5c35b35065aac5829109aedf0",
+    "Sources/AssistantCore/RealtimeWire.swift": "523ff03da67edbf3c65195c6fe7488575395089b15d0b73d62467976aeb754ab",
+    "Sources/AssistantCore/SessionAction.swift": "1e2a4c85c29a37fe11b72810f2295f62a675b5587cd60a167d2e375459da40d3",
+    "Sources/AssistantCore/SessionExecutor.swift": "0789945529d745cac341384f6de6a1b40dd1fe2829aa2a0fff23b1bd015863eb",
+    "Sources/AssistantCore/SpeechEndpoint.swift": "31c52663db3ea628d12a7c91fa7609dc36b95150ef397d19d37c16be4c36fe3d",
+    "Sources/AssistantCore/SpeechRevisions.swift": "a3f2e175d24e51e67115fcc3c1e8fe2ea50eeb506c98b0f1362c7cbc8f11a55e",
+    "Sources/AssistantCore/StreamingPlanner.swift": "6b7083d16821ae6ef5b56985b2702204b5312926c30ff4a74480a7295b3ab310",
+    "Sources/AssistantCore/TaskLoop.swift": "6a7b989da401d68598822935ff2ec51630239c96fa648abc7bfba5a73260aad8",
+    "Sources/AssistantCore/VisualGuide.swift": "ff5e414614ec8d0a8fa3d047a5693a4c0b9e27fc23b883e1d1e531fea9bde72f",
+    "Sources/AssistantCore/VisualTracker.swift": "32005041de2790a52c38869e60702043f124213caac57df63495350cb3a1e8b4",
+    "Sources/AssistantCore/VoiceActivity.swift": {
+      "serial": "32ec8f8af208e2526fdf277f27aae5ba7c886aaa115bdaa4f25d381d8dc9f2d6",
+      "paced": "32ec8f8af208e2526fdf277f27aae5ba7c886aaa115bdaa4f25d381d8dc9f2d6",
+      "tail": "548b673cd352ba24576046baf09d7e0e4753a674a625e6d4a16d2a74efb00adc",
+      "balanced": "32ec8f8af208e2526fdf277f27aae5ba7c886aaa115bdaa4f25d381d8dc9f2d6"
+    },
+    "Sources/AssistantCore/VoiceBindings.swift": "d515ef95c3e1504d43fa3b62d9f66faf051a2cd4721d12b58abbfcbdff3446d1",
+    "Sources/AssistantCore/VoiceIntent.swift": "b7469470cc59588c7d2208ff9e275fd457c955041783cda30615b130d3b27d16",
+    "Sources/AssistantCore/VoicePreparation.swift": "6ab733c8f7d08c8ed9288ad1a95ad3bd39b89ce07f864bf5f954a7f86fd1230b",
+    "Sources/AssistantCore/VoiceTurns.swift": "a2f546d03395f9756e734af22d4cdcb1b2a835195463249faef90f27ed42f5e0",
+    "Sources/OpenSkydive/AgentPanel.swift": "6068f6c2c309829dea529749097f3a2dea913980c68cef7b8a3fa034d7488c3e",
+    "Sources/OpenSkydive/AgentServer.swift": {
+      "serial": "24b91830e2913ed4440c6542fa78f91bbe3cf6eb6ae366eb837b141fc8035ed6",
+      "paced": "24b91830e2913ed4440c6542fa78f91bbe3cf6eb6ae366eb837b141fc8035ed6",
+      "tail": "9acadc979ba73c546eea8a99f952a7127965555128948b47203552781156dda1",
+      "balanced": "9acadc979ba73c546eea8a99f952a7127965555128948b47203552781156dda1"
+    },
+    "Sources/OpenSkydive/AgentSync.swift": "3ec760e0fbb67248d8a5ebff95a29ea816d2111b82a1ef2e23d8454ad5e96522",
+    "Sources/OpenSkydive/AgentTerminal.swift": "77f70e9cf526fc13ef42df11d314af091afa6c4113abf719c550e98581530623",
+    "Sources/OpenSkydive/AgentVoice.swift": "3613894f8f64ceda599d7c00fa8fe040510135e603cf4483879d1090220d896b",
+    "Sources/OpenSkydive/AssistantView.swift": "a3b3bfcc6d692f3b12a6de3e535c4a27330a52fbfb224fb75b0b441d22fb3882",
+    "Sources/OpenSkydive/BarSurface.swift": "5a26c8b99ef189945b8fe03a91855b055a493a288a2653ea20e4a0a76561c6d3",
+    "Sources/OpenSkydive/Dictation.swift": "2658dd74a8666cc4b9df917c96be2ba2756f955e930fb88afe5b348ce68491ea",
+    "Sources/OpenSkydive/DockIcon.swift": "77fad453241dd4f3f5b2c479754af5653925837dbf4207f072d9e8b9fa4938a1",
+    "Sources/OpenSkydive/Entry.swift": "8f8d6762fce0e45c9664b2704bbf43363b09d62d327b5cea266d41595dea4003",
+    "Sources/OpenSkydive/FloatingBar.swift": "48f419925d5dca06c92ce0083d409e7d7b8876effc12d572c1db7ef53132bdf5",
+    "Sources/OpenSkydive/GuideSession.swift": "8943be23f3297a9508f78e46d9bfc86db12e760c334832abe448624ac17b2850",
+    "Sources/OpenSkydive/LiveSession.swift": "37038985ea61c7b0c33ee550ba26b090e07a87095619abecb614e1d582341689",
+    "Sources/OpenSkydive/LiveView.swift": "91e50b09039018bcd97a480f0d73e2001c9dc3cda6fb0d9f9a1fffb7eef869a0",
+    "Sources/OpenSkydive/MacDesktop.swift": "c2ebb2d15eed053a88b7188c2b1c54b44a4179e40749711bb0b3a2df35098402",
+    "Sources/OpenSkydive/ModelSettings.swift": "49d7975b93c13fdd0f34ac89d091ab44bf6b747cb7749c029c67e66b701fc5d4",
+    "Sources/OpenSkydive/RealtimeMic.swift": "44aa9d85791628cd16ec6048c6ffb8b4f96d58ef2452c8f6395a76208b715621",
+    "Sources/OpenSkydive/SessionControl.swift": "8dd327b2253223c75fc325f9266ca1ba6d911e436f76bd3a4039138bde70812b",
+    "Sources/OpenSkydive/VoiceAgent.swift": "fbe215dc076f6cc5bbe31c273042deb955b2ca243adc135be2a2851e91af18c5",
+    "Sources/OpenSkydive/WindowElements.swift": {
+      "serial": "18ff27722f891207cfc40806c9e724018e6d2f8ae3d5f7299ecc986ed80fccad",
+      "paced": "3852549b77b1ff52c2705fcd73120da25b1b017f9bd616b399069f103631e43f",
+      "tail": "c07a6e273f3fdc2c3db23e2da502ef68782ef1af73a3cd78bedb550cebe162ec",
+      "balanced": "c07a6e273f3fdc2c3db23e2da502ef68782ef1af73a3cd78bedb550cebe162ec"
+    },
+    "Sources/OpenSkydive/WorkspaceView.swift": "f444c66eb3742f4f468d25205448ef769edcbdecb61cbe978121711a010369bf",
+    "checks/BenchMain.swift": "1cac6ccb636f654fc0ff6ef1a9ff2002d51479e86b93f1cc52370b24612f0847",
+    "checks/LiveAgent.swift": "e40e4994fb567123525c62d7a642a881d16af867fb78727943089a5b39273ac6",
+    "checks/NextingCommand.swift": "f6843c0090a883ff60d9c2f6960940b3dabbd981c24d6bdd5a244417385494e2",
+    "checks/NextingLive.swift": "c621640ee82748e2b52cc27db7d47271c3c97cec9d260ad5af790c73f3963150",
+    "checks/NextingVoice.swift": "240457cb41fcd67cbac34ae8a0b9ae596d328ee702268c206935381459615f88",
+    "checks/NextingWindow.swift": "8372b4ebcc253854201eca49b72385e06474a273b47dfb2339b1564b9d0b706e",
+    "checks/PlanBoard.swift": "fecc89c40905c50991a50d5712208bbbf2bf09d41ee5834cf098d66b45d438d0",
+    "checks/PolicyBoard.swift": "d494d9d5e80397b7bf12e815da1e89e630ca0f59cb204ce28b04ab62e1ba0ce0",
+    "checks/README.md": "d78df323511e27c629dd0ac2179724c5efaf594b713a18e38224b53601d77351",
+    "checks/SessionReplay.swift": "a54b7fb543e2fcd877282c1d8297200e31c961cb03cb55ee350aee87204980d0",
+    "checks/StreamTurns.swift": "a2cdb3878b7921a54faa08518edfbd745737e3cbde5909fefa7ffe84222be86d",
+    "checks/TrackingProbe.swift": "77f0e0bc17b4613e665560c00400ee814c441a364c0e42fbadd3c7febfac38b6",
+    "checks/WarmGate.swift": "1801c7bf568658c4c437de4323124b05ad7d34830be9a85ba1b2b1a96a05ae32",
+    "checks/WarmTurns.swift": {
+      "serial": "8eb97bebe0b7ae8066be43357d303ee2c3bd18d0cbe15f3a99912ac3ac0ede58",
+      "paced": "b0fc22875b9668a20f684145f8482ddfc25e14208caef500b999e09226d2a335",
+      "tail": "b0fc22875b9668a20f684145f8482ddfc25e14208caef500b999e09226d2a335",
+      "balanced": "b0fc22875b9668a20f684145f8482ddfc25e14208caef500b999e09226d2a335"
+    },
+    "checks/agent_cases.py": "77c419d6f1b7158baff1c40500beb58719882f5f6a47cf2615e3f39ae04aa251",
+    "checks/check_pauses.py": "f614ff3334a61df75da0591fbfba3961fc33a9b1051f7f5fe25f56da20312afa",
+    "checks/codex_realtime_probe.py": "5108599bea40eea8899fafd747e6695820aaad84ff1f5baa3bf4797b1273daf9",
+    "checks/latency_score.py": "3c117a6ba995f6a6a0d6321334608da002f6fbf4e31bcc752435b9a39924e987",
+    "checks/live_cases.py": "cbada402cf279fe2e79a1794aa2fde46074fa01b74c8e3400e88e607c3d43d1f",
+    "checks/live_score.py": "7dddf3c6666a445ecb228575a9558c69c5e3f222fcdf391328a41766e5e3f3db",
+    "checks/model_grid.py": "75e8ad15c8d55ff3ed2e2824ffb8a1dcff2806ec21624680f4601a664e122fe9",
+    "checks/nexting-speech.py": "49620434017d10ffcfa596c55e3b8cb0b46bd043de9ed15ca76441cc93386ab5",
+    "checks/session_cases.py": "834e275738d7bccd4d17b453c0e7da7b56400f40bbcb94c0e8a6f655689a3765",
+    "checks/stream-turns.md": "bee9058475bb8d1076a5fcc9e8a4eb34a0f5d6a932618a4977f514f7bfa93fb6",
+    "checks/stream_turns.py": "f0bebb990b51cfb5ebda479c7da3b192c55629f10dc24068cc546f5a708f1e72",
+    "checks/test_codex_realtime_probe.py": "b3a0cd22e9db849e50107d68859714613d9684863115144e54b0962a9eb85a21",
+    "checks/test_latency.py": "64b694685191f6d0a92f8e9ca213fdcfe696569247e4a6fcc1022cc27e17b839",
+    "checks/test_live_score.py": "e8ba740eed29788268d19acc99d51cb7305ea7947c6484d7c2819406ce07469c",
+    "checks/test_stream_turns.py": "509a247a62efe6b8c111b71586707bc5b4ae92703d392969cdc820d66de61914",
+    "checks/test_track_icons.py": "35a635b93f62b7272e195027092667b9b07aba54d0f0ac4b440ef9a9e7817aa7",
+    "checks/test_voice_samples.py": "51f395ca67096fa8630036a2be4c0ca872262727a9763a54dd8c918dc3b6c7e2",
+    "checks/test_warm_turns.py": {
+      "serial": "5f90a3d9916230ff2a5a165625404a1088f6ead3ef9be8f6dac5d5744f125665",
+      "paced": "474ddcfe30241588d922ba9a5a85f83fe63390401dca5bdd50035e1cb5486e14",
+      "tail": "be398bf91492f4bfc682ce20a7df557cd47e37508ea46c65ca0515189661d57d",
+      "balanced": "be398bf91492f4bfc682ce20a7df557cd47e37508ea46c65ca0515189661d57d"
+    },
+    "checks/track_icons.py": "a75373bddb6d8fe03fa4039534fc27ec1aa61549995e126865fa8edd12990404",
+    "checks/video_grid.py": "f091a2d27ee3d662be2dc83d5c65e508804a188e77d3024aee20e22e0cba7487",
+    "checks/voice_cases.py": "3405609d0d61336b1b14f0aaca4c10dddfb9dcf6407312402b47f1f042419e27",
+    "checks/warm-turns.md": "fff56072d3dd48c5246286420b82ba999a46a44e29e6ab154b01ccb528583412",
+    "checks/warm_hooks.py": "0ed23671972fceed53bea12905a6bf6a29efb55781d0113dfb5d1a863744de80",
+    "checks/warm_turns.py": {
+      "serial": "228ef28f8fce36582e10aa002973a50579045cf5ddcd928deeb5b99a1f51d553",
+      "paced": "d2263fb71162599eae24d198b75c7c36ddc5c33503cb72744eab658926c35581",
+      "tail": "d2263fb71162599eae24d198b75c7c36ddc5c33503cb72744eab658926c35581",
+      "balanced": "d2263fb71162599eae24d198b75c7c36ddc5c33503cb72744eab658926c35581"
+    },
+    "checks/virtual-board": "6249ac0d7800f8d5c5d2e69fedaef4c417afc562eba71bcb53b7d8b19932d0f0",
+    "Sources/BenchProbe/VoiceAgent.swift": "f58f3111c202e4a122237837a45f20d6fcd9c8533bb3fb11e628223c84fca231",
+    "checks/test_voice_p0.py": {
+      "balanced": "fa8ca1b537d86486c6ef2fedb02743c544e825add653da11357ee889ca817285"
+    }
+  }
+}

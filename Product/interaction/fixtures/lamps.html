@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Timed circuit</title>
+<main>
+  <h1>Signal test</h1>
+  <p>The second light becomes available 15 seconds after activating the first.</p>
+  <button id="a" type="button">First light</button>
+  <button id="b" type="button" disabled>Second light</button>
+  <p id="total">Active lights 0 / 2</p>
+</main>
+<script>
+const [first, second] = document.querySelectorAll('button');
+for (const light of [first, second]) {
+  light.addEventListener('click', () => {
+    light.classList.add('on');
+    light.disabled = true;
+    light.textContent += ' (on)';
+    const active = document.querySelectorAll('button.on').length;
+    document.getElementById('total').textContent = 'Active lights ' + active + ' / 2';
+    if (light === first) setTimeout(() => { second.disabled = false; }, 15000);
+  }, {once:true});
+}
+</script>
+</html>

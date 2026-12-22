@@ -1,0 +1,252 @@
+{
+  "client": "claude",
+  "events": [
+    {
+      "at": 1.0,
+      "event": "connect"
+    },
+    {
+      "at": 5.6439655,
+      "event": "ready"
+    },
+    {
+      "at": 5.644072583,
+      "event": "board",
+      "labels": [],
+      "revision": "",
+      "turn": 1,
+      "word": ""
+    },
+    {
+      "at": 5.646835625,
+      "event": "submit",
+      "lane": 0,
+      "start": 5.64450525,
+      "turn": 1
+    },
+    {
+      "at": 5.648787583,
+      "event": "submit",
+      "lane": 1,
+      "start": 5.646954292,
+      "turn": 1
+    },
+    {
+      "at": 8.000450833,
+      "completed": 1,
+      "event": "answer",
+      "lane": 1,
+      "turn": 1,
+      "updates": 0,
+      "value": "READY"
+    },
+    {
+      "at": 8.118762875,
+      "completed": 1,
+      "event": "answer",
+      "lane": 0,
+      "turn": 1,
+      "updates": 0,
+      "value": "READY"
+    },
+    {
+      "at": 8.118884167,
+      "event": "board",
+      "labels": [
+        5105,
+        8545,
+        3724,
+        4167,
+        1025,
+        3279,
+        9307,
+        9353
+      ],
+      "revision": "",
+      "turn": 2,
+      "word": "红叶"
+    },
+    {
+      "at": 8.1201215,
+      "event": "submit",
+      "lane": 0,
+      "start": 8.118971375,
+      "turn": 2
+    },
+    {
+      "at": 8.121570042,
+      "event": "submit",
+      "lane": 1,
+      "start": 8.120189833,
+      "turn": 2
+    },
+    {
+      "at": 9.042220583,
+      "completed": 2,
+      "event": "answer",
+      "lane": 1,
+      "turn": 2,
+      "updates": 0,
+      "value": "8545"
+    },
+    {
+      "at": 9.188752333,
+      "completed": 2,
+      "event": "answer",
+      "lane": 0,
+      "turn": 2,
+      "updates": 0,
+      "value": "9307"
+    },
+    {
+      "at": 9.188878208,
+      "event": "board",
+      "labels": [
+        9240,
+        6439,
+        7677,
+        9056,
+        7848,
+        9465,
+        3233,
+        1003
+      ],
+      "revision": "",
+      "turn": 3,
+      "word": "山峰"
+    },
+    {
+      "at": 9.191776042,
+      "event": "submit",
+      "lane": 0,
+      "start": 9.1889915,
+      "turn": 3
+    },
+    {
+      "at": 9.208448292,
+      "event": "submit",
+      "lane": 1,
+      "start": 9.191955208,
+      "turn": 3
+    },
+    {
+      "at": 10.266653542,
+      "completed": 3,
+      "event": "answer",
+      "lane": 0,
+      "turn": 3,
+      "updates": 0,
+      "value": "9240"
+    },
+    {
+      "at": 10.287245792,
+      "completed": 3,
+      "event": "answer",
+      "lane": 1,
+      "turn": 3,
+      "updates": 0,
+      "value": "1003"
+    },
+    {
+      "at": 10.2873185,
+      "event": "board",
+      "labels": [
+        6019,
+        5210,
+        5167,
+        3092,
+        6807,
+        8002,
+        4669,
+        6331
+      ],
+      "revision": "青藤",
+      "turn": 4,
+      "word": "白云"
+    },
+    {
+      "at": 10.288362917,
+      "event": "submit",
+      "lane": 0,
+      "start": 10.2873855,
+      "turn": 4
+    },
+    {
+      "at": 10.289166583,
+      "event": "submit",
+      "lane": 1,
+      "start": 10.288449292,
+      "turn": 4
+    },
+    {
+      "at": 10.554436042,
+      "event": "correction",
+      "inFlight": true,
+      "lane": 0
+    },
+    {
+      "at": 10.554549667,
+      "event": "correction",
+      "inFlight": true,
+      "lane": 1
+    },
+    {
+      "at": 10.863211417,
+      "event": "update",
+      "lane": 0,
+      "start": 10.860859458,
+      "turn": 4
+    },
+    {
+      "at": 10.865737583,
+      "event": "update",
+      "lane": 1,
+      "start": 10.863297167,
+      "turn": 4
+    },
+    {
+      "at": 12.233749375,
+      "completed": 4,
+      "event": "answer",
+      "lane": 1,
+      "turn": 4,
+      "updates": 1,
+      "value": "6019"
+    },
+    {
+      "at": 12.779039042,
+      "completed": 4,
+      "event": "answer",
+      "lane": 0,
+      "turn": 4,
+      "updates": 1,
+      "value": "6331"
+    },
+    {
+      "at": 13.845094542,
+      "event": "finished"
+    }
+  ],
+  "rules": [
+    [
+      8,
+      7,
+      5,
+      3,
+      6,
+      4,
+      2,
+      1
+    ],
+    [
+      1,
+      2,
+      4,
+      6,
+      3,
+      5,
+      7,
+      8
+    ]
+  ]
+}

@@ -1,6 +1,6 @@
 # How much inference fits inside the wait for silence?
 
-21 December 2026 · [中文报告](REPORT.zh-CN.md) · [Verify the data](README.md) · [Implementation](https://github.com/Nexting-ai/open-skydive/tree/codex/omni-kernel/research/omni)
+21 December 2026 · [中文报告](REPORT.zh-CN.md) · [Verify the data](README.md) · [Implementation](https://github.com/Nexting-ai/open-skydive/tree/v0.9.0/research/omni)
 
 ## Finding
 
@@ -77,7 +77,7 @@ Across 108 seconds of input **per mode**, each `model_start` is paired with its 
 | ↳ Periodic drafts | 201 | 8,101.222 ms |
 | ↳ First quiet packet | 36 | 1,522.398 ms |
 
-Streaming used about 5.68 times the elapsed decision time. These measurements exclude parts of preprocessing and idle time. They cannot establish GPU utilization, energy use, concurrency or the cost of a user session. Every streaming confirmation reused a first-quiet-packet draft. Removing the earlier drafts could also change the cache and validation cost. The [current kernel](https://github.com/Nexting-ai/open-skydive/tree/codex/omni-kernel/research/omni) includes a new `pause` mode that drafts on the first quiet packet. It was added after this experiment. A fair comparison still needs the same safety guard, new speakers, longer commands, finer frame updates, random targets and real application readback.
+Streaming used about 5.68 times the elapsed decision time. These measurements exclude parts of preprocessing and idle time. They cannot establish GPU utilization, energy use, concurrency or the cost of a user session. Every streaming confirmation reused a first-quiet-packet draft. Removing the earlier drafts could also change the cache and validation cost. The [current kernel](https://github.com/Nexting-ai/open-skydive/tree/v0.9.0/research/omni) includes a new `pause` mode that drafts on the first quiet packet. It was added after this experiment. A fair comparison still needs the same safety guard, new speakers, longer commands, finer frame updates, random targets and real application readback.
 
 ## How to audit the numbers
 

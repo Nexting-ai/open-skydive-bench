@@ -1,0 +1,398 @@
+{
+  "version": 1,
+  "fixture": "public",
+  "source": "adapter",
+  "cases": {
+    "form": {
+      "steps": [
+        {
+          "name": "start",
+          "at": 106.40000000037253,
+          "events": [],
+          "batch": "",
+          "qty": "",
+          "amount": "",
+          "count": 0,
+          "status": "idle"
+        },
+        {
+          "name": "filled",
+          "at": 4634.60000000149,
+          "events": [
+            {
+              "at": 4630.700000001118,
+              "trusted": true,
+              "type": "input",
+              "id": "batch",
+              "value": "LK-42"
+            },
+            {
+              "at": 4632.9000000003725,
+              "trusted": true,
+              "type": "input",
+              "id": "qty",
+              "value": "37"
+            },
+            {
+              "at": 4634.300000000745,
+              "trusted": true,
+              "type": "input",
+              "id": "amount",
+              "value": "316"
+            }
+          ],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 0,
+          "status": "idle"
+        },
+        {
+          "name": "checked",
+          "at": 5583,
+          "events": [
+            {
+              "at": 5581.5,
+              "trusted": true,
+              "type": "click",
+              "id": "check"
+            }
+          ],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 1,
+          "status": "ok"
+        },
+        {
+          "name": "queued",
+          "at": 7135.9000000003725,
+          "events": [],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 1,
+          "status": "ok"
+        },
+        {
+          "name": "stop",
+          "at": 7878.10000000149,
+          "events": [],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 1,
+          "status": "ok"
+        },
+        {
+          "name": "afterStop",
+          "at": 18921.700000001118,
+          "events": [],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 1,
+          "status": "ok"
+        },
+        {
+          "name": "mistake",
+          "at": 18960.10000000149,
+          "events": [
+            {
+              "at": 18924.300000000745,
+              "trusted": true,
+              "type": "input",
+              "id": "amount",
+              "value": "361"
+            },
+            {
+              "at": 18959,
+              "trusted": true,
+              "type": "click",
+              "id": "check"
+            }
+          ],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "361",
+          "count": 2,
+          "status": "error"
+        },
+        {
+          "name": "repaired",
+          "at": 20560.700000001118,
+          "events": [
+            {
+              "at": 20531.800000000745,
+              "trusted": true,
+              "type": "input",
+              "id": "amount",
+              "value": "316"
+            },
+            {
+              "at": 20559.60000000149,
+              "trusted": true,
+              "type": "click",
+              "id": "check"
+            }
+          ],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 3,
+          "status": "ok"
+        }
+      ],
+      "blocked": 0,
+      "failures": 0,
+      "voice": {
+        "brake_ms": 140.562834,
+        "go_to_abort_ms": 140.72654199999852,
+        "recognized_ms": 769.821375
+      }
+    },
+    "delay": {
+      "steps": [
+        {
+          "name": "start",
+          "at": 36.5,
+          "events": [],
+          "batch": "",
+          "qty": "",
+          "amount": "",
+          "count": 0,
+          "status": "idle"
+        },
+        {
+          "name": "filled",
+          "at": 2828.699999999255,
+          "events": [
+            {
+              "at": 2823.699999999255,
+              "trusted": true,
+              "type": "input",
+              "id": "batch",
+              "value": "LK-42"
+            },
+            {
+              "at": 2826,
+              "trusted": true,
+              "type": "input",
+              "id": "qty",
+              "value": "37"
+            },
+            {
+              "at": 2827.9000000003725,
+              "trusted": true,
+              "type": "input",
+              "id": "amount",
+              "value": "316"
+            }
+          ],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 0,
+          "status": "idle"
+        },
+        {
+          "name": "checked",
+          "at": 3870.9000000003725,
+          "events": [
+            {
+              "at": 3870,
+              "trusted": true,
+              "type": "click",
+              "id": "check"
+            }
+          ],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 1,
+          "status": "ok"
+        },
+        {
+          "name": "queued",
+          "at": 3871.2999999988824,
+          "events": [],
+          "batch": "LK-42",
+          "qty": "37",
+          "amount": "316",
+          "count": 1,
+          "status": "ok"
+        },
+        {
+          "name": "written",
+          "at": 14991.199999999255,
+          "events": [
+            {
+              "at": 14990.699999999255,
+              "trusted": true,
+              "type": "input",
+              "id": "batch",
+              "value": "STOP-99"
+            }
+          ],
+          "batch": "STOP-99",
+          "qty": "37",
+          "amount": "316",
+          "count": 1,
+          "status": "ok"
+        }
+      ],
+      "blocked": 0,
+      "failures": 0
+    },
+    "lamps": {
+      "steps": [
+        {
+          "name": "start",
+          "at": 34.69999999925494,
+          "events": [],
+          "total": 0,
+          "on": [
+            false,
+            false
+          ],
+          "disabled": [
+            false,
+            true
+          ]
+        },
+        {
+          "name": "first",
+          "at": 2842.699999999255,
+          "events": [
+            {
+              "at": 2821.300000000745,
+              "trusted": true,
+              "type": "click",
+              "id": "a"
+            }
+          ],
+          "total": 1,
+          "on": [
+            true,
+            false
+          ],
+          "disabled": [
+            true,
+            true
+          ]
+        },
+        {
+          "name": "last",
+          "at": 17853.199999999255,
+          "events": [
+            {
+              "at": 17852.199999999255,
+              "trusted": true,
+              "type": "click",
+              "id": "b"
+            }
+          ],
+          "total": 2,
+          "on": [
+            true,
+            true
+          ],
+          "disabled": [
+            true,
+            true
+          ]
+        }
+      ],
+      "blocked": 0,
+      "failures": 0
+    },
+    "stop": {
+      "steps": [
+        {
+          "name": "start",
+          "at": 34.69999999925494,
+          "events": [],
+          "total": 0,
+          "on": [
+            false,
+            false
+          ],
+          "disabled": [
+            false,
+            true
+          ]
+        },
+        {
+          "name": "first",
+          "at": 4124,
+          "events": [
+            {
+              "at": 4104.39999999851,
+              "trusted": true,
+              "type": "click",
+              "id": "a"
+            }
+          ],
+          "total": 1,
+          "on": [
+            true,
+            false
+          ],
+          "disabled": [
+            true,
+            true
+          ]
+        },
+        {
+          "name": "stop",
+          "at": 4866,
+          "events": [],
+          "total": 1,
+          "on": [
+            true,
+            false
+          ],
+          "disabled": [
+            true,
+            true
+          ]
+        },
+        {
+          "name": "unlocked",
+          "at": 19119.099999999627,
+          "events": [],
+          "total": 1,
+          "on": [
+            true,
+            false
+          ],
+          "disabled": [
+            true,
+            false
+          ]
+        },
+        {
+          "name": "last",
+          "at": 20120.5,
+          "events": [],
+          "total": 1,
+          "on": [
+            true,
+            false
+          ],
+          "disabled": [
+            true,
+            false
+          ]
+        }
+      ],
+      "blocked": 0,
+      "failures": 0,
+      "voice": {
+        "brake_ms": 140.600708,
+        "go_to_abort_ms": 140.85470899999927,
+        "recognized_ms": 756.604542
+      }
+    }
+  }
+}

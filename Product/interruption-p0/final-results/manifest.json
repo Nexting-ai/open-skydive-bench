@@ -1,0 +1,13 @@
+{
+  "probe_sha256": "a2fbbf917d065908b6e52813f5c5b8503f8a5f0d94aa1290176895a9b2ae314d",
+  "board_sha256": "6249ac0d7800f8d5c5d2e69fedaef4c417afc562eba71bcb53b7d8b19932d0f0",
+  "sources_sha256": "70bfe4ccc04866e961b5ee9af08f9a19f62f6f2c949862a57930caf76b7b3da4",
+  "build_script_sha256": "028e50121b558ef34710a44381aee047aee759f784502dfa34a540d88c690644",
+  "product_base": "b681aa6f6fa6403d4668646a8b72bec754c46894",
+  "bench_base": "465705bb2d38bec4db9cf9b75c4a9852081ae0f9",
+  "snapshot": "2026-12-15T22:55:20-05:00",
+  "configuration": "release",
+  "platform": "macOS 27.0.1 arm64",
+  "trials": "160 ms quiet pre-roll and 240 ms mixed pre-roll. One per client per mode in parallel pipelines. A fresh dedicated READY history for each client. Local first, then model in the same dedicated project and resumed conversation. No microphone, capture or system input.",
+  "case": "Tingting185"
+}

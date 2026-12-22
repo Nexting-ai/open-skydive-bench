@@ -1,6 +1,6 @@
 # Can a model revise a click while you speak?
 
-**English** · [简体中文](README.zh-CN.md) · [Research report](REPORT.md) · [Inference code](https://github.com/Nexting-ai/open-skydive/tree/codex/omni-kernel/research/omni)
+**English** · [简体中文](README.zh-CN.md) · [Research report](REPORT.md) · [Inference code](https://github.com/Nexting-ai/open-skydive/tree/v0.9.0/research/omni)
 
 One NVIDIA H200, one Qwen2.5-Omni-7B checkpoint, three ways to process the same Mandarin commands. While the speaker talks, the model can propose a key and change its mind. The virtual keypad waits for six quiet audio packets before committing.
 
@@ -36,4 +36,4 @@ The verifier rebuilds 108 labels from [nine traces](results/) and checks the [sc
 
 The original synthetic voice recordings are omitted pending redistribution clearance. [Packet activity](fixtures/activity.json) records one bit per 20 ms, sufficient to verify request timing alongside the labels. It cannot reconstruct speech or rerun recognition. If you already hold the original files, `python3 -B verify.py --wav-dir /path/to/fixtures` also checks their hashes, audio format, activity bits and exact silence gaps.
 
-For a new inference run, use [the OpenSkydive research kernel](https://github.com/Nexting-ai/open-skydive/tree/codex/omni-kernel/research/omni) with your own permitted audio. Keep new runs separate from the fixed archive. [MIT license](../LICENSE) applies to the benchmark code. No model weights are included.
+For a new inference run, use [the OpenSkydive research kernel](https://github.com/Nexting-ai/open-skydive/tree/v0.9.0/research/omni) with your own permitted audio. Keep new runs separate from the fixed archive. [MIT license](../LICENSE) applies to the benchmark code. No model weights are included.

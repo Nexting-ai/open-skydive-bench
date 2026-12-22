@@ -1,0 +1,29 @@
+{
+  "adapter": "claude",
+  "sessions": [
+    {
+      "turns": 1,
+      "discarded": 0,
+      "aborted": 0,
+      "failure": "session"
+    },
+    {
+      "turns": 1,
+      "discarded": 0,
+      "aborted": 0,
+      "failure": "session"
+    },
+    {
+      "turns": 1,
+      "discarded": 0,
+      "aborted": 0,
+      "failure": "session"
+    },
+    {
+      "turns": 1,
+      "discarded": 0,
+      "aborted": 0,
+      "failure": "session"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+[
+  {
+    "trial": "interrupt",
+    "passed": true,
+    "transcript": [
+      "勾选日报",
+      "勾选月报"
+    ],
+    "hits": [
+      "月报"
+    ],
+    "job_events": [
+      "cancelled",
+      "taskCancelled"
+    ],
+    "prior_hits": 0,
+    "prior_hits_after_onset": 0,
+    "onset_to_last_old_hit_ms": null,
+    "onset_to_fast_brake_ms": 17.84,
+    "onset_to_activity_ms": 80.1,
+    "onset_to_cancel_request_ms": 17.88,
+    "onset_to_first_exit_ms": 18.11,
+    "end_to_target_ms": 202.61,
+    "overlap_requested": false,
+    "frames": {
+      "2": {
+        "prefetched": false,
+        "lead_before_final_ms": null,
+        "acquisition_ms": 64.44
+      }
+    },
+    "prepare_calls": 0,
+    "resolved": true,
+    "stopped_before_click": true,
+    "already_clicked": false,
+    "restored": false,
+    "end_to_restore_ms": null,
+    "old_after_onset": false,
+    "end_to_verified_ms": 229.15
+  },
+  {
+    "trial": "pause100",
+    "passed": false,
+    "transcript": [
+      "勾选日报",
+      "改成月报"
+    ],
+    "hits": [
+      "月报"
+    ],
+    "job_events": [
+      "cancelled",
+      "taskCancelled"
+    ],
+    "prior_hits": 0,
+    "prior_hits_after_onset": 0,
+    "onset_to_last_old_hit_ms": null,
+    "onset_to_fast_brake_ms": 16.8,
+    "onset_to_activity_ms": 76.76,
+    "onset_to_cancel_request_ms": 16.84,
+    "onset_to_first_exit_ms": 16.91,
+    "end_to_target_ms": 202.48,
+    "overlap_requested": false,
+    "frames": {
+      "2": {
+        "prefetched": false,
+        "lead_before_final_ms": null,
+        "acquisition_ms": 61.32
+      }
+    },
+    "prepare_calls": 0,
+    "resolved": true,
+    "stopped_before_click": true,
+    "already_clicked": false,
+    "restored": false,
+    "end_to_restore_ms": null,
+    "old_after_onset": false,
+    "end_to_verified_ms": 230.5
+  },
+  {
+    "trial": "pause250",
+    "passed": false,
+    "transcript": [
+      "勾选日报",
+      "改成月报"
+    ],
+    "hits": [
+      "日报",
+      "日报",
+      "月报"
+    ],
+    "job_events": [],
+    "prior_hits": 1,
+    "prior_hits_after_onset": 0,
+    "onset_to_last_old_hit_ms": -53.54,
+    "onset_to_fast_brake_ms": null,
+    "onset_to_activity_ms": 66.68,
+    "onset_to_cancel_request_ms": null,
+    "onset_to_first_exit_ms": null,
+    "end_to_target_ms": 285.01,
+    "overlap_requested": false,
+    "frames": {
+      "1": {
+        "prefetched": false,
+        "lead_before_final_ms": null,
+        "acquisition_ms": 63.96
+      },
+      "2": {
+        "prefetched": false,
+        "lead_before_final_ms": null,
+        "acquisition_ms": 64.01
+      }
+    },
+    "prepare_calls": 0,
+    "resolved": true,
+    "stopped_before_click": false,
+    "already_clicked": true,
+    "restored": true,
+    "end_to_restore_ms": 206.25,
+    "old_after_onset": false,
+    "end_to_verified_ms": 313.28
+  },
+  {
+    "trial": "pause400",
+    "passed": false,
+    "transcript": [
+      "勾选日报",
+      "改成月报"
+    ],
+    "hits": [
+      "日报",
+      "日报",
+      "月报"
+    ],
+    "job_events": [],
+    "prior_hits": 1,
+    "prior_hits_after_onset": 0,
+    "onset_to_last_old_hit_ms": -193.43,
+    "onset_to_fast_brake_ms": null,
+    "onset_to_activity_ms": 77.38,
+    "onset_to_cancel_request_ms": null,
+    "onset_to_first_exit_ms": null,
+    "end_to_target_ms": 287.1,
+    "overlap_requested": false,
+    "frames": {
+      "1": {
+        "prefetched": false,
+        "lead_before_final_ms": null,
+        "acquisition_ms": 63.69
+      },
+      "2": {
+        "prefetched": false,
+        "lead_before_final_ms": null,
+        "acquisition_ms": 61.3
+      }
+    },
+    "prepare_calls": 0,
+    "resolved": true,
+    "stopped_before_click": false,
+    "already_clicked": true,
+    "restored": true,
+    "end_to_restore_ms": 209.23,
+    "old_after_onset": false,
+    "end_to_verified_ms": 317.35
+  },
+  {
+    "trial": "daily",
+    "passed": true,
+    "transcript": [
+      "勾选日报"
+    ],
+    "hits": [
+      "日报"
+    ],
+    "job_events": [],
+    "prior_hits": 0,
+    "prior_hits_after_onset": 0,
+    "onset_to_last_old_hit_ms": null,
+    "onset_to_fast_brake_ms": null,
+    "onset_to_activity_ms": null,
+    "onset_to_cancel_request_ms": null,
+    "onset_to_first_exit_ms": null,
+    "end_to_target_ms": 191.75,
+    "overlap_requested": false,
+    "frames": {
+      "1": {
+        "prefetched": false,
+        "lead_before_final_ms": null,
+        "acquisition_ms": 61.12
+      }
+    },
+    "prepare_calls": 0,
+    "resolved": true,
+    "stopped_before_click": false,
+    "already_clicked": false,
+    "restored": false,
+    "end_to_restore_ms": null,
+    "old_after_onset": false,
+    "end_to_verified_ms": 215.98
+  },
+  {
+    "trial": "monthly",
+    "passed": true,
+    "transcript": [
+      "勾选月报"
+    ],
+    "hits": [
+      "月报"
+    ],
+    "job_events": [],
+    "prior_hits": 0,
+    "prior_hits_after_onset": 0,
+    "onset_to_last_old_hit_ms": null,
+    "onset_to_fast_brake_ms": null,
+    "onset_to_activity_ms": null,
+    "onset_to_cancel_request_ms": null,
+    "onset_to_first_exit_ms": null,
+    "end_to_target_ms": 202.0,
+    "overlap_requested": false,
+    "frames": {
+      "1": {
+        "prefetched": false,
+        "lead_before_final_ms": null,
+        "acquisition_ms": 60.67
+      }
+    },
+    "prepare_calls": 0,
+    "resolved": true,
+    "stopped_before_click": false,
+    "already_clicked": false,
+    "restored": false,
+    "end_to_restore_ms": null,
+    "old_after_onset": false,
+    "end_to_verified_ms": 230.95
+  }
+]

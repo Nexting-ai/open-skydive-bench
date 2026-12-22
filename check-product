@@ -61,11 +61,20 @@ targets=()
 if [[ $mode == pause-probe ]]; then targets=(--product BenchProbe); fi
 if [[ $mode == build-warm ]]; then
     targets=(--product BenchProbe -Xswiftc -DWARM_BENCH)
+    if [[ -f Sources/AssistantCore/VoiceStrategy.swift ]] && grep -q 'onFastBrake:' Sources/OpenSkydive/Dictation.swift; then
+        targets+=(-Xswiftc -DVOICE_STRATEGY)
+        if grep -q 'onPrepareFrame:' Sources/OpenSkydive/Dictation.swift; then
+            targets+=(-Xswiftc -DVOICE_PREFETCH)
+        fi
+    fi
     if [[ -f Sources/AssistantCore/DesktopJobs.swift ]] && grep -q 'func enqueueChecked' Sources/AssistantCore/AgentAccess.swift; then
         targets+=(-Xswiftc -DVERIFIED_JOBS)
     fi
     if grep -q 'public struct VoiceBindings' Sources/AssistantCore/*.swift; then
         targets+=(-Xswiftc -DWARM_BINDINGS)
+        if [[ -f Sources/AssistantCore/VoicePreparation.swift ]]; then
+            targets+=(-Xswiftc -DWARM_GATE)
+        fi
         if grep -q 'public struct SpeechRevisions' Sources/AssistantCore/*.swift &&
            grep -q 'newerActivity' Sources/OpenSkydive/VoiceAgent.swift; then
             targets+=(-Xswiftc -DSTREAM_TURNS)

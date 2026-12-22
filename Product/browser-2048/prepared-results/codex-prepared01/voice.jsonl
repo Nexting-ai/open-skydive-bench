@@ -1,0 +1,7 @@
+{"at":1544.0637824583337,"event":"connect"}
+{"at":1548.8298655000003,"event":"ready"}
+{"at":1565.1990958333338,"event":"preparedReady"}
+{"at":1570.7579131666671,"event":"audioEnd"}
+{"at":1571.3099628750003,"event":"final","text":"玩一下 2048连续走六步 ，尽量合并数字。"}
+{"at":1571.312209416667,"event":"attached"}
+{"at":1582.8002486666669,"event":"complete"}

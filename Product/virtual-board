@@ -119,6 +119,11 @@ def judge_plan(args, blue):
 def policy_payload(args):
     # Match the optional metadata accepted by the product's live schema.
     # It never changes the current action.
+    if 'voice_strategy' in args and (warm or (folder/'natural').is_file()):
+        args = dict(args)
+        validate_strategy(args.pop('voice_strategy'))
+        if 'continue_ids' in args:
+            raise ValueError('Ambiguous voice strategy')
     if 'continue_ids' in args and (warm or (folder/'natural').is_file()):
         args = dict(args)
         ids = args.pop('continue_ids')
@@ -163,10 +168,51 @@ def judge_policy(args):
     mark('verified')
 
 
+def validate_strategy(plan):
+    if not isinstance(plan, dict) or set(plan) != {'check', 'uncheck'}:
+        raise ValueError('Invalid voice strategy')
+    for ids in plan.values():
+        if (not isinstance(ids, list) or not all(isinstance(i, str) and 0 < len(i.encode()) <= 64 for i in ids)
+                or len(ids) != len(set(ids))):
+            raise ValueError('Invalid voice strategy IDs')
+    union = set(plan['check'] + plan['uncheck'])
+    if not 1 <= len(union) <= 16:
+        raise ValueError('Invalid voice strategy count')
+    return sorted(union)
+
+
+def comparison_payload(args, turn):
+    # Keep the original tool decision for an independent judge. Never infer a
+    # missing strategy from the requested action or the expected answers.
+    table = json.loads((folder/f'handles-{turn}.json').read_text())
+    out = dict(args)
+    plan = out.get('voice_strategy')
+    if plan is not None:
+        validate_strategy(plan)
+    if (folder/'continuation').exists() and (turn != 1 or not plan):
+        raise ValueError('A verified first-turn voice strategy is required')
+    if not isinstance(out.get('ids'), list):
+        raise ValueError('Missing IDs')
+    with (folder/f'decision-{turn}.json').open('x') as log:
+        json.dump({key: args[key] for key in ('ids', 'checked', 'voice_strategy') if key in args}, log)
+    try:
+        out['ids'] = [table[key] for key in args['ids']]
+        if plan is not None:
+            out['voice_strategy'] = {op: [table[key] for key in keys] for op, keys in plan.items()}
+    except (KeyError, TypeError) as exc:
+        raise ValueError('ID from another observation') from exc
+    return out
+
+
 def judge_warm(args, turn, result=None):
     # The model can offer bindings. Neither those IDs nor the requested IDs
     # determine the score. Only issued coordinates count.
+    if (folder/'comparison').exists():
+        args = comparison_payload(args, turn)
     ids = args.get('continue_ids')
+    strategy = args.get('voice_strategy')
+    if strategy is not None:
+        ids = validate_strategy(strategy)
     state = folder/'checks.json'
     checks = json.loads(state.read_text())
     if not isinstance(checks, list) or len(checks) != 6 or any(type(v) is not bool for v in checks):
@@ -188,6 +234,8 @@ def judge_warm(args, turn, result=None):
     checks[landed[0]] = True
     state.write_text(json.dumps(checks))
     if (folder/'continuation').is_file() and ids is not None:
+        if strategy is not None:
+            (folder/f'strategy-{turn}.json').write_text(json.dumps(strategy))
         (folder/f'bindings-{turn}.json').write_text(json.dumps(ids))
     mark('verified')
 

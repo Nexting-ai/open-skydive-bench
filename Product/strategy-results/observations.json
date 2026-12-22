@@ -1,0 +1,2007 @@
+{
+  "none-local60": {
+    "client": "none",
+    "arm": "offline",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "offline 1220341.3656372086\nend0 1220342.4703502504\ncandidate1 1220343.5062602086\nend1 1220343.8817163752\nstable1 1220343.9663332086\ntranscript 1 勾选每日新闻\nlocal1 1220343.9680693336\nopening1 1220343.968388167\nprescan1 1220343.9693038752\nframe1 1220344.030930042\ngranted1 1220344.0310337087\nissued 1220344.0662500835 0.125 0.265625\nstate 1 010000\nlocalVerified1 1220344.0866567502\ndone1 1220344.1018251253\ncandidate2 1220346.2546912087\nend2 1220346.2734568752\nstable2 1220346.3492459168\ntranscript 2 勾选天气预报。\nlocal2 1220346.3506780835\nopening2 1220346.3508271254\nprescan2 1220346.3515154587\nframe2 1220346.4117577502\ngranted2 1220346.4118210003\nissued 1220346.4467027085 0.125 0.546875\nstate 2 010100\nlocalVerified2 1220346.4675995002\ndone2 1220346.4737340836\nend3 1220348.6443825003\ncandidate3 1220348.6735627502\nstable3 1220348.7206991669\ntranscript 3 勾选体育新闻。\nlocal3 1220348.7224717087\nopening3 1220348.722664417\nprescan3 1220348.7234785836\nframe3 1220348.7846097504\ngranted3 1220348.7847251252\nissued 1220348.8197516669 0.125 0.125\nstate 3 110100\nlocalVerified3 1220348.8390920002\ndone3 1220348.8445855002\ncandidate4 1220350.9971287502\nend4 1220351.0603356252\nstable4 1220351.1415417502\ntranscript 4 勾选电影推荐。\nlocal4 1220351.1436934585\nopening4 1220351.1439518752\nprescan4 1220351.1448675003\nframe4 1220351.2079660837\ngranted4 1220351.2080437087\nissued 1220351.2421539587 0.125 0.40625\nstate 4 111100\nlocalVerified4 1220351.2627704586\ndone4 1220351.2795745835\nofflineComplete 1220351.3002346253\n",
+    "actions": "",
+    "handles": {},
+    "decisions": {},
+    "strategies": {},
+    "passed": true,
+    "build": "initial"
+  },
+  "codex-prep60": {
+    "client": "codex",
+    "arm": "prepared",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220351.5733316252\nlaunched 1001\nready 1220362.2411401253\nend0 1220363.2968458335\nend1 1220364.708896542\nstable1 1220365.0722402919\ntranscript 1 勾选每日新闻\nopening1 1220365.0733576252\nframe1 1220365.137442417\ngranted1 1220365.137515042\npipe 1220365.1394536253\nreply 1220374.3325990837\nFAIL Unverified voice turn\n",
+    "actions": "opensky_start 1220374.344767875\nrejected 1220374.344942041\n",
+    "handles": {},
+    "decisions": {},
+    "strategies": {},
+    "passed": false,
+    "build": "initial"
+  },
+  "claude-prep60": {
+    "client": "claude",
+    "arm": "prepared",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220354.333368917\nlaunched 1001\nready 1220357.3063282503\nend0 1220358.3699582503\nend1 1220359.7819177087\nstable1 1220360.1544379168\ntranscript 1 勾选每日新闻。\nopening1 1220360.155295667\nframe1 1220360.217845917\ngranted1 1220360.2179209169\nattached 1220360.2236901252\npipe 1220360.2241744585\nreply 1220367.2257455003\ndone1 1220367.2476867503\nend2 1220369.4129117918\ncandidate2 1220369.4781804169\nstable2 1220369.4976015836\ntranscript 2 勾选天气预报\nlocal2 1220369.4991254585\nopening2 1220369.4992785002\nprescan2 1220369.5000419586\nframe2 1220369.5621989586\ngranted2 1220369.5622585835\nissued 1220369.5977173753 0.125 0.546875\nlocalVerified2 1220369.6181230836\ndone2 1220369.6332572503\ncandidate3 1220371.7619368753\nend3 1220371.8029166253\nstable3 1220371.877859792\ntranscript 3 勾选体育新闻。\nlocal3 1220371.8793245002\nopening3 1220371.879460667\nprescan3 1220371.8801653336\nframe3 1220371.9439338336\ngranted3 1220371.944044042\nissued 1220371.977752167 0.125 0.125\nlocalVerified3 1220371.997786667\ndone3 1220372.0041756253\ncandidate4 1220374.155304167\nend4 1220374.2188183337\nstable4 1220374.2952947502\ntranscript 4 勾选电影推荐。\nlocal4 1220374.2967425836\nopening4 1220374.2969073753\nprescan4 1220374.2975732086\nframe4 1220374.3601220003\ngranted4 1220374.360177917\nissued 1220374.3944492503 0.125 0.40625\nlocalVerified4 1220374.414692917\ndone4 1220374.4201443335\ntext5 1220374.4379277502\npipe 1220374.4390008335\nreply 1220375.5793419168\ndone5 1220375.5829520002\ntextOK 5 true\ntext6 1220375.5829951253\npipe 1220375.5841196252\nreply 1220376.6342740837\ndone6 1220376.6385213754\ntextOK 6 true\ntext7 1220376.6385578336\npipe 1220376.6395616252\nreply 1220377.6710070418\ndone7 1220377.6744801253\ntextOK 7 true\nsameProcess true 4 0\n",
+    "actions": "opensky_act 1220364.5785745\nclicked 1 1220364.758971792 1\nverified 1220364.779364416\n",
+    "handles": {
+      "1": {
+        "7D1DBFA8": "q1",
+        "10E10352": "k4",
+        "75DE6895": "r6",
+        "50663E5D": "z9",
+        "65988816": "a5",
+        "6E49E977": "t3"
+      }
+    },
+    "decisions": {
+      "1": {
+        "ids": [
+          "6E49E977"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "75DE6895",
+            "6E49E977",
+            "7D1DBFA8",
+            "50663E5D",
+            "65988816"
+          ],
+          "uncheck": [
+            "75DE6895",
+            "6E49E977",
+            "7D1DBFA8",
+            "50663E5D",
+            "65988816"
+          ]
+        }
+      }
+    },
+    "strategies": {
+      "1": {
+        "check": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ],
+        "uncheck": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ]
+      }
+    },
+    "passed": true,
+    "build": "initial"
+  },
+  "codex-live60": {
+    "client": "codex",
+    "arm": "online",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220380.0737859586\nlaunched 1001\nready 1220390.6930813752\nend0 1220391.7545435003\nend1 1220393.1657078753\nstable1 1220393.5308854587\ntranscript 1 勾选每日新闻。\nopening1 1220393.5316123753\nframe1 1220393.5958116252\ngranted1 1220393.595881917\npipe 1220393.597685917\nreply 1220400.4966102086\nFAIL Unverified voice turn\n",
+    "actions": "opensky_start 1220400.500724708\nrejected 1220400.500941416\n",
+    "handles": {},
+    "decisions": {},
+    "strategies": {},
+    "passed": false,
+    "build": "initial"
+  },
+  "claude-live60": {
+    "client": "claude",
+    "arm": "online",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220380.6553677085\nlaunched 1001\nready 1220383.478919917\nend0 1220384.5385679586\nend1 1220385.9505760835\nstable1 1220386.3198000835\ntranscript 1 勾选每日新闻。\nopening1 1220386.320974917\nframe1 1220386.383377042\ngranted1 1220386.3834504585\nattached 1220386.3911127085\npipe 1220386.3916563336\nreply 1220393.4505057086\ndone1 1220393.4703933753\nend2 1220395.6415963753\nstable2 1220396.1571584586\ntranscript 2 勾选天气预报。\nopening2 1220396.1578067502\nframe2 1220396.2187346253\ngranted2 1220396.2187961668\nattached 1220396.2234693752\npipe 1220396.223951417\nreply 1220402.0508071668\ndone2 1220402.0620011669\nend3 1220404.2320476254\nstable3 1220404.595167167\ntranscript 3 勾选体育新闻\nopening3 1220404.5958381253\nframe3 1220404.6565234587\ngranted3 1220404.6565678336\nattached 1220404.660621542\npipe 1220404.6610755003\nreply 1220410.1880502503\ndone3 1220410.2125524585\nend4 1220412.4275750003\nstable4 1220412.7852621253\ntranscript 4 勾选电影推荐。\nopening4 1220412.7859055835\nframe4 1220412.8487656252\ngranted4 1220412.8488177503\nattached 1220412.8531248753\npipe 1220412.8535651253\nreply 1220418.1130988337\ndone4 1220418.1286247086\ntext5 1220418.1445533752\npipe 1220418.145597542\nreply 1220419.0993006253\ndone5 1220419.107407417\ntextOK 5 true\ntext6 1220419.1074638753\npipe 1220419.1084795003\nreply 1220419.8453867086\ndone6 1220419.8537468335\ntextOK 6 true\ntext7 1220419.8538182087\npipe 1220419.8549168753\nreply 1220420.8228392503\ndone7 1220420.830609167\ntextOK 7 true\nsameProcess true 7 0\n",
+    "actions": "opensky_act 1220390.834687541\nclicked 1 1220391.0082526254 1\nverified 1220391.028297458\nopensky_act 1220399.469906833\nclicked 2 1220399.5573257504 3\nverified 1220399.577374041\nopensky_act 1220407.645528666\nclicked 3 1220407.7465700835 0\nverified 1220407.766765\nopensky_act 1220415.789246166\nclicked 4 1220415.8845686254 2\nverified 1220415.904329666\n",
+    "handles": {
+      "1": {
+        "60EFDC19": "z9",
+        "0E26D04F": "a5",
+        "58058F2C": "t3",
+        "4B35A7A7": "k4",
+        "80811F01": "r6",
+        "C415999B": "q1"
+      },
+      "2": {
+        "D1E77D2B": "k4",
+        "91E1F7E9": "r6",
+        "294538D9": "q1",
+        "7B44E7BF": "t3",
+        "1035C59F": "a5",
+        "D7F03F12": "z9"
+      },
+      "3": {
+        "9715E28C": "t3",
+        "74A1FACA": "r6",
+        "A671DA58": "z9",
+        "9F0C87F2": "k4",
+        "14605F40": "a5",
+        "012517FE": "q1"
+      },
+      "4": {
+        "1B84404A": "z9",
+        "5D8E4227": "t3",
+        "A4DD00F9": "a5",
+        "7B2CD98B": "k4",
+        "565A4D3A": "r6",
+        "40EE6445": "q1"
+      }
+    },
+    "decisions": {
+      "3": {
+        "ids": [
+          "74A1FACA"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "74A1FACA",
+            "9715E28C",
+            "012517FE",
+            "A671DA58",
+            "14605F40"
+          ],
+          "uncheck": [
+            "74A1FACA",
+            "9715E28C",
+            "012517FE",
+            "A671DA58",
+            "14605F40"
+          ]
+        }
+      },
+      "2": {
+        "ids": [
+          "D7F03F12"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "91E1F7E9",
+            "7B44E7BF",
+            "294538D9",
+            "D7F03F12",
+            "1035C59F"
+          ],
+          "uncheck": [
+            "91E1F7E9",
+            "7B44E7BF",
+            "294538D9",
+            "D7F03F12",
+            "1035C59F"
+          ]
+        }
+      },
+      "4": {
+        "ids": [
+          "40EE6445"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "565A4D3A",
+            "5D8E4227",
+            "40EE6445",
+            "1B84404A",
+            "A4DD00F9"
+          ],
+          "uncheck": [
+            "565A4D3A",
+            "5D8E4227",
+            "40EE6445",
+            "1B84404A",
+            "A4DD00F9"
+          ]
+        }
+      },
+      "1": {
+        "ids": [
+          "58058F2C"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "80811F01",
+            "58058F2C",
+            "C415999B",
+            "60EFDC19",
+            "0E26D04F"
+          ],
+          "uncheck": [
+            "80811F01",
+            "58058F2C",
+            "C415999B",
+            "60EFDC19",
+            "0E26D04F"
+          ]
+        }
+      }
+    },
+    "strategies": {},
+    "passed": true,
+    "build": "initial"
+  },
+  "codex-prepRetry": {
+    "client": "codex",
+    "arm": "prepared",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220459.147924667\nlaunched 1001\nready 1220469.6526725837\nend0 1220470.7202391669\nend1 1220472.131161667\nstable1 1220472.4983339587\ntranscript 1 勾选每日新闻。\nopening1 1220472.4994218335\nframe1 1220472.5633814586\ngranted1 1220472.563453292\npipe 1220472.5654573753\nreply 1220480.1977531253\nFAIL Unverified voice turn\n",
+    "actions": "opensky_start 1220480.202505125\nrejected 1220480.202691708\n",
+    "handles": {},
+    "decisions": {},
+    "strategies": {},
+    "passed": false,
+    "build": "initial"
+  },
+  "codex-liveRetry": {
+    "client": "codex",
+    "arm": "online",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220486.112809667\nlaunched 1001\nready 1220496.849186417\nend0 1220497.940433167\nend1 1220499.3518770835\nstable1 1220499.7730327502\ntranscript 1 勾选每日新闻。\nopening1 1220499.7740005837\nframe1 1220499.8344573753\ngranted1 1220499.8345248753\npipe 1220499.8365563753\nreply 1220506.410906167\nFAIL Unverified voice turn\n",
+    "actions": "opensky_start 1220506.417142875\nrejected 1220506.4173465\n",
+    "handles": {},
+    "decisions": {},
+    "strategies": {},
+    "passed": false,
+    "build": "initial"
+  },
+  "none-local40": {
+    "client": "none",
+    "arm": "offline",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "offline 1220542.5294058754\nend0 1220543.6150845836\ncandidate1 1220544.649073667\nend1 1220545.0268932502\nstable1 1220545.0909232085\ntranscript 1 勾选每日新闻\nlocal1 1220545.0925067086\nopening1 1220545.0927843752\nprescan1 1220545.0935599585\nframe1 1220545.1554633754\ngranted1 1220545.1555677503\nissued 1220545.1889521668 0.125 0.265625\nstate 1 010000\nlocalVerified1 1220545.2086755836\ndone1 1220545.227337167\ncandidate2 1220547.3768905003\nend2 1220547.398052417\nstable2 1220547.4595351252\ntranscript 2 勾选天气预报\nlocal2 1220547.4614387918\nopening2 1220547.461630917\nprescan2 1220547.462465792\nframe2 1220547.5248553336\ngranted2 1220547.5259590836\nissued 1220547.5604665836 0.125 0.546875\nstate 2 010100\nlocalVerified2 1220547.5812191253\ndone2 1220547.5975237503\nend3 1220549.769018417\ncandidate3 1220549.8007978753\nstable3 1220549.8297176668\ntranscript 3 勾选体育新闻。\nlocal3 1220549.8312624586\nopening3 1220549.8314015002\nprescan3 1220549.8321494586\nframe3 1220549.8957154586\ngranted3 1220549.8957764169\nissued 1220549.9294988753 0.125 0.125\nstate 3 110100\nlocalVerified3 1220549.9497559585\ndone3 1220549.9498117086\ncandidate4 1220552.1589842502\nend4 1220552.164933042\nstable4 1220552.2264057086\ntranscript 4 勾选电影推荐。\nlocal4 1220552.2279257502\nopening4 1220552.2280670002\nprescan4 1220552.2288028337\nframe4 1220552.289030667\ngranted4 1220552.2892173335\nissued 1220552.3245795837 0.125 0.40625\nstate 4 111100\nlocalVerified4 1220552.344341042\ndone4 1220552.3443942503\nofflineComplete 1220552.3617297919\n",
+    "actions": "",
+    "handles": {},
+    "decisions": {},
+    "strategies": {},
+    "passed": true,
+    "build": "revised"
+  },
+  "codex-prep40": {
+    "client": "codex",
+    "arm": "prepared",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220552.7886111669\nlaunched 1001\nready 1220563.4378477086\nend0 1220564.5071846254\nend1 1220565.917566167\nstable1 1220566.2818608335\ntranscript 1 勾选每日新闻\nopening1 1220566.282741292\nframe1 1220566.3442957087\ngranted1 1220566.344375167\nattached 1220566.356572917\npipe 1220566.3572431253\nreply 1220579.0493973335\ndone1 1220590.9422395003\nend2 1220593.1082368337\ncandidate2 1220593.1564223336\nstable2 1220593.1748304586\ntranscript 2 勾选天气预报\nlocal2 1220593.1764018752\nopening2 1220593.1765617502\nprescan2 1220593.177307542\nframe2 1220593.2377910835\ngranted2 1220593.237853792\nissued 1220593.2732816252 0.125 0.546875\nlocalVerified2 1220593.2930232503\ndone2 1220593.3083995003\nend3 1220595.478700542\ncandidate3 1220595.510252292\nstable3 1220595.541276542\ntranscript 3 勾选体育新闻。\nlocal3 1220595.5429121254\nopening3 1220595.5430541253\nprescan3 1220595.5438501253\nframe3 1220595.6040780419\ngranted3 1220595.6041305836\nissued 1220595.638730542 0.125 0.125\nlocalVerified3 1220595.6591097503\ndone3 1220595.659204542\ncandidate4 1220597.8705977919\nend4 1220597.8751295002\nstable4 1220597.936402917\ntranscript 4 勾选电影推荐。\nlocal4 1220597.938528417\nopening4 1220597.9386805003\nprescan4 1220597.9394106253\nframe4 1220598.001585542\ngranted4 1220598.0016383752\nissued 1220598.036049167 0.125 0.40625\nlocalVerified4 1220598.0563535837\ndone4 1220598.056450417\ntext5 1220598.0733862086\npipe 1220598.0744845003\nreply 1220603.857058167\ndone5 1220603.8654093335\ntextOK 5 true\ntext6 1220603.8654645002\npipe 1220603.866502917\nreply 1220609.6191383752\ndone6 1220609.633443167\ntextOK 6 true\ntext7 1220609.6334878753\npipe 1220609.6345626253\nreply 1220615.3874191253\ndone7 1220615.4026583752\ntextOK 7 true\nsameProcess true 4 0\n",
+    "actions": "opensky_act 1220584.990391208\nclicked 1 1220585.1089601254 1\nverified 1220585.130137083\n",
+    "handles": {
+      "1": {
+        "E8238138": "r6",
+        "DD37C838": "z9",
+        "7BE50C4F": "a5",
+        "2B4729AF": "t3",
+        "343067EC": "k4",
+        "AB9CBE1A": "q1"
+      }
+    },
+    "decisions": {
+      "1": {
+        "ids": [
+          "2B4729AF"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "E8238138",
+            "2B4729AF",
+            "AB9CBE1A",
+            "DD37C838",
+            "7BE50C4F"
+          ],
+          "uncheck": [
+            "E8238138",
+            "2B4729AF",
+            "AB9CBE1A",
+            "DD37C838",
+            "7BE50C4F"
+          ]
+        }
+      }
+    },
+    "strategies": {
+      "1": {
+        "check": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ],
+        "uncheck": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ]
+      }
+    },
+    "passed": true,
+    "build": "revised"
+  },
+  "none-pace40": {
+    "client": "none",
+    "arm": "offline",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": true,
+    "events": "offline 1220552.684628042\nend0 1220553.7828656253\ncandidate1 1220554.8160739585\nend1 1220555.1945832085\nstable1 1220555.2586237085\ntranscript 1 勾选每日新闻\nlocal1 1220555.2603087085\nopening1 1220555.2605731252\nprescan1 1220555.2614946254\nframe1 1220555.323468667\ngranted1 1220555.3235540837\nissued 1220555.3577810002 0.125 0.265625\nstate 1 010000\nlocalVerified1 1220555.3778888336\ndone1 1220555.3952514168\ncandidate2 1220557.5462686252\nend2 1220557.5660136254\nadvance2 1220557.5660559586\nstable2 1220557.6277034169\ntranscript 2 勾选天气预报\nlocal2 1220557.6294872086\nopening2 1220557.6296583335\nprescan2 1220557.6305273336\nframe2 1220557.690923417\ngranted2 1220557.6909997086\nissued 1220557.7270988752 0.125 0.546875\nstate 2 010100\nlocalVerified2 1220557.7476110419\ndone2 1220557.747629667\nend3 1220559.7369348337\nadvance3 1220559.7369593752\ncandidate3 1220559.7860966253\nstable3 1220559.8077312086\ntranscript 3 勾选体育新闻\nlocal3 1220559.8095172085\nopening3 1220559.8096818335\nprescan3 1220559.8104763753\nframe3 1220559.8712998752\ngranted3 1220559.8713595837\nissued 1220559.9049355837 0.125 0.125\nstate 3 110100\nlocalVerified3 1220559.9240529586\ndone3 1220559.9240640004\nend4 1220561.9529182087\ncandidate4 1220562.0008466253\nstable4 1220562.0255155836\ntranscript 4 勾选电影推荐。\nlocal4 1220562.0275230003\nopening4 1220562.0277889585\nprescan4 1220562.028614167\nframe4 1220562.090345667\ngranted4 1220562.0904137087\nissued 1220562.1260956253 0.125 0.40625\nstate 4 111100\nlocalVerified4 1220562.1480344585\ndone4 1220562.1531177503\nofflineComplete 1220562.1750091668\n",
+    "actions": "",
+    "handles": {},
+    "decisions": {},
+    "strategies": {},
+    "passed": true,
+    "build": "revised"
+  },
+  "claude-prep40": {
+    "client": "claude",
+    "arm": "prepared",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220555.807691542\nlaunched 1001\nready 1220558.7180092502\nend0 1220559.7989438337\nend1 1220561.2102651668\nstable1 1220561.574519292\ntranscript 1 勾选每日新闻\nopening1 1220561.5753218336\nframe1 1220561.6369779585\ngranted1 1220561.6370520836\nattached 1220561.643819917\npipe 1220561.6443727086\nreply 1220567.7111489587\ndone1 1220567.7547635837\nend2 1220569.9212445002\ncandidate2 1220569.9684330835\nstable2 1220569.9864589586\ntranscript 2 勾选天气预报\nlocal2 1220569.9884367504\nopening2 1220569.988641042\nprescan2 1220569.9899802087\nframe2 1220570.0512707087\ngranted2 1220570.0513313753\nissued 1220570.0854482502 0.125 0.546875\nlocalVerified2 1220570.1050067502\ndone2 1220570.1216592086\nend3 1220572.2912680004\ncandidate3 1220572.3246471253\nstable3 1220572.3578835002\ntranscript 3 勾选体育新闻。\nlocal3 1220572.360043667\nopening3 1220572.3602507086\nprescan3 1220572.3611779169\nframe3 1220572.4231424585\ngranted3 1220572.423203917\nissued 1220572.458194667 0.125 0.125\nlocalVerified3 1220572.4793004587\ndone3 1220572.4924127504\ncandidate4 1220574.6489524585\nend4 1220574.707187542\nstable4 1220574.7697092502\ntranscript 4 勾选电影推荐。\nlocal4 1220574.771859667\nopening4 1220574.7720719168\nprescan4 1220574.7730812086\nframe4 1220574.8347090003\ngranted4 1220574.8347662503\nissued 1220574.869542417 0.125 0.40625\nlocalVerified4 1220574.8902896252\ndone4 1220574.9077398754\ntext5 1220574.936799042\npipe 1220574.938206042\nreply 1220575.8370899586\ndone5 1220575.842885417\ntextOK 5 true\ntext6 1220575.8429390837\npipe 1220575.844597417\nreply 1220576.5653585836\ndone6 1220576.576088542\ntextOK 6 true\ntext7 1220576.576139042\npipe 1220576.5779930002\nreply 1220577.366683167\ndone7 1220577.376068167\ntextOK 7 true\nsameProcess true 4 0\n",
+    "actions": "opensky_act 1220565.535196791\nclicked 1 1220565.7547604586 1\nverified 1220565.775267208\n",
+    "handles": {
+      "1": {
+        "36F27620": "k4",
+        "F77F02A2": "r6",
+        "C906620B": "t3",
+        "1ACA111D": "q1",
+        "1C63BC2B": "z9",
+        "1B7E6EF5": "a5"
+      }
+    },
+    "decisions": {
+      "1": {
+        "ids": [
+          "C906620B"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "F77F02A2",
+            "C906620B",
+            "1ACA111D",
+            "1C63BC2B",
+            "1B7E6EF5"
+          ],
+          "uncheck": [
+            "F77F02A2",
+            "C906620B",
+            "1ACA111D",
+            "1C63BC2B",
+            "1B7E6EF5"
+          ]
+        }
+      }
+    },
+    "strategies": {
+      "1": {
+        "check": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ],
+        "uncheck": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ]
+      }
+    },
+    "passed": true,
+    "build": "revised"
+  },
+  "claude-live40": {
+    "client": "claude",
+    "arm": "online",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220580.8919767502\nlaunched 1001\nready 1220583.788745792\nend0 1220584.8526407504\nend1 1220586.263841417\nstable1 1220586.6317552086\ntranscript 1 勾选每日新闻。\nopening1 1220586.6325120002\nframe1 1220586.6965110002\ngranted1 1220586.6965739585\nattached 1220586.7031861253\npipe 1220586.7037455835\nreply 1220593.6328549169\ndone1 1220593.6633863335\nend2 1220595.8348415003\nstable2 1220596.355990792\ntranscript 2 勾选天气预报。\nopening2 1220596.356638667\nframe2 1220596.4199025836\ngranted2 1220596.4199591253\nattached 1220596.4248146252\npipe 1220596.4252739586\nreply 1220601.4717309587\ndone2 1220601.4952581252\nend3 1220603.6653272086\nstable3 1220604.0194120419\ntranscript 3 勾旋体育新闻。\nineligible 3\nFAIL Unexpected session change\n",
+    "actions": "opensky_act 1220590.745314375\nclicked 1 1220590.9874676252 1\nverified 1220591.008081875\nopensky_act 1220599.404041291\nclicked 2 1220599.5108740418 3\nverified 1220599.530409666\n",
+    "handles": {
+      "1": {
+        "67111346": "a5",
+        "E022B578": "t3",
+        "CCCB0561": "r6",
+        "4A907C1F": "z9",
+        "E0D5D26A": "k4",
+        "7B1390F9": "q1"
+      },
+      "2": {
+        "9A3249AC": "t3",
+        "EDF93EAE": "k4",
+        "A1F0BBC4": "q1",
+        "84576DDB": "a5",
+        "B9133C77": "r6",
+        "181FF1DE": "z9"
+      }
+    },
+    "decisions": {
+      "2": {
+        "ids": [
+          "181FF1DE"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "B9133C77",
+            "9A3249AC",
+            "A1F0BBC4",
+            "181FF1DE",
+            "84576DDB"
+          ],
+          "uncheck": [
+            "B9133C77",
+            "9A3249AC",
+            "A1F0BBC4",
+            "181FF1DE",
+            "84576DDB"
+          ]
+        }
+      },
+      "1": {
+        "ids": [
+          "E022B578"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "CCCB0561",
+            "E022B578",
+            "7B1390F9",
+            "4A907C1F",
+            "67111346"
+          ],
+          "uncheck": [
+            "CCCB0561",
+            "E022B578",
+            "7B1390F9",
+            "4A907C1F",
+            "67111346"
+          ]
+        }
+      }
+    },
+    "strategies": {},
+    "passed": false,
+    "build": "revised"
+  },
+  "codex-live40": {
+    "client": "codex",
+    "arm": "online",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220615.7896200418\nlaunched 1001\nready 1220616.729635167\nend0 1220617.8197166254\nend1 1220619.2305549586\nstable1 1220619.7557147918\ntranscript 1 勾选每日新闻\nopening1 1220619.756626792\nframe1 1220619.820845667\ngranted1 1220619.8209332502\nattached 1220619.8328683337\npipe 1220619.8334790003\nreply 1220634.788332542\ndone1 1220647.0308814587\nend2 1220649.201139417\nstable2 1220649.7192128752\ntranscript 2 勾选天气预报。\nopening2 1220649.7199405837\nframe2 1220649.7821115002\ngranted2 1220649.7821672086\nattached 1220649.7882791252\npipe 1220649.7887719169\nreply 1220659.6468868337\ndone2 1220665.5015491252\nend3 1220667.6720518752\nstable3 1220668.0342517502\ntranscript 3 勾选体育新闻。\nopening3 1220668.0349127504\nframe3 1220668.0953768753\ngranted3 1220668.095420917\nattached 1220668.1013032086\npipe 1220668.1018148337\nreply 1220673.8803246669\ndone3 1220680.9930897085\nend4 1220683.2086780835\nstable4 1220683.5676508336\ntranscript 4 勾选电影推荐。\nopening4 1220683.568555292\nframe4 1220683.630730542\ngranted4 1220683.6308105004\nattached 1220683.6402336669\npipe 1220683.6410200836\nreply 1220689.8360963752\ndone4 1220695.7690377503\ntext5 1220695.8083232918\npipe 1220695.8100018336\nreply 1220701.511503792\ndone5 1220701.541491667\ntextOK 5 true\ntext6 1220701.5415513336\npipe 1220701.5433355418\nreply 1220707.3603702085\ndone6 1220707.3920355004\ntextOK 6 true\ntext7 1220707.392350167\npipe 1220707.3938337087\nreply 1220713.1732220836\ndone7 1220713.2582836254\ntextOK 7 true\nsameProcess true 7 0\n",
+    "actions": "opensky_act 1220640.853805875\nclicked 1 1220640.9716422919 1\nverified 1220640.992796166\nopensky_act 1220659.653940875\nclicked 2 1220659.788385917 3\nverified 1220659.809257333\nopensky_act 1220674.601893166\nclicked 3 1220674.7301122502 0\nverified 1220674.750127916\nopensky_act 1220689.854279208\nclicked 4 1220690.014092417 2\nverified 1220690.035728416\n",
+    "handles": {
+      "1": {
+        "46AA60DA": "z9",
+        "A1D89B87": "r6",
+        "D3E81866": "t3",
+        "850D710B": "k4",
+        "6B3B72FF": "q1",
+        "6E9E9755": "a5"
+      },
+      "2": {
+        "3FA1CBEB": "q1",
+        "9D0A8B52": "a5",
+        "D7A0EE3C": "r6",
+        "804391AC": "k4",
+        "1E9AA751": "z9",
+        "B05E8508": "t3"
+      },
+      "3": {
+        "24909C05": "a5",
+        "1A42A3CD": "r6",
+        "BEBF898E": "t3",
+        "E21168EF": "k4",
+        "221F6F53": "z9",
+        "9F162EF1": "q1"
+      },
+      "4": {
+        "4FDF1C57": "q1",
+        "C4E4FF9A": "r6",
+        "4527063F": "t3",
+        "1D8DE874": "a5",
+        "D58A72DE": "z9",
+        "F7768BEC": "k4"
+      }
+    },
+    "decisions": {
+      "3": {
+        "ids": [
+          "1A42A3CD"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "1A42A3CD",
+            "BEBF898E",
+            "9F162EF1",
+            "221F6F53",
+            "24909C05"
+          ],
+          "uncheck": [
+            "1A42A3CD",
+            "BEBF898E",
+            "9F162EF1",
+            "221F6F53",
+            "24909C05"
+          ]
+        }
+      },
+      "2": {
+        "ids": [
+          "1E9AA751"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "D7A0EE3C",
+            "B05E8508",
+            "3FA1CBEB",
+            "1E9AA751",
+            "9D0A8B52"
+          ],
+          "uncheck": [
+            "D7A0EE3C",
+            "B05E8508",
+            "3FA1CBEB",
+            "1E9AA751",
+            "9D0A8B52"
+          ]
+        }
+      },
+      "4": {
+        "ids": [
+          "4FDF1C57"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "C4E4FF9A",
+            "4527063F",
+            "4FDF1C57",
+            "D58A72DE",
+            "1D8DE874"
+          ],
+          "uncheck": [
+            "C4E4FF9A",
+            "4527063F",
+            "4FDF1C57",
+            "D58A72DE",
+            "1D8DE874"
+          ]
+        }
+      },
+      "1": {
+        "ids": [
+          "D3E81866"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "A1D89B87",
+            "D3E81866",
+            "6B3B72FF",
+            "46AA60DA",
+            "6E9E9755"
+          ],
+          "uncheck": [
+            "A1D89B87",
+            "D3E81866",
+            "6B3B72FF",
+            "46AA60DA",
+            "6E9E9755"
+          ]
+        }
+      }
+    },
+    "strategies": {},
+    "passed": true,
+    "build": "revised"
+  },
+  "none-offline": {
+    "client": "none",
+    "arm": "offline",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "offline 1220687.3942403337\nend0 1220688.4872504587\ncandidate1 1220689.5220155837\nend1 1220689.8979872086\nstable1 1220689.9663499587\ntranscript 1 勾选每日新闻\nlocal1 1220689.968991167\nopening1 1220689.9693582086\nprescan1 1220689.9703552085\nframe1 1220690.0324983753\ngranted1 1220690.0325995004\nissued 1220690.0688023753 0.125 0.265625\nstate 1 010000\nlocalVerified1 1220690.0894566253\ndone1 1220690.0985210836\ncandidate2 1220692.2520148752\nend2 1220692.2692518337\nstable2 1220692.3300395003\ntranscript 2 勾选天气预报\nlocal2 1220692.3318755836\nopening2 1220692.3320770836\nprescan2 1220692.3329547085\nframe2 1220692.3932035835\ngranted2 1220692.3932738754\nissued 1220692.4296893752 0.125 0.546875\nstate 2 010100\nlocalVerified2 1220692.4506140836\ndone2 1220692.4506870836\nend3 1220694.6201892085\ncandidate3 1220694.652522167\nstable3 1220694.681401417\ntranscript 3 勾选体育新闻。\nlocal3 1220694.6838791668\nopening3 1220694.6841216253\nprescan3 1220694.6850911253\nframe3 1220694.7486023337\ngranted3 1220694.7486720004\nissued 1220694.7850098335 0.125 0.125\nstate 3 110100\nlocalVerified3 1220694.806007417\ndone3 1220694.8194066253\ncandidate4 1220696.9768509169\nend4 1220697.035564542\nstable4 1220697.1088470418\ntranscript 4 勾选电影推荐。\nlocal4 1220697.1109786252\nopening4 1220697.1111696253\nprescan4 1220697.1122213337\nframe4 1220697.1732338336\ngranted4 1220697.1733184585\nissued 1220697.2081366254 0.125 0.40625\nstate 4 111100\nlocalVerified4 1220697.2288223752\ndone4 1220697.236194917\nofflineComplete 1220697.2650482503\n",
+    "actions": "",
+    "handles": {},
+    "decisions": {},
+    "strategies": {},
+    "passed": true,
+    "build": "brake"
+  },
+  "none-paced": {
+    "client": "none",
+    "arm": "offline",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": true,
+    "events": "offline 1220697.8961310836\nend0 1220699.0015278752\ncandidate1 1220700.0396500835\nend1 1220700.4126842918\nstable1 1220700.483961917\ntranscript 1 勾选每日新闻\nlocal1 1220700.4858528753\nopening1 1220700.4861800002\nprescan1 1220700.4870582502\nframe1 1220700.5512510003\ngranted1 1220700.5513310418\nissued 1220700.5875973753 0.125 0.265625\nstate 1 010000\nlocalVerified1 1220700.6091477086\ndone1 1220700.6129353335\ncandidate2 1220702.7647969585\nend2 1220702.7832096252\nadvance2 1220702.783244792\nstable2 1220702.8519963752\ntranscript 2 勾选天气预报\nlocal2 1220702.8539727503\nopening2 1220702.8542154168\nprescan2 1220702.8550899585\nframe2 1220702.915947292\ngranted2 1220702.9160091253\nissued 1220702.951669542 0.125 0.546875\nstate 2 010100\nlocalVerified2 1220702.9717930837\ndone2 1220702.971814167\nend3 1220704.9542474586\nadvance3 1220704.954312667\ncandidate3 1220705.0069702086\nstable3 1220705.030218167\ntranscript 3 勾选体育新闻\nlocal3 1220705.0320132503\nopening3 1220705.0322314587\nprescan3 1220705.0331236252\nframe3 1220705.0934980835\ngranted3 1220705.0936288335\nissued 1220705.1280788754 0.125 0.125\nstate 3 110100\nlocalVerified3 1220705.149489542\ndone3 1220705.149508417\nend4 1220707.1705819585\ncandidate4 1220707.2196533752\nstable4 1220707.2448531669\ntranscript 4 勾选电影推荐。\nlocal4 1220707.2470755002\nopening4 1220707.2480417085\nprescan4 1220707.2491185002\nframe4 1220707.309844167\ngranted4 1220707.3099073754\nissued 1220707.3443133752 0.125 0.40625\nstate 4 111100\nlocalVerified4 1220707.365351167\ndone4 1220707.370573167\nofflineComplete 1220707.3973480836\n",
+    "actions": "",
+    "handles": {},
+    "decisions": {},
+    "strategies": {},
+    "passed": true,
+    "build": "brake"
+  },
+  "codex-prepared": {
+    "client": "codex",
+    "arm": "prepared",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220698.0287814168\nlaunched 1001\nready 1220709.091463167\nend0 1220710.2100858754\nend1 1220711.6208221253\nstable1 1220711.9913555419\ntranscript 1 勾选每日新闻。\nopening1 1220711.9922113337\nframe1 1220712.0548010836\ngranted1 1220712.0550072086\nattached 1220712.1585798336\npipe 1220712.159512792\nreply 1220723.3968768753\ndone1 1220735.4873925003\nend2 1220737.6524935418\ncandidate2 1220737.7010418335\nstable2 1220737.7234710003\ntranscript 2 勾选天气预报\nlocal2 1220737.7255917087\nopening2 1220737.7257755003\nprescan2 1220737.7268112502\nframe2 1220737.788912792\ngranted2 1220737.7889794586\nissued 1220737.8241423336 0.125 0.546875\nlocalVerified2 1220737.8443003753\ndone2 1220737.852299042\nend3 1220740.0229077085\ncandidate3 1220740.0554523335\nstable3 1220740.0859492086\ntranscript 3 勾选体育新闻。\nlocal3 1220740.0879260004\nopening3 1220740.088102917\nprescan3 1220740.0890433337\nframe3 1220740.1499222086\ngranted3 1220740.1499770836\nissued 1220740.184479042 0.125 0.125\nlocalVerified3 1220740.204432667\ndone3 1220740.2045544586\ncandidate4 1220742.413721917\nend4 1220742.4199032502\nstable4 1220742.4804980836\ntranscript 4 勾选电影推荐。\nlocal4 1220742.4821278336\nopening4 1220742.4822797086\nprescan4 1220742.4830075419\nframe4 1220742.5464553752\ngranted4 1220742.5465205002\nissued 1220742.5809416252 0.125 0.40625\nlocalVerified4 1220742.6167345003\ndone4 1220742.6198685418\ntext5 1220742.636810792\npipe 1220742.637922417\nreply 1220748.9448338752\ndone5 1220748.9931284585\ntextOK 5 true\ntext6 1220748.9931758752\npipe 1220748.9946613335\nreply 1220755.1376638336\ndone6 1220755.1895480002\ntextOK 6 true\ntext7 1220755.189587917\npipe 1220755.1911608754\nreply 1220760.6149402086\ndone7 1220760.6491263753\ntextOK 7 true\nsameProcess true 4 0\n",
+    "actions": "opensky_act 1220729.413305875\nclicked 1 1220729.700734167 1\nverified 1220729.726058458\n",
+    "handles": {
+      "1": {
+        "F6EFF4AD": "r6",
+        "95857458": "z9",
+        "EA3368A7": "k4",
+        "FECD1D08": "a5",
+        "D4D64F43": "q1",
+        "EC7DB504": "t3"
+      }
+    },
+    "decisions": {
+      "1": {
+        "ids": [
+          "EC7DB504"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "F6EFF4AD",
+            "EC7DB504",
+            "D4D64F43",
+            "95857458",
+            "FECD1D08"
+          ],
+          "uncheck": [
+            "F6EFF4AD",
+            "EC7DB504",
+            "D4D64F43",
+            "95857458",
+            "FECD1D08"
+          ]
+        }
+      }
+    },
+    "strategies": {
+      "1": {
+        "check": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ],
+        "uncheck": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ]
+      }
+    },
+    "passed": true,
+    "build": "brake"
+  },
+  "claude-prepared": {
+    "client": "claude",
+    "arm": "prepared",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220701.527564917\nlaunched 1001\nready 1220706.7664320003\nend0 1220707.860487167\nend1 1220709.271087542\nstable1 1220709.6443970837\ntranscript 1 勾选每日新闻。\nopening1 1220709.702780292\nframe1 1220709.7697587502\ngranted1 1220709.770485542\nattached 1220709.787132042\npipe 1220709.788035542\nreply 1220716.8559278753\ndone1 1220716.876047167\nend2 1220719.0415625002\ncandidate2 1220719.090867417\nstable2 1220719.1151060003\ntranscript 2 勾选天气预报\nlocal2 1220719.1173055002\nopening2 1220719.1174708754\nprescan2 1220719.1184940836\nframe2 1220719.1813890836\ngranted2 1220719.1814560003\nissued 1220719.2162162503 0.125 0.546875\nlocalVerified2 1220719.237365167\ndone2 1220719.2424244585\nend3 1220721.4134250002\ncandidate3 1220721.4468196253\nstable3 1220721.4798229586\ntranscript 3 勾选体育新闻。\nlocal3 1220721.4816811252\nopening3 1220721.4818948752\nprescan3 1220721.4827309586\nframe3 1220721.545090417\ngranted3 1220721.545154292\nissued 1220721.5804512086 0.125 0.125\nlocalVerified3 1220721.6011729585\ndone3 1220721.6132428336\ncandidate4 1220723.7680385003\nend4 1220723.828824292\nstable4 1220723.8936900003\ntranscript 4 勾选电影推荐。\nlocal4 1220723.895875792\nopening4 1220723.8960567503\nprescan4 1220723.8972128753\nframe4 1220723.960863292\ngranted4 1220723.9609128754\nissued 1220723.9969612919 0.125 0.40625\nlocalVerified4 1220724.0180302502\ndone4 1220724.029649917\ntext5 1220724.0561071252\npipe 1220724.0573471254\nreply 1220725.211651667\ndone5 1220725.223285917\ntextOK 5 true\ntext6 1220725.223378917\npipe 1220725.2249159587\nreply 1220726.0532183752\ndone6 1220726.0614943337\ntextOK 6 true\ntext7 1220726.0615302504\npipe 1220726.063086792\nreply 1220726.790049792\ndone7 1220726.8076195002\ntextOK 7 true\nsameProcess true 4 0\n",
+    "actions": "opensky_act 1220713.893584958\nclicked 1 1220714.1317827504 1\nverified 1220714.168860625\n",
+    "handles": {
+      "1": {
+        "BB5562FD": "a5",
+        "5085E3DD": "k4",
+        "E0E6FCBA": "r6",
+        "9ACC030B": "z9",
+        "D82CBA95": "q1",
+        "5A988CBA": "t3"
+      }
+    },
+    "decisions": {
+      "1": {
+        "ids": [
+          "5A988CBA"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "E0E6FCBA",
+            "5A988CBA",
+            "D82CBA95",
+            "9ACC030B",
+            "BB5562FD"
+          ],
+          "uncheck": [
+            "E0E6FCBA",
+            "5A988CBA",
+            "D82CBA95",
+            "9ACC030B",
+            "BB5562FD"
+          ]
+        }
+      }
+    },
+    "strategies": {
+      "1": {
+        "check": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ],
+        "uncheck": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ]
+      }
+    },
+    "passed": true,
+    "build": "brake"
+  },
+  "codex-pace40": {
+    "client": "codex",
+    "arm": "prepared",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": true,
+    "events": "connect 1220714.4253753752\nlaunched 1001\nready 1220725.5034267502\nend0 1220726.614587167\nend1 1220728.0256472502\nstable1 1220728.3994678752\ntranscript 1 勾选每日新闻\nopening1 1220728.4007653336\nframe1 1220728.461891292\ngranted1 1220728.4619895003\nattached 1220728.4780360418\npipe 1220728.4791591254\nreply 1220737.2740261252\ndone1 1220748.6326012919\ncandidate2 1220750.544908917\nend2 1220750.796543792\nadvance2 1220750.7965918754\nstable2 1220750.8633484587\ntranscript 2 勾选天气预报\nlocal2 1220750.8653572085\nopening2 1220750.8655513336\nprescan2 1220750.866508792\nframe2 1220750.927888917\ngranted2 1220750.927953292\nissued 1220750.9626623336 0.125 0.546875\nlocalVerified2 1220750.9835753753\ndone2 1220750.9836056253\nend3 1220752.9673660002\nadvance3 1220752.967406167\ncandidate3 1220753.0231723753\nstable3 1220753.0462197503\ntranscript 3 勾选体育新闻\nlocal3 1220753.0483835002\nopening3 1220753.0486482086\nprescan3 1220753.0496654585\nframe3 1220753.1101028752\ngranted3 1220753.110175917\nissued 1220753.1451878753 0.125 0.125\nlocalVerified3 1220753.1663934586\ndone3 1220753.1664219587\nend4 1220755.1837269587\ncandidate4 1220755.2351145835\nstable4 1220755.2591052502\ntranscript 4 勾选电影推荐。\nlocal4 1220755.2609342502\nopening4 1220755.2611471252\nprescan4 1220755.2619882086\nframe4 1220755.3237389587\ngranted4 1220755.3238105837\nissued 1220755.3601779586 0.125 0.40625\nlocalVerified4 1220755.3833610003\ndone4 1220755.3839026669\ntext5 1220755.411383542\npipe 1220755.4129162503\nreply 1220761.1412748336\ndone5 1220761.1711969585\ntextOK 5 true\ntext6 1220761.171253542\npipe 1220761.1727337085\nreply 1220766.9122243752\ndone6 1220767.0073369169\ntextOK 6 true\ntext7 1220767.007381667\npipe 1220767.0088688335\nreply 1220772.5006685837\ndone7 1220772.5257826669\ntextOK 7 true\nsameProcess true 4 0\n",
+    "actions": "opensky_act 1220742.802623083\nclicked 1 1220742.9386694585 1\nverified 1220742.959244833\n",
+    "handles": {
+      "1": {
+        "7067AFC4": "q1",
+        "22991D02": "t3",
+        "ED72A4D2": "a5",
+        "E185981F": "k4",
+        "1F72B8EE": "z9",
+        "C8670AAB": "r6"
+      }
+    },
+    "decisions": {
+      "1": {
+        "ids": [
+          "22991D02"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "C8670AAB",
+            "22991D02",
+            "7067AFC4",
+            "1F72B8EE",
+            "ED72A4D2"
+          ],
+          "uncheck": [
+            "C8670AAB",
+            "22991D02",
+            "7067AFC4",
+            "1F72B8EE",
+            "ED72A4D2"
+          ]
+        }
+      }
+    },
+    "strategies": {
+      "1": {
+        "check": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ],
+        "uncheck": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ]
+      }
+    },
+    "passed": true,
+    "build": "revised"
+  },
+  "claude-online": {
+    "client": "claude",
+    "arm": "online",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220730.6105478753\nlaunched 1001\nready 1220734.150309417\nend0 1220735.2711352087\nend1 1220736.6820876668\nstable1 1220737.0578594168\ntranscript 1 勾选每日新闻。\nopening1 1220737.0588133752\nframe1 1220737.1209134585\ngranted1 1220737.1209743752\nattached 1220737.1292493336\npipe 1220737.1299518335\nreply 1220743.902834917\ndone1 1220743.9230020002\nend2 1220746.0931390002\nstable2 1220746.6212475002\ntranscript 2 勾选天气预报\nopening2 1220746.6220510004\nframe2 1220746.684374167\ngranted2 1220746.6845835836\nattached 1220746.6938700837\npipe 1220746.694614792\nreply 1220752.1400302502\ndone2 1220752.1541973336\nend3 1220754.3247587502\nstable3 1220754.6887938336\ntranscript 3 勾选体育新闻。\nopening3 1220754.689856167\nframe3 1220754.752882167\ngranted3 1220754.7529512919\nattached 1220754.7591567086\npipe 1220754.7597801252\nreply 1220759.8161551252\ndone3 1220759.8249940835\nend4 1220762.0407376252\nstable4 1220762.4100396254\ntranscript 4 勾选电影推荐。\nopening4 1220762.4109501669\nframe4 1220762.4737202085\ngranted4 1220762.473846792\nattached 1220762.4794508752\npipe 1220762.4801632504\nreply 1220768.2032568336\ndone4 1220768.2211017502\ntext5 1220768.247902042\npipe 1220768.2494871253\nreply 1220769.0406802918\ndone5 1220769.0460098337\ntextOK 5 true\ntext6 1220769.0460667503\npipe 1220769.0471332502\nreply 1220771.445517792\ndone6 1220771.4577259587\ntextOK 6 true\ntext7 1220771.4577775002\npipe 1220771.4588524168\nreply 1220772.4260120837\ndone7 1220772.4400514169\ntextOK 7 true\nsameProcess true 7 0\n",
+    "actions": "opensky_act 1220741.161406625\nclicked 1 1220741.3549140003 1\nverified 1220741.375523541\nopensky_act 1220749.873996333\nclicked 2 1220750.0932595837 3\nverified 1220750.114504791\nopensky_act 1220757.502493583\nclicked 3 1220757.7227447503 0\nverified 1220757.744895875\nopensky_act 1220765.586863041\nclicked 4 1220765.7389085002 2\nverified 1220765.763031333\n",
+    "handles": {
+      "1": {
+        "3D65FADC": "a5",
+        "1486DBC5": "t3",
+        "A3655C51": "q1",
+        "8E8EDC83": "k4",
+        "C5E3D05A": "z9",
+        "BA1F7EFA": "r6"
+      },
+      "2": {
+        "AEC7C125": "a5",
+        "0138811B": "r6",
+        "4CCC47DA": "k4",
+        "84421699": "q1",
+        "37E6D844": "t3",
+        "4BAA67AE": "z9"
+      },
+      "3": {
+        "367C3638": "k4",
+        "A72FE1CA": "t3",
+        "CC3AAC8C": "a5",
+        "A8245CAB": "q1",
+        "2DA3C6BE": "z9",
+        "968156EB": "r6"
+      },
+      "4": {
+        "886773C4": "k4",
+        "A9CB228B": "q1",
+        "2F5B0BEE": "r6",
+        "FCC7BD3C": "a5",
+        "595E45E4": "t3",
+        "376B56B9": "z9"
+      }
+    },
+    "decisions": {
+      "3": {
+        "ids": [
+          "968156EB"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "968156EB",
+            "A72FE1CA",
+            "A8245CAB",
+            "2DA3C6BE",
+            "CC3AAC8C"
+          ],
+          "uncheck": [
+            "968156EB",
+            "A72FE1CA",
+            "A8245CAB",
+            "2DA3C6BE",
+            "CC3AAC8C"
+          ]
+        }
+      },
+      "2": {
+        "ids": [
+          "4BAA67AE"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "0138811B",
+            "37E6D844",
+            "84421699",
+            "4BAA67AE",
+            "AEC7C125"
+          ],
+          "uncheck": [
+            "0138811B",
+            "37E6D844",
+            "84421699",
+            "4BAA67AE",
+            "AEC7C125"
+          ]
+        }
+      },
+      "4": {
+        "ids": [
+          "A9CB228B"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "2F5B0BEE",
+            "595E45E4",
+            "A9CB228B",
+            "376B56B9",
+            "FCC7BD3C"
+          ],
+          "uncheck": [
+            "2F5B0BEE",
+            "595E45E4",
+            "A9CB228B",
+            "376B56B9",
+            "FCC7BD3C"
+          ]
+        }
+      },
+      "1": {
+        "ids": [
+          "1486DBC5"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "BA1F7EFA",
+            "1486DBC5",
+            "A3655C51",
+            "C5E3D05A",
+            "3D65FADC"
+          ],
+          "uncheck": [
+            "BA1F7EFA",
+            "1486DBC5",
+            "A3655C51",
+            "C5E3D05A",
+            "3D65FADC"
+          ]
+        }
+      }
+    },
+    "strategies": {},
+    "passed": true,
+    "build": "brake"
+  },
+  "codex-online": {
+    "client": "codex",
+    "arm": "online",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220761.4939768752\nlaunched 1001\nready 1220762.855088417\nend0 1220763.9770715835\nend1 1220765.3881440002\nstable1 1220765.7594916252\ntranscript 1 勾选每日新闻\nopening1 1220765.7607195836\nframe1 1220765.8242627087\ngranted1 1220765.8243298752\nattached 1220765.8385409587\npipe 1220765.8394221254\nreply 1220778.1740357087\ndone1 1220792.5079227085\nend2 1220794.6791678753\nstable2 1220795.2048373336\ntranscript 2 勾选天气预报。\nopening2 1220795.2061553753\nframe2 1220795.2703050836\ngranted2 1220795.2703658335\nattached 1220795.2789388753\npipe 1220795.2795501254\nreply 1220800.988732667\ndone2 1220806.8394700836\nend3 1220809.0100851252\nstable3 1220809.380107042\ntranscript 3 勾选体育新闻。\nopening3 1220809.3809914587\nframe3 1220809.443685042\ngranted3 1220809.4437453754\nattached 1220809.4524708753\npipe 1220809.4531993335\nreply 1220815.1446455836\ndone3 1220820.9292958754\nend4 1220823.145562542\nstable4 1220823.5123927086\ntranscript 4 勾选电影推荐。\nopening4 1220823.513277792\nframe4 1220823.5773623337\ngranted4 1220823.5774280003\nattached 1220823.5856051252\npipe 1220823.5863077086\nreply 1220830.3820530835\ndone4 1220836.166192167\ntext5 1220836.2048174168\npipe 1220836.2061281253\nreply 1220841.8846822085\ndone5 1220841.897418792\ntextOK 5 true\ntext6 1220841.8974897086\npipe 1220841.8986012086\nreply 1220847.3423862918\ndone6 1220847.3621421254\ntextOK 6 true\ntext7 1220847.3621877918\npipe 1220847.3633272504\nreply 1220852.892874417\ndone7 1220852.9077173336\ntextOK 7 true\nsameProcess true 7 0\n",
+    "actions": "opensky_act 1220786.302060875\nclicked 1 1220786.488064292 1\nverified 1220786.618388708\nopensky_act 1220801.001310583\nclicked 2 1220801.2617446668 3\nverified 1220801.296925125\nopensky_act 1220815.154778041\nclicked 3 1220815.3200344585 0\nverified 1220815.342391291\nopensky_act 1220830.390183083\nclicked 4 1220830.5451311253 2\nverified 1220830.566118208\n",
+    "handles": {
+      "1": {
+        "1B3A2FAC": "a5",
+        "7D2DB4C7": "q1",
+        "4948ABB2": "t3",
+        "0BC62BB8": "z9",
+        "7284D81A": "r6",
+        "F8B9B52B": "k4"
+      },
+      "2": {
+        "F9B49168": "a5",
+        "265493A4": "q1",
+        "7AB23A7D": "r6",
+        "90A314C9": "k4",
+        "A5A9B3EC": "z9",
+        "110FF630": "t3"
+      },
+      "3": {
+        "EC4DF2EA": "t3",
+        "3E1D88CD": "q1",
+        "0FFC848E": "k4",
+        "031655D5": "a5",
+        "7C05D835": "z9",
+        "A3F0C6D9": "r6"
+      },
+      "4": {
+        "04370D31": "k4",
+        "4E68C94A": "a5",
+        "0314B8B4": "r6",
+        "8474E8D0": "t3",
+        "F64E73F6": "z9",
+        "EAF989C5": "q1"
+      }
+    },
+    "decisions": {
+      "3": {
+        "ids": [
+          "A3F0C6D9"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "A3F0C6D9",
+            "EC4DF2EA",
+            "3E1D88CD",
+            "7C05D835",
+            "031655D5"
+          ],
+          "uncheck": [
+            "A3F0C6D9",
+            "EC4DF2EA",
+            "3E1D88CD",
+            "7C05D835",
+            "031655D5"
+          ]
+        }
+      },
+      "2": {
+        "ids": [
+          "A5A9B3EC"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "7AB23A7D",
+            "110FF630",
+            "265493A4",
+            "A5A9B3EC",
+            "F9B49168"
+          ],
+          "uncheck": [
+            "7AB23A7D",
+            "110FF630",
+            "265493A4",
+            "A5A9B3EC",
+            "F9B49168"
+          ]
+        }
+      },
+      "4": {
+        "ids": [
+          "EAF989C5"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "0314B8B4",
+            "8474E8D0",
+            "EAF989C5",
+            "F64E73F6",
+            "4E68C94A"
+          ],
+          "uncheck": [
+            "0314B8B4",
+            "8474E8D0",
+            "EAF989C5",
+            "F64E73F6",
+            "4E68C94A"
+          ]
+        }
+      },
+      "1": {
+        "ids": [
+          "4948ABB2"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "7284D81A",
+            "4948ABB2",
+            "7D2DB4C7",
+            "0BC62BB8",
+            "1B3A2FAC"
+          ],
+          "uncheck": [
+            "7284D81A",
+            "4948ABB2",
+            "7D2DB4C7",
+            "0BC62BB8",
+            "1B3A2FAC"
+          ]
+        }
+      }
+    },
+    "strategies": {},
+    "passed": true,
+    "build": "brake"
+  },
+  "claude-paced": {
+    "client": "claude",
+    "arm": "prepared",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": true,
+    "events": "connect 1220775.5162481254\nlaunched 1001\nready 1220778.846484167\nend0 1220779.9251312085\nend1 1220781.3365368752\nstable1 1220781.7064671253\ntranscript 1 勾选每日新闻\nopening1 1220781.7074914586\nframe1 1220781.768557292\ngranted1 1220781.7686393335\nattached 1220781.7763467086\npipe 1220781.7769950002\nreply 1220788.8475061252\ndone1 1220788.8827849587\nend2 1220791.0481153752\nadvance2 1220791.048161167\ncandidate2 1220791.095467792\nstable2 1220791.1179137502\ntranscript 2 勾选天气预报\nlocal2 1220791.120052417\nopening2 1220791.1202702504\nprescan2 1220791.1214902087\nframe2 1220791.1831635002\ngranted2 1220791.1832173336\nissued 1220791.2178986669 0.125 0.546875\nlocalVerified2 1220791.2388265836\ndone2 1220791.238920667\nend3 1220793.218271292\nadvance3 1220793.2183275418\ncandidate3 1220793.2695073336\nstable3 1220793.2919807502\ntranscript 3 勾选体育新闻\nlocal3 1220793.2937585835\nopening3 1220793.2943539587\nprescan3 1220793.2954269587\nframe3 1220793.3567260003\ngranted3 1220793.3568025003\nissued 1220793.3911231253 0.125 0.125\nlocalVerified3 1220793.4146370837\ndone3 1220793.4146667502\nend4 1220795.434092917\ncandidate4 1220795.4865939587\nstable4 1220795.5116218752\ntranscript 4 勾选电影推荐。\nlocal4 1220795.5138810002\nopening4 1220795.514329667\nprescan4 1220795.515784042\nframe4 1220795.5782117087\ngranted4 1220795.578277542\nissued 1220795.613977792 0.125 0.40625\nlocalVerified4 1220795.6350435002\ndone4 1220795.6353289168\ntext5 1220795.655109917\npipe 1220795.6563791253\nreply 1220796.734711042\ndone5 1220796.7489782502\ntextOK 5 true\ntext6 1220796.7491595836\npipe 1220796.7504526253\nreply 1220797.5822132502\ndone6 1220797.6069170004\ntextOK 6 true\ntext7 1220797.6069755836\npipe 1220797.6138826252\nreply 1220798.6120357919\ndone7 1220798.6185783753\ntextOK 7 true\nsameProcess true 4 0\n",
+    "actions": "opensky_act 1220785.817924458\nclicked 1 1220786.161974167 1\nverified 1220786.184456916\n",
+    "handles": {
+      "1": {
+        "918CA970": "r6",
+        "F42DE5F3": "z9",
+        "3CC9A510": "q1",
+        "E4A1937F": "t3",
+        "996C3144": "a5",
+        "1464CA14": "k4"
+      }
+    },
+    "decisions": {
+      "1": {
+        "ids": [
+          "E4A1937F"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "918CA970",
+            "E4A1937F",
+            "3CC9A510",
+            "F42DE5F3",
+            "996C3144"
+          ],
+          "uncheck": [
+            "918CA970",
+            "E4A1937F",
+            "3CC9A510",
+            "F42DE5F3",
+            "996C3144"
+          ]
+        }
+      }
+    },
+    "strategies": {
+      "1": {
+        "check": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ],
+        "uncheck": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ]
+      }
+    },
+    "passed": true,
+    "build": "brake"
+  },
+  "codex-paced": {
+    "client": "codex",
+    "arm": "prepared",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": true,
+    "events": "connect 1220853.334850167\nlaunched 1001\nready 1220864.0326492502\nend0 1220865.2896917085\nend1 1220866.701223542\nstable1 1220867.1382939585\ntranscript 1 勾选每日新闻。\nopening1 1220867.1395723335\nframe1 1220867.2012333337\ngranted1 1220867.201297042\nattached 1220867.2142520002\npipe 1220867.2150003335\nreply 1220875.4387955419\ndone1 1220887.0051617504\nend2 1220889.171976667\nadvance2 1220889.1720132502\ncandidate2 1220889.202556917\nstable2 1220889.2333921252\ntranscript 2 勾选天气预报\nlocal2 1220889.2350874168\nopening2 1220889.2352489587\nprescan2 1220889.2360835837\nframe2 1220889.299511292\ngranted2 1220889.2996138753\nissued 1220889.3334670002 0.125 0.546875\nlocalVerified2 1220889.3537516252\ndone2 1220889.3537708754\nend3 1220891.3430863337\nadvance3 1220891.3431322502\ncandidate3 1220891.3912165419\nstable3 1220891.4075241252\ntranscript 3 勾选体育新闻\nlocal3 1220891.4089854169\nopening3 1220891.4091227502\nprescan3 1220891.4098388753\nframe3 1220891.4729419586\ngranted3 1220891.4730024587\nissued 1220891.506995292 0.125 0.125\nlocalVerified3 1220891.5268880003\ndone3 1220891.5269023336\nend4 1220893.558089542\ncandidate4 1220893.6069691253\nstable4 1220893.6262098337\ntranscript 4 勾选电影推荐。\nlocal4 1220893.6276636252\nopening4 1220893.6278485418\nprescan4 1220893.6285718337\nframe4 1220893.688872667\ngranted4 1220893.6889405835\nissued 1220893.724273917 0.125 0.40625\nlocalVerified4 1220893.7438653335\ndone4 1220893.7590159585\ntext5 1220893.7775274168\npipe 1220893.7785456253\nreply 1220899.2421005003\ndone5 1220899.2527792503\ntextOK 5 true\ntext6 1220899.2528254585\npipe 1220899.2538637086\nreply 1220904.837386542\ndone6 1220904.9010054169\ntextOK 6 true\ntext7 1220904.901057417\npipe 1220904.9022262918\nreply 1220910.579613792\ndone7 1220910.6288999587\ntextOK 7 true\nsameProcess true 4 0\n",
+    "actions": "opensky_act 1220881.217679416\nclicked 1 1220881.325246417 1\nverified 1220881.345837\n",
+    "handles": {
+      "1": {
+        "D58CC61B": "q1",
+        "73DCD2E1": "t3",
+        "74872F0D": "r6",
+        "3A35E9AC": "a5",
+        "3C00C8C1": "k4",
+        "483133EA": "z9"
+      }
+    },
+    "decisions": {
+      "1": {
+        "ids": [
+          "73DCD2E1"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "74872F0D",
+            "73DCD2E1",
+            "D58CC61B",
+            "483133EA",
+            "3A35E9AC"
+          ],
+          "uncheck": [
+            "74872F0D",
+            "73DCD2E1",
+            "D58CC61B",
+            "483133EA",
+            "3A35E9AC"
+          ]
+        }
+      }
+    },
+    "strategies": {
+      "1": {
+        "check": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ],
+        "uncheck": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ]
+      }
+    },
+    "passed": true,
+    "build": "brake"
+  },
+  "none-localEnd": {
+    "client": "none",
+    "arm": "offline",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "offline 1220874.0709609585\nend0 1220875.1628733752\ncandidate1 1220876.2163565836\nend1 1220876.5738486252\nstable1 1220876.6607282085\ntranscript 1 勾选每日新闻\nlocal1 1220876.662560917\nopening1 1220876.6630252085\nprescan1 1220876.6639855837\nframe1 1220876.7266006253\ngranted1 1220876.726797167\nissued 1220876.7687571254 0.125 0.265625\nstate 1 010000\nlocalVerified1 1220876.7923867502\ndone1 1220876.7939528336\nend2 1220878.9641965835\ncandidate2 1220878.965555417\nstable2 1220879.0463643337\ntranscript 2 勾选天气预报。\nlocal2 1220879.0478713752\nopening2 1220879.0480444585\nprescan2 1220879.0489020003\nframe2 1220879.1093405003\ngranted2 1220879.1094114587\nissued 1220879.1490891252 0.125 0.546875\nstate 2 010100\nlocalVerified2 1220879.172685042\ndone2 1220879.185055542\ncandidate3 1220881.3358127086\nend3 1220881.3551157503\nstable3 1220881.436954042\ntranscript 3 勾选体育新闻。\nlocal3 1220881.4391115003\nopening3 1220881.4393435002\nprescan3 1220881.4401344587\nframe3 1220881.500731042\ngranted3 1220881.5008005002\nissued 1220881.542203167 0.125 0.125\nstate 3 110100\nlocalVerified3 1220881.5656092502\ndone3 1220881.5748116253\ncandidate4 1220883.7450883335\nend4 1220883.791307667\nstable4 1220883.874916167\ntranscript 4 勾选电影推荐。\nlocal4 1220883.876498167\nopening4 1220883.8766423336\nprescan4 1220883.8773984585\nframe4 1220883.9408967502\ngranted4 1220883.9409601253\nissued 1220883.982391917 0.125 0.40625\nstate 4 111100\nlocalVerified4 1220884.0056452502\ndone4 1220884.0120890003\nofflineComplete 1220884.0308182086\n",
+    "actions": "",
+    "handles": {},
+    "decisions": {},
+    "strategies": {},
+    "passed": true,
+    "build": "packet"
+  },
+  "none-paceEnd": {
+    "client": "none",
+    "arm": "offline",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": true,
+    "events": "offline 1220884.3335454585\nend0 1220885.4150716253\ncandidate1 1220886.4694990003\nend1 1220886.8273066252\nstable1 1220886.9103680835\ntranscript 1 勾选每日新闻\nlocal1 1220886.9119212085\nopening1 1220886.912148292\nprescan1 1220886.9130130836\nframe1 1220886.9754311668\ngranted1 1220886.975516167\nissued 1220887.0159735836 0.125 0.265625\nstate 1 010000\nlocalVerified1 1220887.0397217919\ndone1 1220887.0466370836\ncandidate2 1220889.2184785835\nend2 1220889.2186161669\nadvance2 1220889.2186279586\nstable2 1220889.301048667\ntranscript 2 勾选天气预报。\nlocal2 1220889.302850542\nopening2 1220889.3030849586\nprescan2 1220889.3040102087\nframe2 1220889.3658947502\ngranted2 1220889.3659639587\nissued 1220889.408471792 0.125 0.546875\nstate 2 010100\nlocalVerified2 1220889.4326884586\ndone2 1220889.4327016668\nend3 1220891.389241667\nadvance3 1220891.3892855002\ncandidate3 1220891.4575469587\nstable3 1220891.4745072504\ntranscript 3 勾选体育新闻。\nlocal3 1220891.475958542\nopening3 1220891.4760954585\nprescan3 1220891.4767835003\nframe3 1220891.5369865003\ngranted3 1220891.5370471668\nissued 1220891.577702042 0.125 0.125\nstate 3 110100\nlocalVerified3 1220891.6016855002\ndone3 1220891.6017092087\nend4 1220893.6052518752\ncandidate4 1220893.672509667\nstable4 1220893.6930082503\ntranscript 4 勾选电影推荐。\nlocal4 1220893.694512042\nopening4 1220893.694693917\nprescan4 1220893.6955428335\nframe4 1220893.7590397503\ngranted4 1220893.7590850836\nissued 1220893.799171042 0.125 0.40625\nstate 4 111100\nlocalVerified4 1220893.8223185835\ndone4 1220893.8254338752\nofflineComplete 1220893.844145667\n",
+    "actions": "",
+    "handles": {},
+    "decisions": {},
+    "strategies": {},
+    "passed": true,
+    "build": "packet"
+  },
+  "codex-prepEnd": {
+    "client": "codex",
+    "arm": "prepared",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220884.4075878337\nlaunched 1001\nready 1220895.1300382502\nend0 1220896.197115792\nend1 1220897.6086336253\nstable1 1220897.9901242503\ntranscript 1 勾选每日新闻\nopening1 1220897.9912533753\nframe1 1220898.0545417503\ngranted1 1220898.0546015836\nattached 1220898.065892167\npipe 1220898.0665326254\nreply 1220908.4834093752\ndone1 1220919.5732395835\nend2 1220921.739064292\ncandidate2 1220921.8059332087\nstable2 1220921.824182292\ntranscript 2 勾选天气预报\nlocal2 1220921.8261456252\nopening2 1220921.8264262502\nprescan2 1220921.8275829586\nframe2 1220921.8879646254\ngranted2 1220921.8880150004\nissued 1220921.9309317502 0.125 0.546875\nlocalVerified2 1220921.9540518753\ndone2 1220921.9598367086\ncandidate3 1220924.1101369585\nend3 1220924.1305893753\nstable3 1220924.211562167\ntranscript 3 勾选体育新闻。\nlocal3 1220924.2132677087\nopening3 1220924.2134761668\nprescan3 1220924.2148476252\nframe3 1220924.2758213752\ngranted3 1220924.2758757086\nissued 1220924.3183960002 0.125 0.125\nlocalVerified3 1220924.3414362087\ndone3 1220924.3509720003\ncandidate4 1220926.5205094586\nend4 1220926.566257417\nstable4 1220926.650082167\ntranscript 4 勾选电影推荐。\nlocal4 1220926.651578292\nopening4 1220926.6517287085\nprescan4 1220926.6524425002\nframe4 1220926.713667542\ngranted4 1220926.713725667\nissued 1220926.758041167 0.125 0.40625\nlocalVerified4 1220926.7804327086\ndone4 1220926.786610167\ntext5 1220926.8069993337\npipe 1220926.808509792\nreply 1220932.8623708335\ndone5 1220932.8762664169\ntextOK 5 true\ntext6 1220932.8763140002\npipe 1220932.8776017919\nreply 1220938.8807385003\ndone6 1220938.8944790836\ntextOK 6 true\ntext7 1220938.894521167\npipe 1220938.895557292\nreply 1220944.6630995004\ndone7 1220944.693414542\ntextOK 7 true\nsameProcess true 4 0\n",
+    "actions": "opensky_act 1220913.964774291\nclicked 1 1220914.0947852086 1\nverified 1220914.115229541\n",
+    "handles": {
+      "1": {
+        "F06612C0": "k4",
+        "4EC0D9C8": "z9",
+        "E985CE5A": "q1",
+        "73279FAF": "r6",
+        "43621721": "t3",
+        "8FEC45BA": "a5"
+      }
+    },
+    "decisions": {
+      "1": {
+        "ids": [
+          "43621721"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "73279FAF",
+            "43621721",
+            "E985CE5A",
+            "4EC0D9C8",
+            "8FEC45BA"
+          ],
+          "uncheck": [
+            "73279FAF",
+            "43621721",
+            "E985CE5A",
+            "4EC0D9C8",
+            "8FEC45BA"
+          ]
+        }
+      }
+    },
+    "strategies": {
+      "1": {
+        "check": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ],
+        "uncheck": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ]
+      }
+    },
+    "passed": true,
+    "build": "packet"
+  },
+  "claude-prepEnd": {
+    "client": "claude",
+    "arm": "prepared",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220887.1965340003\nlaunched 1001\nready 1220890.2565157502\nend0 1220891.3270143752\nend1 1220892.7386889586\nstable1 1220893.1252372086\ntranscript 1 勾选每日新闻。\nopening1 1220893.1259153336\nframe1 1220893.189597042\ngranted1 1220893.1896688752\nattached 1220893.1956961253\npipe 1220893.1962175835\nreply 1220900.6740999168\ndone1 1220900.703357917\ncandidate2 1220902.809415042\nend2 1220902.8696930003\nstable2 1220902.9512048336\ntranscript 2 勾选天气预报\nlocal2 1220902.953095917\nopening2 1220902.9533410836\nprescan2 1220902.9542073752\nframe2 1220903.018164167\ngranted2 1220903.018218542\nissued 1220903.0587492504 0.125 0.546875\nlocalVerified2 1220903.0819825002\ndone2 1220903.089374542\ncandidate3 1220905.2429200837\nend3 1220905.2601469585\nstable3 1220905.3414733335\ntranscript 3 勾选体育新闻。\nlocal3 1220905.342958417\nopening3 1220905.3431394587\nprescan3 1220905.3438411253\nframe3 1220905.4067955003\ngranted3 1220905.4068920002\nissued 1220905.4468760835 0.125 0.125\nlocalVerified3 1220905.4689705835\ndone3 1220905.4806611252\ncandidate4 1220907.6517099587\nend4 1220907.696385792\nstable4 1220907.7784687502\ntranscript 4 勾选电影推荐。\nlocal4 1220907.7805251253\nopening4 1220907.7807777086\nprescan4 1220907.781737167\nframe4 1220907.8420690836\ngranted4 1220907.8421341253\nissued 1220907.8831607918 0.125 0.40625\nlocalVerified4 1220907.9062500002\ndone4 1220907.916676042\ntext5 1220907.9345005837\npipe 1220907.9356026254\nreply 1220908.8110777086\ndone5 1220908.8158482919\ntextOK 5 true\ntext6 1220908.8158958752\npipe 1220908.8169793752\nreply 1220909.7634490835\ndone6 1220909.7684450836\ntextOK 6 true\ntext7 1220909.7684919168\npipe 1220909.7697983335\nreply 1220910.691226292\ndone7 1220910.7047009587\ntextOK 7 true\nsameProcess true 4 0\n",
+    "actions": "opensky_act 1220897.998952125\nclicked 1 1220898.318812792 1\nverified 1220898.340665333\n",
+    "handles": {
+      "1": {
+        "E6458927": "r6",
+        "DD787E61": "a5",
+        "3A10EE39": "q1",
+        "A43994A3": "t3",
+        "1C4C6D95": "k4",
+        "70E22C4C": "z9"
+      }
+    },
+    "decisions": {
+      "1": {
+        "ids": [
+          "A43994A3"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "E6458927",
+            "A43994A3",
+            "3A10EE39",
+            "70E22C4C",
+            "DD787E61"
+          ],
+          "uncheck": [
+            "E6458927",
+            "A43994A3",
+            "3A10EE39",
+            "70E22C4C",
+            "DD787E61"
+          ]
+        }
+      }
+    },
+    "strategies": {
+      "1": {
+        "check": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ],
+        "uncheck": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ]
+      }
+    },
+    "passed": true,
+    "build": "packet"
+  },
+  "none-zeroEnd": {
+    "client": "none",
+    "arm": "offline",
+    "frame_ms": 0,
+    "between_ms": 800,
+    "paced": false,
+    "events": "offline 1220911.6518952502\nend0 1220912.7190276668\ncandidate1 1220913.7732096668\nend1 1220914.1301697502\nstable1 1220914.2170778753\ntranscript 1 勾选每日新闻\nlocal1 1220914.2186762502\nopening1 1220914.2189341253\nframe1 1220914.219735792\ngranted1 1220914.2197686252\nissued 1220914.2608450418 0.125 0.265625\nstate 1 010000\nlocalVerified1 1220914.2842894169\ndone1 1220914.2909942502\nend2 1220916.4621612085\ncandidate2 1220916.5118205003\nstable2 1220916.5435295836\ntranscript 2 勾选天气预报。\nlocal2 1220916.5456212503\nopening2 1220916.5459270002\nframe2 1220916.5468235835\ngranted2 1220916.5468664586\nissued 1220916.5871900003 0.125 0.546875\nstate 2 010100\nlocalVerified2 1220916.610596542\ndone2 1220916.622164917\nend3 1220918.792545167\ncandidate3 1220918.841380542\nstable3 1220918.8745028754\ntranscript 3 勾选体育新闻。\nlocal3 1220918.8759628753\nopening3 1220918.8761202502\nframe3 1220918.8768337502\ngranted3 1220918.876859792\nissued 1220918.918085917 0.125 0.125\nstate 3 110100\nlocalVerified3 1220918.9411813752\ndone3 1220918.9531798337\nend4 1220921.1689643336\ncandidate4 1220921.1773431252\nstable4 1220921.2498240003\ntranscript 4 勾选电影推荐。\nlocal4 1220921.2512774586\nopening4 1220921.251484792\nframe4 1220921.2522822502\ngranted4 1220921.2523136253\nissued 1220921.2919421669 0.125 0.40625\nstate 4 111100\nlocalVerified4 1220921.314096917\ndone4 1220921.3289518335\nofflineComplete 1220921.347666417\n",
+    "actions": "",
+    "handles": {},
+    "decisions": {},
+    "strategies": {},
+    "passed": true,
+    "build": "packet"
+  },
+  "claude-liveEnd": {
+    "client": "claude",
+    "arm": "online",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220914.728136167\nlaunched 1001\nready 1220917.8820908335\nend0 1220918.9484378337\nend1 1220920.3586485418\nstable1 1220920.7432440002\ntranscript 1 勾选每日新闻\nopening1 1220920.743980167\nframe1 1220920.8069431253\ngranted1 1220920.8069923753\nattached 1220920.8131552502\npipe 1220920.8137918336\nreply 1220927.7867657086\ndone1 1220927.7993939586\nend2 1220929.9703819586\nstable2 1220930.5193208752\ntranscript 2 勾选天气预报。\nopening2 1220930.5201160002\nframe2 1220930.5821245837\ngranted2 1220930.5822566669\nattached 1220930.5901442503\npipe 1220930.5910053337\nreply 1220936.1142758336\ndone2 1220936.1302723752\nend3 1220938.3011418753\nstable3 1220938.6839072085\ntranscript 3 勾选体育新闻。\nopening3 1220938.684686292\nframe3 1220938.7488097919\ngranted3 1220938.7488665003\nattached 1220938.7539167502\npipe 1220938.7545014585\nreply 1220944.1511338337\ndone3 1220944.1815825836\nend4 1220946.3973749585\nstable4 1220946.7781352503\ntranscript 4 勾选电影推荐。\nopening4 1220946.7788319169\nframe4 1220946.8404158335\ngranted4 1220946.8404795837\nattached 1220946.8458846253\npipe 1220946.8463863337\nreply 1220952.7518300002\ndone4 1220952.757851542\ntext5 1220952.7895451253\npipe 1220952.790770167\nreply 1220953.8080284586\ndone5 1220953.8133647086\ntextOK 5 true\ntext6 1220953.813436417\npipe 1220953.8144872086\nreply 1220954.8525493336\ndone6 1220954.860359917\ntextOK 6 true\ntext7 1220954.860404667\npipe 1220954.8617412918\nreply 1220955.614596792\ndone7 1220955.6223347504\ntextOK 7 true\nsameProcess true 7 0\n",
+    "actions": "opensky_act 1220924.979029083\nclicked 1 1220925.1993108336 1\nverified 1220925.220461333\nopensky_act 1220933.887106083\nclicked 2 1220934.0385545003 3\nverified 1220934.060236375\nopensky_act 1220941.50903175\nclicked 3 1220941.6452378335 0\nverified 1220941.665452041\nopensky_act 1220949.992876708\nclicked 4 1220950.0980859585 2\nverified 1220950.119365083\n",
+    "handles": {
+      "1": {
+        "833EF9EB": "z9",
+        "540B7F23": "k4",
+        "EEFF2404": "a5",
+        "B7D8D94C": "t3",
+        "F4AC0C16": "r6",
+        "A1D0E1A0": "q1"
+      },
+      "2": {
+        "61449BE6": "t3",
+        "B7989BFB": "k4",
+        "5AC1ADDD": "z9",
+        "E40E1344": "q1",
+        "3CE2B8BE": "r6",
+        "E863CC61": "a5"
+      },
+      "3": {
+        "4EAC52C5": "z9",
+        "AE6A3FCF": "k4",
+        "9964A162": "q1",
+        "D065F629": "r6",
+        "688152DC": "a5",
+        "2239B4FD": "t3"
+      },
+      "4": {
+        "0C5A0CAF": "a5",
+        "3C23AD49": "t3",
+        "7B84624E": "r6",
+        "DC431072": "k4",
+        "FB3C42E6": "q1",
+        "130FD255": "z9"
+      }
+    },
+    "decisions": {
+      "3": {
+        "ids": [
+          "D065F629"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "D065F629",
+            "2239B4FD",
+            "9964A162",
+            "4EAC52C5",
+            "688152DC"
+          ],
+          "uncheck": [
+            "D065F629",
+            "2239B4FD",
+            "9964A162",
+            "4EAC52C5",
+            "688152DC"
+          ]
+        }
+      },
+      "2": {
+        "ids": [
+          "5AC1ADDD"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "3CE2B8BE",
+            "61449BE6",
+            "E40E1344",
+            "5AC1ADDD",
+            "E863CC61"
+          ],
+          "uncheck": [
+            "3CE2B8BE",
+            "61449BE6",
+            "E40E1344",
+            "5AC1ADDD",
+            "E863CC61"
+          ]
+        }
+      },
+      "4": {
+        "ids": [
+          "FB3C42E6"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "7B84624E",
+            "3C23AD49",
+            "FB3C42E6",
+            "130FD255",
+            "0C5A0CAF"
+          ],
+          "uncheck": [
+            "7B84624E",
+            "3C23AD49",
+            "FB3C42E6",
+            "130FD255",
+            "0C5A0CAF"
+          ]
+        }
+      },
+      "1": {
+        "ids": [
+          "B7D8D94C"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "F4AC0C16",
+            "B7D8D94C",
+            "A1D0E1A0",
+            "833EF9EB",
+            "EEFF2404"
+          ],
+          "uncheck": [
+            "F4AC0C16",
+            "B7D8D94C",
+            "A1D0E1A0",
+            "833EF9EB",
+            "EEFF2404"
+          ]
+        }
+      }
+    },
+    "strategies": {},
+    "passed": true,
+    "build": "packet"
+  },
+  "claude-zeroEnd": {
+    "client": "claude",
+    "arm": "prepared",
+    "frame_ms": 0,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220940.1264853335\nlaunched 1001\nready 1220943.2298342502\nend0 1220944.3063625835\nend1 1220945.7174151253\nstable1 1220946.107863417\ntranscript 1 勾选每日新闻。\nopening1 1220946.1086100836\nframe1 1220946.1086997502\ngranted1 1220946.1087245836\nattached 1220946.114925417\npipe 1220946.1157398752\nreply 1220953.5492027919\ndone1 1220953.582843667\nend2 1220955.749451292\ncandidate2 1220955.798482917\nstable2 1220955.829339792\ntranscript 2 勾选天气预报\nlocal2 1220955.830891667\nopening2 1220955.8310442918\nframe2 1220955.8317324587\ngranted2 1220955.831748667\nissued 1220955.8715810836 0.125 0.546875\nlocalVerified2 1220955.900415292\ndone2 1220955.9077850003\nend3 1220958.0803511252\ncandidate3 1220958.1299811252\nstable3 1220958.1621309586\ntranscript 3 勾选体育新闻。\nlocal3 1220958.163966042\nopening3 1220958.1642701253\nframe3 1220958.1653207086\ngranted3 1220958.1653598752\nissued 1220958.208733542 0.125 0.125\nlocalVerified3 1220958.233331542\ndone3 1220958.2391475004\nend4 1220960.4549218754\ncandidate4 1220960.4648607087\nstable4 1220960.536335042\ntranscript 4 勾选电影推荐。\nlocal4 1220960.538078917\nopening4 1220960.5382713752\nframe4 1220960.5391504169\ngranted4 1220960.5391807503\nissued 1220960.5784569585 0.125 0.40625\nlocalVerified4 1220960.602030417\ndone4 1220960.6164952503\ntext5 1220960.6380791669\npipe 1220960.639207417\nreply 1220961.4524330003\ndone5 1220961.461665167\ntextOK 5 true\ntext6 1220961.4617265002\npipe 1220961.462811667\nreply 1220964.1296708337\ndone6 1220964.1403605836\ntextOK 6 true\ntext7 1220964.140399417\npipe 1220964.1414523753\nreply 1220965.3464598753\ndone7 1220965.3584740004\ntextOK 7 true\nsameProcess true 4 0\n",
+    "actions": "opensky_act 1220951.319541875\nclicked 1 1220951.5140420003 1\nverified 1220951.5372105\nopensky_status 1220963.053484375\nrejected 1220963.053697041\n",
+    "handles": {
+      "1": {
+        "F8537C87": "q1",
+        "624D60E2": "z9",
+        "9D432CC9": "a5",
+        "90606D4F": "r6",
+        "3144CE17": "t3",
+        "FCD51A8E": "k4"
+      }
+    },
+    "decisions": {
+      "1": {
+        "ids": [
+          "3144CE17"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "90606D4F",
+            "3144CE17",
+            "F8537C87",
+            "624D60E2",
+            "9D432CC9"
+          ],
+          "uncheck": [
+            "90606D4F",
+            "3144CE17",
+            "F8537C87",
+            "624D60E2",
+            "9D432CC9"
+          ]
+        }
+      }
+    },
+    "strategies": {
+      "1": {
+        "check": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ],
+        "uncheck": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ]
+      }
+    },
+    "passed": false,
+    "build": "packet"
+  },
+  "codex-liveEnd": {
+    "client": "codex",
+    "arm": "online",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220945.117750167\nlaunched 1001\nready 1220946.0391107502\nend0 1220947.139846792\nend1 1220948.5516755003\nstable1 1220948.938403417\ntranscript 1 勾选每日新闻。\nopening1 1220948.9392065837\nframe1 1220949.0017085837\ngranted1 1220949.0017699169\nattached 1220949.0157748335\npipe 1220949.0164914585\nreply 1220959.3294846253\ndone1 1220970.372054667\nend2 1220972.5430779168\nstable2 1220973.0933988336\ntranscript 2 勾选天气预报。\nopening2 1220973.0941096253\nframe2 1220973.1546765836\ngranted2 1220973.1547344169\nattached 1220973.1611538753\npipe 1220973.161696167\nreply 1220979.7745992085\ndone2 1220985.5637649586\nend3 1220987.732837667\nstable3 1220988.1154230002\ntranscript 3 勾选体育新闻。\nopening3 1220988.1163387503\nframe3 1220988.1770789586\ngranted3 1220988.1771197503\nattached 1220988.1829463337\npipe 1220988.1835053335\nreply 1220993.6418018336\ndone3 1221000.872692667\nend4 1221003.0886140836\nstable4 1221003.476597667\ntranscript 4 勾选电影推荐。\nopening4 1221003.4773857503\nframe4 1221003.541502667\ngranted4 1221003.5415527918\nattached 1221003.5478083335\npipe 1221003.5484144585\nreply 1221009.1380360837\ndone4 1221014.9106854587\ntext5 1221014.9311232502\npipe 1221014.9322907086\nreply 1221020.452606167\ndone5 1221020.4605172502\ntextOK 5 true\ntext6 1221020.4605758754\npipe 1221020.4617701252\nreply 1221026.9691894585\ndone6 1221026.9818052503\ntextOK 6 true\ntext7 1221026.9818484585\npipe 1221026.9831240836\nreply 1221033.7986895419\ndone7 1221033.8090860003\ntextOK 7 true\nsameProcess true 7 0\n",
+    "actions": "opensky_act 1220964.797973166\nclicked 1 1220964.9170738752 1\nverified 1220964.938428041\nopensky_act 1220979.780847666\nclicked 2 1220979.9099595002 3\nverified 1220979.931557958\nopensky_act 1220994.8176685\nclicked 3 1220994.939855042 0\nverified 1220994.96138575\nopensky_act 1221009.143774541\nclicked 4 1221009.2664666253 2\nverified 1221009.288081375\n",
+    "handles": {
+      "1": {
+        "3A83BA33": "z9",
+        "FBE61265": "q1",
+        "0DC7DA40": "t3",
+        "B87C8512": "a5",
+        "21D23C1C": "k4",
+        "2B317E5C": "r6"
+      },
+      "2": {
+        "804CF4F8": "z9",
+        "1F3AC198": "a5",
+        "473738BF": "t3",
+        "A442F518": "r6",
+        "2BD0A889": "q1",
+        "D8A4C25B": "k4"
+      },
+      "3": {
+        "31D3D6CD": "t3",
+        "10BFF6D6": "q1",
+        "9F2C55D1": "k4",
+        "0EA30F86": "z9",
+        "5F501FD6": "r6",
+        "5E254C0F": "a5"
+      },
+      "4": {
+        "48683FE3": "a5",
+        "4B507B79": "k4",
+        "EE43CB8E": "z9",
+        "584EDD77": "t3",
+        "BE759198": "r6",
+        "6C364B41": "q1"
+      }
+    },
+    "decisions": {
+      "3": {
+        "ids": [
+          "5F501FD6"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "5F501FD6",
+            "31D3D6CD",
+            "10BFF6D6",
+            "0EA30F86",
+            "5E254C0F"
+          ],
+          "uncheck": [
+            "5F501FD6",
+            "31D3D6CD",
+            "10BFF6D6",
+            "0EA30F86",
+            "5E254C0F"
+          ]
+        }
+      },
+      "2": {
+        "ids": [
+          "804CF4F8"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "A442F518",
+            "473738BF",
+            "2BD0A889",
+            "804CF4F8",
+            "1F3AC198"
+          ],
+          "uncheck": [
+            "A442F518",
+            "473738BF",
+            "2BD0A889",
+            "804CF4F8",
+            "1F3AC198"
+          ]
+        }
+      },
+      "4": {
+        "ids": [
+          "6C364B41"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "BE759198",
+            "584EDD77",
+            "6C364B41",
+            "EE43CB8E",
+            "48683FE3"
+          ],
+          "uncheck": [
+            "BE759198",
+            "584EDD77",
+            "6C364B41",
+            "EE43CB8E",
+            "48683FE3"
+          ]
+        }
+      },
+      "1": {
+        "ids": [
+          "0DC7DA40"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "2B317E5C",
+            "0DC7DA40",
+            "FBE61265",
+            "3A83BA33",
+            "B87C8512"
+          ],
+          "uncheck": [
+            "2B317E5C",
+            "0DC7DA40",
+            "FBE61265",
+            "3A83BA33",
+            "B87C8512"
+          ]
+        }
+      }
+    },
+    "strategies": {},
+    "passed": true,
+    "build": "packet"
+  },
+  "claude-paceEnd": {
+    "client": "claude",
+    "arm": "prepared",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": true,
+    "events": "connect 1220958.8515617086\nlaunched 1001\nready 1220961.8255620003\nend0 1220962.8959687087\nend1 1220964.308518542\nstable1 1220964.6937307087\ntranscript 1 勾选每日新闻。\nopening1 1220964.694539167\nframe1 1220964.7554697504\ngranted1 1220964.755529167\nattached 1220964.7616103753\npipe 1220964.7621402503\nreply 1220971.4560426252\ndone1 1220971.4732806252\ncandidate2 1220973.4008242085\nend2 1220973.6384684169\nadvance2 1220973.638500792\nstable2 1220973.7191507085\ntranscript 2 勾选天气预报\nlocal2 1220973.7206736254\nopening2 1220973.7208405836\nprescan2 1220973.7215722087\nframe2 1220973.782360042\ngranted2 1220973.7824185002\nissued 1220973.8224071253 0.125 0.546875\nlocalVerified2 1220973.8449848753\ndone2 1220973.845010417\nend3 1220975.8096018753\nadvance3 1220975.809640792\ncandidate3 1220975.8779430836\nstable3 1220975.8945857503\ntranscript 3 勾选体育新闻\nlocal3 1220975.8961108336\nopening3 1220975.896289917\nprescan3 1220975.8970177919\nframe3 1220975.9599886253\ngranted3 1220975.9600600419\nissued 1220976.0010947087 0.125 0.125\nlocalVerified3 1220976.0249450002\ndone3 1220976.0249658336\nend4 1220978.026420917\ncandidate4 1220978.092706417\nstable4 1220978.110616542\ntranscript 4 勾选电影推荐。\nlocal4 1220978.1121468337\nopening4 1220978.112297917\nprescan4 1220978.1130071252\nframe4 1220978.1745754168\ngranted4 1220978.174617667\nissued 1220978.2140927503 0.125 0.40625\nlocalVerified4 1220978.236800917\ndone4 1220978.2465126254\ntext5 1220978.2663873753\npipe 1220978.2675835004\nreply 1220979.247098042\ndone5 1220979.2601620837\ntextOK 5 true\ntext6 1220979.2602184587\npipe 1220979.2613463753\nreply 1220980.0170725419\ndone6 1220980.025155292\ntextOK 6 true\ntext7 1220980.0252077503\npipe 1220980.0263327502\nreply 1220980.786388042\ndone7 1220980.7970292086\ntextOK 7 true\nsameProcess true 4 0\n",
+    "actions": "opensky_act 1220968.494955416\nclicked 1 1220968.690506167 1\nverified 1220968.710654875\n",
+    "handles": {
+      "1": {
+        "5CB48878": "r6",
+        "18CBAC65": "a5",
+        "F4B4FF89": "q1",
+        "51821913": "z9",
+        "D5285630": "k4",
+        "9BBF4E55": "t3"
+      }
+    },
+    "decisions": {
+      "1": {
+        "ids": [
+          "9BBF4E55"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "5CB48878",
+            "9BBF4E55",
+            "F4B4FF89",
+            "51821913",
+            "18CBAC65"
+          ],
+          "uncheck": [
+            "5CB48878",
+            "9BBF4E55",
+            "F4B4FF89",
+            "51821913",
+            "18CBAC65"
+          ]
+        }
+      }
+    },
+    "strategies": {
+      "1": {
+        "check": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ],
+        "uncheck": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ]
+      }
+    },
+    "passed": true,
+    "build": "packet"
+  },
+  "codex-zeroEnd": {
+    "client": "codex",
+    "arm": "prepared",
+    "frame_ms": 0,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1220961.0557865002\nlaunched 1001\nready 1220961.6533732086\nend0 1220962.7217798335\nend1 1220964.132662417\nstable1 1220964.5195078335\ntranscript 1 勾选每日新闻\nopening1 1220964.5203156252\nframe1 1220964.5204071254\ngranted1 1220964.5204334585\nattached 1220964.5318424585\npipe 1220964.5324993336\nreply 1220979.2759990836\ndone1 1220990.3187150836\ncandidate2 1220992.4237574586\nend2 1220992.4840673336\nstable2 1220992.5639867503\ntranscript 2 勾选天气预报\nlocal2 1220992.5655171669\nopening2 1220992.5656682502\nframe2 1220992.5663819169\ngranted2 1220992.5663974169\nissued 1220992.6062804586 0.125 0.546875\nlocalVerified2 1220992.6414283337\ndone2 1220992.643036167\nend3 1220994.8131257503\ncandidate3 1220994.862754917\nstable3 1220994.8952709169\ntranscript 3 勾选体育新闻。\nlocal3 1220994.897411042\nopening3 1220994.8975608335\nframe3 1220994.8984283754\ngranted3 1220994.8984505003\nissued 1220994.9375440837 0.125 0.125\nlocalVerified3 1220994.9619680003\ndone3 1220994.9735540836\nend4 1220997.1909535003\ncandidate4 1220997.1997380003\nstable4 1220997.270974292\ntranscript 4 勾选电影推荐。\nlocal4 1220997.2726017502\nopening4 1220997.2727333752\nframe4 1220997.2734078753\ngranted4 1220997.2734220002\nissued 1220997.313400542 0.125 0.40625\nlocalVerified4 1220997.3386128752\ndone4 1220997.3510365419\ntext5 1220997.3764801254\npipe 1220997.3779891669\nreply 1221002.8852484587\ndone5 1221002.8987091254\ntextOK 5 true\ntext6 1221002.898768292\npipe 1221002.899826042\nreply 1221008.440588417\ndone6 1221008.4518232502\ntextOK 6 true\ntext7 1221008.451863292\npipe 1221008.4528931254\nreply 1221013.9711544586\ndone7 1221013.9864981254\ntextOK 7 true\nsameProcess true 4 0\n",
+    "actions": "opensky_act 1220984.720922541\nclicked 1 1220984.8288518754 1\nverified 1220984.850672625\n",
+    "handles": {
+      "1": {
+        "24324B80": "z9",
+        "425C00BC": "t3",
+        "8CF7052F": "q1",
+        "F113E688": "k4",
+        "1C287A2E": "r6",
+        "CB828F55": "a5"
+      }
+    },
+    "decisions": {
+      "1": {
+        "ids": [
+          "425C00BC"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "1C287A2E",
+            "425C00BC",
+            "8CF7052F",
+            "24324B80",
+            "CB828F55"
+          ],
+          "uncheck": [
+            "1C287A2E",
+            "425C00BC",
+            "8CF7052F",
+            "24324B80",
+            "CB828F55"
+          ]
+        }
+      }
+    },
+    "strategies": {
+      "1": {
+        "check": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ],
+        "uncheck": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ]
+      }
+    },
+    "passed": true,
+    "build": "packet"
+  },
+  "codex-paceEnd": {
+    "client": "codex",
+    "arm": "prepared",
+    "frame_ms": 60,
+    "between_ms": 800,
+    "paced": true,
+    "events": "connect 1221034.1142296253\nlaunched 1001\nready 1221034.8504923335\nend0 1221035.9092638753\nend1 1221037.3212301254\nstable1 1221037.7067503335\ntranscript 1 勾选每日新闻。\nopening1 1221037.7077539586\nframe1 1221037.7689738753\ngranted1 1221037.7690301253\nattached 1221037.780419792\npipe 1221037.7810005837\nreply 1221052.1387872503\ndone1 1221063.1645320836\nend2 1221065.332176917\nadvance2 1221065.3322168335\ncandidate2 1221065.3993011252\nstable2 1221065.418380667\ntranscript 2 勾选天气预报\nlocal2 1221065.4201241252\nopening2 1221065.4202822503\nprescan2 1221065.4211947503\nframe2 1221065.4815123752\ngranted2 1221065.4815886253\nissued 1221065.5217110002 0.125 0.546875\nlocalVerified2 1221065.5454900418\ndone2 1221065.5455495003\nend3 1221067.5032230003\nadvance3 1221067.5032422086\ncandidate3 1221067.567831167\nstable3 1221067.5842130836\ntranscript 3 勾选体育新闻\nlocal3 1221067.5858177503\nopening3 1221067.5859685836\nprescan3 1221067.586693917\nframe3 1221067.6474360002\ngranted3 1221067.647488917\nissued 1221067.687941542 0.125 0.125\nlocalVerified3 1221067.7109899586\ndone3 1221067.7110072502\nend4 1221069.7173186252\ncandidate4 1221069.784008917\nstable4 1221069.8023040004\ntranscript 4 勾选电影推荐。\nlocal4 1221069.8039382503\nopening4 1221069.804076542\nprescan4 1221069.804781542\nframe4 1221069.8685569586\ngranted4 1221069.8686046253\nissued 1221069.9089447919 0.125 0.40625\nlocalVerified4 1221069.9320875003\ndone4 1221069.9384749169\ntext5 1221069.9545883753\npipe 1221069.9556095835\nreply 1221075.4657179168\ndone5 1221075.4813946253\ntextOK 5 true\ntext6 1221075.481440542\npipe 1221075.4824705003\nreply 1221080.9639354586\ndone6 1221080.9812482086\ntextOK 6 true\ntext7 1221080.9812954168\npipe 1221080.9823435836\nreply 1221086.405227042\ndone7 1221086.411517917\ntextOK 7 true\nsameProcess true 4 0\n",
+    "actions": "opensky_act 1221057.599455166\nclicked 1 1221057.7075128753 1\nverified 1221057.728120625\n",
+    "handles": {
+      "1": {
+        "9F70A773": "z9",
+        "18B420D9": "r6",
+        "07F584F2": "t3",
+        "05CE0F25": "a5",
+        "7657C684": "k4",
+        "AEE0260E": "q1"
+      }
+    },
+    "decisions": {
+      "1": {
+        "ids": [
+          "07F584F2"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "18B420D9",
+            "07F584F2",
+            "AEE0260E",
+            "9F70A773",
+            "05CE0F25"
+          ],
+          "uncheck": [
+            "18B420D9",
+            "07F584F2",
+            "AEE0260E",
+            "9F70A773",
+            "05CE0F25"
+          ]
+        }
+      }
+    },
+    "strategies": {
+      "1": {
+        "check": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ],
+        "uncheck": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ]
+      }
+    },
+    "passed": true,
+    "build": "packet"
+  },
+  "claude-zeroRetry": {
+    "client": "claude",
+    "arm": "prepared",
+    "frame_ms": 0,
+    "between_ms": 800,
+    "paced": false,
+    "events": "connect 1221074.9531050837\nlaunched 1001\nready 1221078.0772036253\nend0 1221079.1342681253\nend1 1221080.5460359587\nstable1 1221080.9369917503\ntranscript 1 勾选每日新闻。\nopening1 1221080.9378204169\nframe1 1221080.9379123752\ngranted1 1221080.9379393752\nattached 1221080.9441590835\npipe 1221080.9446591253\nreply 1221086.9914640419\ndone1 1221087.0106278753\nend2 1221089.175336167\ncandidate2 1221089.2412249586\nstable2 1221089.2593635835\ntranscript 2 勾选天气预报\nlocal2 1221089.260878292\nopening2 1221089.261013167\nframe2 1221089.2616980004\ngranted2 1221089.2617131253\nissued 1221089.302643542 0.125 0.546875\nlocalVerified2 1221089.3247899169\ndone2 1221089.3354229587\nend3 1221091.5069593336\ncandidate3 1221091.556246167\nstable3 1221091.589130542\ntranscript 3 勾选体育新闻。\nlocal3 1221091.590592667\nopening3 1221091.5907150418\nframe3 1221091.5913868337\ngranted3 1221091.5914015002\nissued 1221091.632415792 0.125 0.125\nlocalVerified3 1221091.6553055004\ndone3 1221091.6680273337\nend4 1221093.8822671669\ncandidate4 1221093.8929400002\nstable4 1221093.9642768337\ntranscript 4 勾选电影推荐。\nlocal4 1221093.9659489586\nopening4 1221093.9661039587\nframe4 1221093.9668685836\ngranted4 1221093.9668829169\nissued 1221094.0089617919 0.125 0.40625\nlocalVerified4 1221094.0329298752\ndone4 1221094.044041167\ntext5 1221094.0617703337\npipe 1221094.062975667\nreply 1221094.8762422502\ndone5 1221094.8871862085\ntextOK 5 true\ntext6 1221094.8872441254\npipe 1221094.888670542\nreply 1221095.9276064169\ndone6 1221095.9429082086\ntextOK 6 true\ntext7 1221095.942958542\npipe 1221095.9440413336\nreply 1221096.7134253753\ndone7 1221096.7172110835\ntextOK 7 true\nsameProcess true 4 0\n",
+    "actions": "opensky_act 1221084.920024416\nclicked 1 1221085.1042057085 1\nverified 1221085.126080833\n",
+    "handles": {
+      "1": {
+        "106A750B": "k4",
+        "B9F4C52B": "r6",
+        "E461F3BE": "z9",
+        "B76DEC7F": "a5",
+        "86FE3DA5": "t3",
+        "7AB66172": "q1"
+      }
+    },
+    "decisions": {
+      "1": {
+        "ids": [
+          "86FE3DA5"
+        ],
+        "checked": true,
+        "voice_strategy": {
+          "check": [
+            "B9F4C52B",
+            "86FE3DA5",
+            "7AB66172",
+            "E461F3BE",
+            "B76DEC7F"
+          ],
+          "uncheck": [
+            "B9F4C52B",
+            "86FE3DA5",
+            "7AB66172",
+            "E461F3BE",
+            "B76DEC7F"
+          ]
+        }
+      }
+    },
+    "strategies": {
+      "1": {
+        "check": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ],
+        "uncheck": [
+          "r6",
+          "t3",
+          "q1",
+          "z9",
+          "a5"
+        ]
+      }
+    },
+    "passed": true,
+    "build": "packet"
+  }
+}

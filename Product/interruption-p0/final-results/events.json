@@ -1,0 +1,440 @@
+[
+  {
+    "client": "claude",
+    "mode": "model",
+    "pcm": {
+      "blue": {
+        "on_sample": 190,
+        "end_sample": 45814
+      },
+      "red": {
+        "on_sample": 148,
+        "end_sample": 34830
+      }
+    },
+    "host": [
+      [
+        "connect",
+        0.0
+      ],
+      [
+        "ready",
+        3.1686952
+      ],
+      [
+        "start",
+        4.2332741
+      ],
+      [
+        "activity",
+        4.2729278
+      ],
+      [
+        "partial",
+        5.2400291
+      ],
+      [
+        "stable",
+        6.6610359
+      ],
+      [
+        "matched",
+        6.661085
+      ],
+      [
+        "attached",
+        6.6654892
+      ],
+      [
+        "activeAtRevision",
+        10.3010972
+      ],
+      [
+        "revision",
+        10.3011281
+      ],
+      [
+        "activity",
+        10.361027
+      ],
+      [
+        "revokeRequested",
+        10.3751624
+      ],
+      [
+        "cancel",
+        10.3752427
+      ],
+      [
+        "cancelWritten",
+        10.375261
+      ],
+      [
+        "interruptAccepted",
+        10.3847761
+      ],
+      [
+        "partial",
+        11.388276
+      ],
+      [
+        "ack",
+        11.388314
+      ],
+      [
+        "stable",
+        12.2580256
+      ],
+      [
+        "matched",
+        12.2580792
+      ],
+      [
+        "attached",
+        12.2606939
+      ],
+      [
+        "done",
+        18.1216662
+      ]
+    ],
+    "board": [
+      [
+        "opensky_act",
+        10.2637354
+      ],
+      [
+        "blue",
+        10.2944031
+      ],
+      [
+        "opensky_act",
+        15.7444563
+      ],
+      [
+        "red",
+        15.7797136
+      ]
+    ]
+  },
+  {
+    "client": "claude",
+    "mode": "local",
+    "pcm": {
+      "blue": {
+        "on_sample": 190,
+        "end_sample": 45814
+      },
+      "red": {
+        "on_sample": 148,
+        "end_sample": 34830
+      }
+    },
+    "host": [
+      [
+        "connect",
+        0.0
+      ],
+      [
+        "ready",
+        2.816949
+      ],
+      [
+        "start",
+        3.8920373
+      ],
+      [
+        "activity",
+        3.9321063
+      ],
+      [
+        "partial",
+        4.9007767
+      ],
+      [
+        "stable",
+        6.3247169
+      ],
+      [
+        "matched",
+        6.3247878
+      ],
+      [
+        "posted",
+        6.3618303
+      ],
+      [
+        "blue",
+        6.3618749
+      ],
+      [
+        "activeAtRevision",
+        6.3619399
+      ],
+      [
+        "revision",
+        6.3619468
+      ],
+      [
+        "activity",
+        6.4218505
+      ],
+      [
+        "localStopped",
+        6.4219305
+      ],
+      [
+        "firstTaskEnded",
+        6.4220319
+      ],
+      [
+        "partial",
+        7.2174477
+      ],
+      [
+        "stable",
+        8.3324474
+      ],
+      [
+        "matched",
+        8.332498
+      ],
+      [
+        "posted",
+        8.3649664
+      ],
+      [
+        "red",
+        8.3649986
+      ],
+      [
+        "PASS",
+        null
+      ],
+      [
+        "done",
+        9.8331223
+      ]
+    ],
+    "board": []
+  },
+  {
+    "client": "codex",
+    "mode": "model",
+    "pcm": {
+      "blue": {
+        "on_sample": 190,
+        "end_sample": 45814
+      },
+      "red": {
+        "on_sample": 148,
+        "end_sample": 34830
+      }
+    },
+    "host": [
+      [
+        "connect",
+        0.0
+      ],
+      [
+        "ready",
+        0.6381584
+      ],
+      [
+        "start",
+        1.702824
+      ],
+      [
+        "activity",
+        1.742176
+      ],
+      [
+        "partial",
+        2.710468
+      ],
+      [
+        "stable",
+        4.1320494
+      ],
+      [
+        "matched",
+        4.132101
+      ],
+      [
+        "attached",
+        4.1405272
+      ],
+      [
+        "activeAtRevision",
+        24.2316402
+      ],
+      [
+        "revision",
+        24.2316787
+      ],
+      [
+        "activity",
+        24.2916473
+      ],
+      [
+        "revokeRequested",
+        24.3059762
+      ],
+      [
+        "cancel",
+        24.3060503
+      ],
+      [
+        "cancelWritten",
+        24.3060587
+      ],
+      [
+        "turnInterrupted",
+        24.3129178
+      ],
+      [
+        "partial",
+        25.1991115
+      ],
+      [
+        "ack",
+        25.199155
+      ],
+      [
+        "stable",
+        26.1891622
+      ],
+      [
+        "matched",
+        26.1892187
+      ],
+      [
+        "attached",
+        26.1931654
+      ],
+      [
+        "done",
+        50.3420171
+      ]
+    ],
+    "board": [
+      [
+        "opensky_act",
+        24.1910742
+      ],
+      [
+        "blue",
+        24.2230498
+      ],
+      [
+        "opensky_act",
+        46.540064
+      ],
+      [
+        "red",
+        46.5754922
+      ]
+    ]
+  },
+  {
+    "client": "codex",
+    "mode": "local",
+    "pcm": {
+      "blue": {
+        "on_sample": 190,
+        "end_sample": 45814
+      },
+      "red": {
+        "on_sample": 148,
+        "end_sample": 34830
+      }
+    },
+    "host": [
+      [
+        "connect",
+        0.0
+      ],
+      [
+        "ready",
+        0.5708036
+      ],
+      [
+        "start",
+        1.6495445
+      ],
+      [
+        "activity",
+        1.6896345
+      ],
+      [
+        "partial",
+        2.6575387
+      ],
+      [
+        "stable",
+        4.0789985
+      ],
+      [
+        "matched",
+        4.0790551
+      ],
+      [
+        "posted",
+        4.1139093
+      ],
+      [
+        "blue",
+        4.1139595
+      ],
+      [
+        "activeAtRevision",
+        4.11907
+      ],
+      [
+        "revision",
+        4.1191305
+      ],
+      [
+        "activity",
+        4.1789654
+      ],
+      [
+        "localStopped",
+        4.1790425
+      ],
+      [
+        "firstTaskEnded",
+        4.1791595
+      ],
+      [
+        "partial",
+        4.9712031
+      ],
+      [
+        "stable",
+        6.0826354
+      ],
+      [
+        "matched",
+        6.0826857
+      ],
+      [
+        "posted",
+        6.1158497
+      ],
+      [
+        "red",
+        6.1158985
+      ],
+      [
+        "PASS",
+        null
+      ],
+      [
+        "done",
+        7.5882583
+      ]
+    ],
+    "board": []
+  }
+]

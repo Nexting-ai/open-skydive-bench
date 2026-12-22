@@ -1,6 +1,6 @@
 # 等用户说完的时间，够模型算出一个动作吗？
 
-2026 年 12 月 21 日 · [English](REPORT.md) · [离线复算](README.zh-CN.md) · [推理代码](https://github.com/Nexting-ai/open-skydive/tree/codex/omni-kernel/research/omni)
+2026 年 12 月 21 日 · [English](REPORT.md) · [离线复算](README.zh-CN.md) · [推理代码](https://github.com/Nexting-ai/open-skydive/tree/v0.9.0/research/omni)
 
 ## 主要发现
 
@@ -77,7 +77,7 @@
 | ↳ 讲话中周期性起草 | 201 | 8,101.222 ms |
 | ↳ 首个安静包触发 | 36 | 1,522.398 ms |
 
-流式组累计决策耗时约为整句组的 5.68 倍。这个统计不含所有预处理和空闲时间，不能直接换算成 GPU 利用率、电耗、并发量或服务成本。流式组每次最终确认都复用了首个安静包时的候选，但取消周期性起草也可能影响缓存和验证成本。[新版内核](https://github.com/Nexting-ai/open-skydive/blob/codex/omni-kernel/research/omni/README.zh-CN.md)已加入只在首个安静包预测的 `pause` 模式，未参与本次实测。下一次应给各组统一开启安全保护，再测试不同说话人、更长指令、更快的画面变化、随机目标和真实应用状态回读。
+流式组累计决策耗时约为整句组的 5.68 倍。这个统计不含所有预处理和空闲时间，不能直接换算成 GPU 利用率、电耗、并发量或服务成本。流式组每次最终确认都复用了首个安静包时的候选，但取消周期性起草也可能影响缓存和验证成本。[新版内核](https://github.com/Nexting-ai/open-skydive/blob/v0.9.0/research/omni/README.zh-CN.md)已加入只在首个安静包预测的 `pause` 模式，未参与本次实测。下一次应给各组统一开启安全保护，再测试不同说话人、更长指令、更快的画面变化、随机目标和真实应用状态回读。
 
 ## 如何复核
 
