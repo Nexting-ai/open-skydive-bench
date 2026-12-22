@@ -1,6 +1,6 @@
 # How much inference fits inside the wait for silence?
 
-21 December 2026 · [中文报告](REPORT.zh-CN.md) · [Verify the data](README.md) · [Implementation](https://github.com/Nexting-ai/open-skydive/tree/v0.9.0/research/omni)
+21 December 2026 · [中文报告](REPORT.zh-CN.md) · [Verify the data](README.md) · [Implementation](https://github.com/Nexting-ai/open-skydive/tree/v0.9.1/research/omni)
 
 ## Finding
 
@@ -14,7 +14,6 @@ Each mode used the same synthesized Mandarin clips, 16 kHz mono input in 20 ms p
 
 | Mode | When the model received a request | Input |
 |---|---|---|
-| `text` | At transcription finalization | Recognized text |
 | `native` | After six consecutive quiet packets | Entire phrase through the first quiet packet |
 | `stream` | During speech at 160 ms intervals and at the first quiet packet | Audio prefix available at each request |
 
@@ -22,7 +21,7 @@ The two audio modes used the same last prefix. Five more quiet packets allowed t
 
 ## Tasks and measurements
 
-Each round had eight clips totaling 36 seconds and 12 scored commands. The three modes ran three rounds each, yielding 108 scores. Repetitions use the same stimuli. They measure variation across reruns, with no estimate of variation across users.
+Each round had eight clips totaling 36 seconds and 12 scored commands. The two raw-audio modes ran three rounds each, yielding 72 scores. Repetitions use the same stimuli. They measure variation across reruns, with no estimate of variation across users.
 
 | Group | Test | Scored per round |
 |---|---|---:|
@@ -42,7 +41,6 @@ Latency starts at the labeled end sample divided by 16 samples per millisecond a
 
 | Mode | First | Second | Third | Fourth | Follow-ups correct | ≤170 ms | All three in time |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Text | 3 misses | 197.707 | 3 misses | 186.179 | 6/9 | 0/9 | 0/3 |
 | Complete audio | 173.786 | 174.167 | 173.120 | 162.086 | 9/9 | 3/9 | 0/3 |
 | Streaming | 129.701 | 130.137 | 130.474 | 119.853 | 9/9 | 9/9 | 3/3 |
 
@@ -58,13 +56,13 @@ For command three in [streaming round one](results/1-stream.json), the voice end
 | Commit receipt to model context | +147.512 |
 | Receive the next image | +190.336 |
 
-In [the corresponding text run](results/1-text.json), the model returned its prediction after the screen changed. The host discarded it. All three text runs missed both the first and third commands. All modes passed 6/6 flash and 12/12 crossed-input tests.
+Both raw-audio modes passed 6/6 middle-frame and 12/12 crossed-input tests.
 
 ## Revision and stop behavior
 
-All modes corrected the intended key on 3/3 trials. In the [first streaming run](results/1-stream.json), the original left target was 6. The speaker changed to right at 1,000 ms without silence. At 1,484.558 ms the model proposed 7, reverted to 6, then settled on 7 at 1,944.561 ms. Only 7 was committed, at 2,580.391 ms. Committing a partial prediction earlier could have pressed 6.
+Both modes corrected the intended key on 3/3 trials. In the [first streaming run](results/1-stream.json), the original left target was 6. The speaker changed to right at 1,000 ms without silence. At 1,484.558 ms the model proposed 7, reverted to 6, then settled on 7 at 1,944.561 ms. Only 7 was committed, at 2,580.391 ms. Committing a partial prediction earlier could have pressed 6.
 
-At 3,200 ms the speaker started the separate stop command. The model pressed another 7 at 3,760.343 ms. Across all three modes, **0/9 stops succeeded**. In a [separate CPU replay](results/guard-replay.json), a host recognizer could veto a press while the proposals followed the recorded order. It blocked all three extra keys and preserved seven unrelated clips. Median veto time was 335.116 ms from stop onset. This replay did not measure live GPU latency with the guard. We have no result for stopping a real drag, repeated clicks or already submitted actions.
+At 3,200 ms the speaker started the separate stop command. The model pressed another 7 at 3,760.343 ms. **Each mode failed all three stops.** We score the model’s own output.
 
 ## Cost of early predictions
 
@@ -77,11 +75,11 @@ Across 108 seconds of input **per mode**, each `model_start` is paired with its 
 | ↳ Periodic drafts | 201 | 8,101.222 ms |
 | ↳ First quiet packet | 36 | 1,522.398 ms |
 
-Streaming used about 5.68 times the elapsed decision time. These measurements exclude parts of preprocessing and idle time. They cannot establish GPU utilization, energy use, concurrency or the cost of a user session. Every streaming confirmation reused a first-quiet-packet draft. Removing the earlier drafts could also change the cache and validation cost. The [current kernel](https://github.com/Nexting-ai/open-skydive/tree/v0.9.0/research/omni) includes a new `pause` mode that drafts on the first quiet packet. It was added after this experiment. A fair comparison still needs the same safety guard, new speakers, longer commands, finer frame updates, random targets and real application readback.
+Streaming used about 5.68 times the elapsed decision time. These measurements exclude parts of preprocessing and idle time. They cannot establish GPU utilization, energy use, concurrency or the cost of a user session. Every streaming confirmation reused a first-quiet-packet draft. Removing the earlier drafts could also change the cache and validation cost. The [current kernel](https://github.com/Nexting-ai/open-skydive/tree/v0.9.1/research/omni) includes a new `pause` mode that drafts on the first quiet packet. It was added after this experiment. A fair comparison still needs the same safety guard, new speakers, longer commands, finer frame updates, random targets and real application readback.
 
 ## How to audit the numbers
 
 - [Input schedule](fixtures/public.json), [held-out synthetic labels](fixtures/private.json), [packet activity](fixtures/activity.json) and [media hashes](fixtures/sha256.json). The label filename reflects its role during inference. The model received no answer sheet. Original synthetic WAVs are omitted.
-- [Trace checks](evidence.py) validate clip identity, audio availability and token counts, frame revisions, prediction pairing, readbacks and receipts. [Scoring](scoring.py) scores by command window independently of the inference implementation. [Input hashes](SHA256SUMS) help detect accidental changes within this checkout.
-- [Scores](scores.csv) use clip-relative `apply_ms` and end-relative `lag_ms`. [Timing](timing.csv) uses end-relative `apply_ms`, `readback_ms` and `receipt_ms`. A negative candidate time means the prediction preceded the labeled end. [Summary](summary.json) computes nearest-rank upper quantiles over successful actions. [Paired gains](paired.json) match identical rounds, clips and steps and include only pairs correct under both modes. [Workload](workload.json) gives the trigger counts.
-- The [verifier](verify.py) checks internal consistency of the recorded experiment. It cannot recover the original audio from binary activity, independently attest the hardware or measure a new model. See the [run instructions](README.md).
+- [Trace checks](evidence.py) validate clip identity, audio availability and token counts, frame revisions, prediction pairing, readbacks and receipts. [Scoring](scoring.py) scores by command window independently of the inference implementation. [Input hashes](SHA256SUMS.audio) help detect accidental changes within this checkout.
+- From the repository root run `python3 -B Skydive/report.py --json`. Read `modes` for timing and failures. The array `paired.differences_ms` pairs the same run, clip and step, including only pairs where both modes succeeded. Raw event clocks start with the clip.
+- The [verifier](../Skydive/report.py) checks internal consistency of the recorded experiment. It cannot recover the original audio from binary activity, independently attest the hardware or measure a new model. See the [run instructions](README.md).

@@ -1,53 +1,38 @@
 # OpenSkydive Bench
 
-**How close can your agent get to [Skydive](https://openai.com/index/meet-skydive/)?** Can it click a target that just appeared, finish a real task correctly, and change course when you speak over it? This independent benchmark separates those questions so a fast local shortcut cannot stand in for a model making a new decision.
+**Can one model listen, look at a changing screen and revise the action it is about to take?** We study this part of the [Skydive](https://openai.com/index/meet-skydive/) experience. Only actions selected by the model from raw audio and images qualify for this report.
 
-[简体中文](README.zh-CN.md) · [Skydive results and protocol](Skydive/) · [Add OpenSkydive to your agent](https://github.com/Nexting-ai/open-skydive/blob/v0.9.0/docs/integrate.md) · [All experiments](ARCHIVE.md)
+[简体中文](README.zh-CN.md) · [Scoring protocol](Skydive/) · [Trace walkthrough](Omni/REPORT.md) · [Inference kernel](https://github.com/Nexting-ai/open-skydive/tree/v0.9.1/research/omni)
 
-## Start with the Skydive comparison
+## What changed and where the time went
 
-| What matters | What OpenAI reports | What we have measured |
-| --- | --- | --- |
-| React to new information | In the [one-minute demo](https://player.vimeo.com/video/1255220650?h=bb4965e9e1), Default hits 210 targets at 276 ms on average. Fastest hits 322 at 178 ms. | [Replaying the same target order](Product/latency/README.md) with a virtual grid and sequential screenshots, Codex hit 5 and missed 5. Claude Code hit 5 and missed 0. One run each. |
-| Finish the whole task | [OSWorld 2.1](https://openai.com/index/meet-skydive/) measures success and duration together. OpenAI reports about 2 minutes per task, down from about 11 with earlier computer use at similar accuracy. | **No matched OSWorld result.** Our [24 file tasks](Skydive-v2/README.md) test regressions. [Browser trials](Product/interaction/README.md) check actual edits and clicks. |
-| Steer while it works | [Skydive can start before you finish speaking](https://learn.chatgpt.com/docs/features/skydive). You can change an instruction, take over or stop. | [Trace a correction](Product/voice-revisions/README.md) and [inspect an interrupted browser task](Product/interaction/README.md). Physical takeover and official end-of-speech latency remain unmeasured. |
+One H200, one frozen Qwen2.5-Omni-7B checkpoint, identical Mandarin clips and images. We changed when the model runs. The whole-audio path waits for six quiet packets. The streaming path updates predictions as speech arrives and starts its final prediction on the first quiet packet. Both paths wait for the same confirmation before pressing a key.
 
-These are separate observations. OpenAI streams live video. Our archived agents received individual PNGs. The [frame audit](Skydive/README.md) separates the final scorecards from visible redraws. We have no same-machine speed ratio.
+| Median time from labeled speech end to correct virtual key | Command 2 | Command 3 | Command 4 | Within 170 ms |
+| --- | ---: | ---: | ---: | ---: |
+| Whole audio | 174.2 ms | 173.1 ms | 162.1 ms | 3/9 |
+| Streaming audio | 130.1 ms | 130.5 ms | 119.9 ms | 9/9 |
 
-## Rebuild the report offline
+**The median paired saving was 43.6 ms.** The final model call took a median of 43.6 and 41.9 ms respectively. Most of the gain came from computing during the wait for silence. A correct draft appeared before speech ended in 9/9 streaming follow-ups. Early keypresses were 0/9. Cumulative model call time across all tasks grew by a factor of 5.68.
 
-Python 3.11+ and the standard library are enough. No GPU, API key, microphone, display or desktop client is used.
+- **Corrections.** Both modes succeeded 3/3. The model revised its choice without pressing the superseded key.
+- **Stop.** Both modes succeeded 0/3. Every stop led to an extra keypress. The model's mistakes stay in the score.
+- **Changing images.** Both modes got 6/6 middle-frame questions and 12/12 swapped-layout questions right.
+
+One synthetic four-command recording with 800 ms gaps was repeated three times. Model setup took 20.25 seconds and is reported separately. The experiment samples one image per second and restricts actions to digits or a stop code. The 170 ms speech target is our own. Desktop performance, open-ended tasks and a matched Skydive run remain unmeasured.
+
+## Audit the results offline
+
+Use Python 3.11+ and the standard library to verify the six recorded raw-audio runs. No desktop, microphone or model service is accessed.
 
 ```sh
-git clone --depth 1 --branch v0.2.0 https://github.com/Nexting-ai/open-skydive-bench.git
+git clone --depth 1 --branch v0.2.1 https://github.com/Nexting-ai/open-skydive-bench.git
 cd open-skydive-bench
 python3 -B Skydive/report.py
 python3 -B Skydive/report.py --json > report.json
+python3 -B -m unittest discover -s Skydive
 ```
 
-This checks archived events and recomputes scores. It does not launch Skydive or perform fresh inference. Unmeasured results remain `null`. [See the evidence and scoring rules](Skydive/README.md).
+This rebuilds historical scores. To run fresh inference with new audio, see [self-hosting](https://github.com/Nexting-ai/open-skydive/blob/v0.9.1/research/omni/DEPLOY.md). Archived device, client and safety regression records are excluded from this report.
 
-## Why do some voice tests look faster?
-
-**178 ms** is a visual mean from the Skydive Fastest demo. **170 ms** is our engineering goal from the end of a spoken request to the first correct input. Here are the medians for requests 2–4 in separate experiments, in milliseconds. All use synthesized Mandarin and virtual input.
-
-| Decision path | Second | Third | Fourth | Correct within 170 ms |
-| --- | ---: | ---: | ---: | ---: |
-| [Claude Code decides each time](Product/direct-realtime/README.md) | 1,622 | 1,651 | 1,748 | 0/9 |
-| [Codex decides each time](Product/direct-realtime/README.md) | 2,543 | 3,573 | 2,850 | 0/9 |
-| [Claude Code prepares controls, Mac rechecks](Product/overlap-trials/README.md) | 142 | 140 | 144 | 15/15 |
-| [Codex prepares controls, Mac rechecks](Product/overlap-trials/README.md) | 141 | 142 | 141 | 15/15 |
-| [Qwen2.5-Omni-7B, streaming keypad](Omni/REPORT.md) | 130 | 130 | 120 | 9/9 |
-
-- **Fresh decisions** waited for the previous hit and at least 800 ms of silence. Reusing a connection still left seconds of reasoning and tool latency.
-- **Prepared controls** used fixed 800 ms gaps after setup. The agent identified a bounded set of checkboxes. The Mac verified and clicked them locally. Only 24/30 also finished verification and cleanup within budget. Models, tasks and schedules differed across studies.
-- **Corrections expose a limit.** With a 250 or 400 ms pause before the revision, [four trials](Product/strategy-interrupt/README.md) had already clicked the original target. All four needed to undo the click, then exceeded 170 ms in reaching the replacement.
-- **Omni** replayed one sequence three times on an H200. Correct drafts appeared early in 9/9 follow-ups, but no key was pressed before speech ended. The model corrected 3/3 requests and **failed 3/3 standalone stops**. A later stop guard was tested separately. [Recompute 108 scores](Omni/README.md).
-
-## Test your agent
-
-1. [Run the paired visual protocol](Skydive/README.md). Collect observer logs on an isolated desktop for Skydive and your agent, with identical tasks and fresh hidden targets. Pass them to `python3 -B Skydive/report.py --pair official.json candidate.json`. The scorer checks timing and matching conditions. Client identity is self-reported.
-2. [Exercise your adapter offline](Skydive-v2/adapters.md). Use the [sample pair](ARCHIVE.md#run-a-paired-check) before connecting a model. Keep setup, wrong clicks, unfinished targets, retries and timeouts.
-3. [Check the interaction](Skydive-v2/acceptance.csv). Ask for guidance without editing a chart, then ask for an edit and move the legend mid-task. Verify the saved result. Test taking over separately from pressing Stop. [Skydive controls](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows)
-
-[Historical experiments](ARCHIVE.md) · [Methods](Skydive-v2/protocol.md) · [MIT](LICENSE) · Independent project, unaffiliated with OpenAI.
+[MIT](LICENSE) · Independent project, unaffiliated with OpenAI.

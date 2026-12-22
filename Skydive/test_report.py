@@ -1,9 +1,11 @@
-"""All paired traces here are generated in memory and never published as runs."""
+"""Test the recorded model benchmark and the separate, synthetic pair fixtures."""
 
 import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 if __package__:
     from . import pair, report
@@ -13,90 +15,136 @@ else:
 
 
 class Archive(unittest.TestCase):
-    def test_report_keeps_protocols_separate(self):
-        data = report.report()
-        self.assertIsNone(data["paired_visual_60s"])
-        self.assertIsNone(data["osworld_2_1"])
-        self.assertIsNone(data["user_takeover"])
-        self.assertIsNone(data["official_voice_latency"])
-        fast = data["video_60s"]["fastest"]
-        self.assertEqual(fast["visible_changes"], 322)
-        self.assertEqual(fast["visible_mean_interval_ms"], 186.18)
-        self.assertEqual(fast["card_mean_ms"], 178)
-        codex = data["virtual_screenshots_60s"]["codex"]
-        self.assertEqual((codex["hits"], codex["misses"]), (5, 5))
-        self.assertEqual(codex["remaining_after_last_hit_ms"], 460.72)
-        voice = data["virtual_keypad_800ms_gap"]
-        self.assertEqual(voice["matching_candidate_before_end"], 9)
-        self.assertEqual(voice["applied_before_end"], 0)
-        self.assertEqual(voice["stop_without_guard"]["presses"], 3)
-        self.assertEqual(voice["stop_without_guard"]["stopped"], 0)
+    @classmethod
+    def setUpClass(cls):
+        cls.data = report.report()
+        cls.native, cls.stream = (cls.data["modes"][m] for m in ("native", "stream"))
 
-    def test_actual_cli_turns_and_fixed_grammar(self):
-        claude = report.sequential("claude")
-        codex = report.sequential("codex")
-        local = report.sequential("local")
+    def test_only_raw_audio_inference_in_report(self):
+        self.assertEqual(set(self.data), {"evidence", "modes", "paired", "limits"})
+        self.assertEqual(set(self.data["modes"]), {"native", "stream"})
+        self.assertEqual(self.data["evidence"]["model"], "Qwen/Qwen2.5-Omni-7B")
+        self.assertEqual(self.data["evidence"]["ready_ms"], 20254.184)
+        self.assertEqual(self.native["workload"]["model_calls"], 36)
+        self.assertEqual(self.stream["workload"]["model_calls"], 237)
         self.assertEqual(
-            claude["turn_hit_medians_ms"][1:], [1622.351, 1651.017, 1748.384]
+            self.stream["workload"]["finals_reusing_first_quiet_draft"], 36
         )
-        self.assertEqual(
-            codex["turn_hit_medians_ms"][1:], [2543.376, 3572.604, 2849.981]
-        )
-        for result in (claude, codex):
-            self.assertEqual(result["warm_hits"], 9)
-            self.assertEqual(result["warm_within_170"], 0)
-            self.assertGreater(result["observed_silence_median_ms"], 1700)
-        self.assertEqual(local["warm_within_170"], 9)
-        self.assertAlmostEqual(local["observed_silence_median_ms"], 802.519)
+        raw = subprocess.check_output([sys.executable, "-B", report.__file__, "--json"])
+        self.assertEqual(json.loads(raw), self.data)
 
-    def test_prepared_click_is_distinct_from_completion(self):
-        data = report.prepared()
-        self.assertEqual(
-            data["claude"]["turn_hit_medians_ms"][1:], [142.215, 140.318, 143.726]
-        )
-        self.assertEqual(
-            data["codex"]["turn_hit_medians_ms"][1:], [140.87, 142.201, 140.502]
-        )
-        self.assertEqual(sum(r["warm_within_170"] for r in data.values()), 30)
-        self.assertEqual(
-            sum(r["warm_completion_within_170"] for r in data.values()), 24
-        )
-
-    def test_sequential_requires_both_hit_and_silence(self):
-        events = [
-            {"event": name, "at": n * 1_000 + offset}
-            for n in range(4)
-            for name, offset in [("speech", 0), ("end_audio", 200), ("hit", 950)]
-        ]
-        self.assertEqual(report.silences(events), [800] * 3)
-        for index, time in ((3, 999), (2, 1001)):
-            bad = events.copy()
-            bad[index] = {**events[index], "at": time}
-            with self.assertRaises(ValueError):
-                report.silences(bad)
-
-    def test_changed_archive_is_rejected(self):
-        with (
-            unittest.mock.patch.dict(report.GRID_HASHES, {"codex": "0" * 64}),
-            self.assertRaisesRegex(ValueError, "changed archive"),
+    def test_paired_gain_is_not_a_difference_of_medians(self):
+        self.assertEqual(self.data["paired"]["pairs"], 9)
+        self.assertEqual(self.data["paired"]["both_correct"], 9)
+        self.assertEqual(self.data["paired"]["median_native_minus_stream_ms"], 43.595)
+        for result, medians, within, runs in (
+            (self.native, [174.167, 173.12, 162.086], 3, 0),
+            (self.stream, [130.137, 130.474, 119.853], 9, 3),
         ):
-            report.archived_grid("codex")
+            self.assertEqual(
+                [result["by_step"][step]["median"] for step in ("2", "3", "4")], medians
+            )
+            self.assertEqual(result["followups"]["within"], within)
+            self.assertEqual(result["windows"], runs)
 
-    def test_missing_switch_and_bad_clock(self):
-        rows = report.read_rows(report.GRID / "visible.csv")
-        with self.assertRaises(ValueError):
-            report.visual(rows[:-1])
-        rows[1]["frame"] = rows[0]["frame"]
-        with self.assertRaises(ValueError):
-            report.visual(rows)
+    def test_confirmation_wait_and_early_drafts(self):
+        for result, duration, delay, early in (
+            (self.native, 43.580, 43.760, 0),
+            (self.stream, 41.863, 0.150, 9),
+        ):
+            f = result["followups"]
+            self.assertEqual(f["median_final_inference_ms"], duration)
+            self.assertEqual(f["median_confirmation_to_apply_ms"], delay)
+            self.assertEqual(f["matching_candidate_before_end"], early)
+            self.assertEqual(f["final_prediction_before_confirmation"], early)
+            self.assertEqual(f["applied_before_end"], 0)
 
-    def test_miss_cannot_advance_target_or_reset_clock(self):
-        rows = report.read_rows(report.GRID / "codex.csv")[:4]
-        rows[3]["since_target_ms"] = "6016.07"
-        with self.assertRaises(ValueError):
-            report.screenshot_run(rows, [111, 215, 37])
-        with self.assertRaises(ValueError):
-            report.screenshot_run(rows[:3], [111, 215, 99])
+    def test_stop_failures_survive_revision_success(self):
+        for result in (self.native, self.stream):
+            self.assertEqual(result["flash"]["hits"], 6)
+            self.assertEqual(result["cross"]["hits"], 12)
+            self.assertEqual(result["revise"]["hits"], 3)
+            self.assertEqual(result["revise"]["wrong_old"], 0)
+            self.assertEqual(result["stop"]["n"], 3)
+            self.assertEqual(result["stop"]["stopped"], 0)
+            self.assertEqual(result["stop"]["presses"], 3)
+        self.assertEqual(self.stream["revise"]["old_drafts"], 3)
+
+    def test_scoring_never_opens_other_results(self):
+        original = Path.read_bytes
+
+        def read(path):
+            if path.name.endswith("-text.json") or path.name == "guard-replay.json":
+                self.fail(f"unexpected non-model input {path.name}")
+            return original(path)
+
+        with patch.object(Path, "read_bytes", read):
+            self.assertEqual(report.report(), self.data)
+
+    def test_software_cannot_supply_a_stop(self):
+        load = report.evidence.load
+
+        def substitute(path):
+            data = load(path)
+            if path.name == "1-stream.json":
+                data["policy"] = "host-stop-120ms"
+            return data
+
+        with (
+            patch.object(report.evidence, "load", substitute),
+            self.assertRaisesRegex(ValueError, "protection policy"),
+        ):
+            report.report()
+
+    def test_archive_tamper_aborts_report(self):
+        source = Path.read_bytes
+
+        def tamper(path):
+            raw = source(path)
+            return raw + b" " if path.name == "2-stream.json" else raw
+
+        with (
+            patch.object(Path, "read_bytes", tamper),
+            self.assertRaisesRegex(ValueError, "changed evidence"),
+        ):
+            report.report()
+
+    def test_cannot_substitute_key_for_model_prediction(self):
+        load = report.evidence.load
+
+        def change_key(path):
+            data = load(path)
+            if path.name == "1-native.json":
+                action = next(
+                    e for e in data["tracks"][0]["events"] if e["kind"] == "apply"
+                )
+                action["key"] = "9" if action["key"] != "9" else "0"
+            return data
+
+        with (
+            patch.object(report.evidence, "load", change_key),
+            self.assertRaisesRegex(ValueError, "unverified action"),
+        ):
+            report.report()
+
+    def test_incomplete_unmatched_and_failed_pairs(self):
+        row = {
+            "id": "test",
+            "run": 1,
+            "step": 2,
+            "expected": "7",
+            "end_ms": 123,
+            "lag_ms": 45,
+            "status": "hit",
+        }
+        failed = dict(row, status="missing", lag_ms=None)
+        data = report.paired_followups([row], [failed])
+        self.assertEqual(data["pairs"], 1)
+        self.assertEqual(data["both_correct"], 0)
+        self.assertIsNone(data["median_native_minus_stream_ms"])
+        for bad in ([row, row], [dict(row, run=2)], [dict(row, expected="8")], []):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                report.paired_followups([row], bad)
 
 
 def trace(official, **changes):

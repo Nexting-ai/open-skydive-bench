@@ -24,13 +24,16 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
-def verify_archive(root):
+def verify_archive(root, *, audio_only=False):
     """Cover inputs only. The output tables are regenerated separately."""
-    manifest = root / "SHA256SUMS"
+    if audio_only:
+        manifest = root / "SHA256SUMS.audio"
+        digest = "35804a95a2e067515be5c5ec9c2102f52970b810226d1bda463849c866328dad"
+    else:
+        manifest = root / "SHA256SUMS"
+        digest = "b9a6044998910e276666c1cbc0874e400c0f2bf4049b167f8e2c091fb10bfff9"
     require(
-        sha256(manifest.read_bytes()).hexdigest()
-        == "b9a6044998910e276666c1cbc0874e400c0f2bf4049b167f8e2c091fb10bfff9",
-        "input manifest changed",
+        sha256(manifest.read_bytes()).hexdigest() == digest, "input manifest changed"
     )
     for line in manifest.read_text(encoding="utf-8").splitlines():
         digest, name = line.split("  ")
@@ -40,8 +43,14 @@ def verify_archive(root):
         )
     expected = {f"{run}-{mode}.json" for run in ROUNDS for mode in MODES}
     expected.update({"load.json", "progress.json", "guard-replay.json"})
+    observed = {p.name for p in (root / "results").glob("*.json")}
+    if audio_only:
+        # A checkout also contains unrelated regression traces. Never score them.
+        excluded = {f"{run}-text.json" for run in ROUNDS} | {"guard-replay.json"}
+        expected -= excluded
+        observed -= excluded
     require(
-        {p.name for p in (root / "results").glob("*.json")} == expected,
+        observed == expected,
         "unexpected or missing result files",
     )
     meta = load(root / "results/load.json")
